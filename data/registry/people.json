@@ -394,7 +394,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0034": {
@@ -3152,7 +3152,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0264": {
@@ -4412,7 +4412,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0369": {
@@ -4878,7 +4878,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0408": {
@@ -5862,7 +5862,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0490": {
@@ -5946,7 +5946,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0497": {
@@ -6438,7 +6438,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0538": {
@@ -7755,7 +7755,9 @@
       "name": "五十嵐裕美",
       "kana": "いがらしひろみ",
       "aliases": [],
-      "annict_person_ids": [],
+      "annict_person_ids": [
+        37
+      ],
       "first_seen": "2027-winter",
       "last_seen": "2027-winter",
       "status": "upcoming",
@@ -8363,7 +8365,7 @@
     },
     "va0700": {
       "name": "島田敏",
-      "kana": "しまだとし",
+      "kana": "しまだびん",
       "aliases": [],
       "annict_person_ids": [
         1635
@@ -8561,8 +8563,8 @@
         4196
       ],
       "first_seen": "2027-winter",
-      "last_seen": "2027-winter",
-      "status": "upcoming",
+      "last_seen": "2026-autumn",
+      "status": "active",
       "redirect_to": null
     },
     "va0717": {
@@ -8573,8 +8575,8 @@
         2180
       ],
       "first_seen": "2027-winter",
-      "last_seen": "2027-winter",
-      "status": "upcoming",
+      "last_seen": "2026-autumn",
+      "status": "active",
       "redirect_to": null
     },
     "va0718": {
@@ -8633,8 +8635,8 @@
         2256
       ],
       "first_seen": "2027-winter",
-      "last_seen": "2027-winter",
-      "status": "upcoming",
+      "last_seen": "2026-autumn",
+      "status": "active",
       "redirect_to": null
     },
     "va0723": {
@@ -9401,8 +9403,8 @@
         3470
       ],
       "first_seen": "2027-winter",
-      "last_seen": "2027-winter",
-      "status": "upcoming",
+      "last_seen": "2026-autumn",
+      "status": "active",
       "redirect_to": null
     },
     "va0787": {
@@ -9567,6 +9569,400 @@
       "aliases": [],
       "annict_person_ids": [
         6919
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0801": {
+      "name": "伊藤美紀",
+      "kana": "いとうみき",
+      "aliases": [],
+      "annict_person_ids": [
+        2138
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0802": {
+      "name": "乾夏寧",
+      "kana": "いぬいなつね",
+      "aliases": [],
+      "annict_person_ids": [
+        27859
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0803": {
+      "name": "今泉りおな",
+      "kana": "いまいずみりおな",
+      "aliases": [],
+      "annict_person_ids": [
+        24510
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0804": {
+      "name": "江森浩子",
+      "kana": "えもりひろこ",
+      "aliases": [],
+      "annict_person_ids": [
+        1372
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0805": {
+      "name": "太田真一郎",
+      "kana": "おおたしんいちろう",
+      "aliases": [],
+      "annict_person_ids": [
+        130
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0806": {
+      "name": "木村千咲",
+      "kana": "きむらちさき",
+      "aliases": [],
+      "annict_person_ids": [
+        20077
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0807": {
+      "name": "草尾毅",
+      "kana": "くさおつよし",
+      "aliases": [],
+      "annict_person_ids": [
+        1615
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0808": {
+      "name": "黒田崇矢",
+      "kana": "くろだたかや",
+      "aliases": [],
+      "annict_person_ids": [
+        254
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0809": {
+      "name": "斎藤志郎",
+      "kana": "さいとうしろう",
+      "aliases": [],
+      "annict_person_ids": [
+        4375
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0810": {
+      "name": "佐藤正治",
+      "kana": "さとうまさじ",
+      "aliases": [],
+      "annict_person_ids": [
+        4393
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0811": {
+      "name": "塩屋浩三",
+      "kana": "しおやこうぞう",
+      "aliases": [],
+      "annict_person_ids": [
+        1386
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0812": {
+      "name": "菅生隆之",
+      "kana": "すごうたかゆき",
+      "aliases": [],
+      "annict_person_ids": [
+        2354
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0813": {
+      "name": "千葉繁",
+      "kana": "ちばはん",
+      "aliases": [],
+      "annict_person_ids": [
+        1638
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0814": {
+      "name": "茶風林",
+      "kana": "ちゃふうりん",
+      "aliases": [],
+      "annict_person_ids": [],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0815": {
+      "name": "鶴ひろみ",
+      "kana": "つるひろみ",
+      "aliases": [],
+      "annict_person_ids": [
+        271
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0816": {
+      "name": "中尾隆聖",
+      "kana": "なかおりゅうせい",
+      "aliases": [],
+      "annict_person_ids": [
+        3155
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0817": {
+      "name": "中川翔子",
+      "kana": "なかがわしょうこ",
+      "aliases": [],
+      "annict_person_ids": [
+        7813
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0818": {
+      "name": "平野綾",
+      "kana": "ひらのあや",
+      "aliases": [],
+      "annict_person_ids": [
+        423
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0819": {
+      "name": "藤本侑里",
+      "kana": "ふじもとゆり",
+      "aliases": [],
+      "annict_person_ids": [
+        26261
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0820": {
+      "name": "古川登志夫",
+      "kana": "ふるかわとしお",
+      "aliases": [],
+      "annict_person_ids": [
+        1358
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0821": {
+      "name": "皆口裕子",
+      "kana": "みなぐちゆうこ",
+      "aliases": [],
+      "annict_person_ids": [
+        514
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0822": {
+      "name": "山田栄子",
+      "kana": "やまだえいこ",
+      "aliases": [],
+      "annict_person_ids": [
+        1488
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0823": {
+      "name": "麻生智久",
+      "kana": "あそうともひさ",
+      "aliases": [],
+      "annict_person_ids": [
+        5089
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0824": {
+      "name": "岩井映美里",
+      "kana": "いわいえみり",
+      "aliases": [],
+      "annict_person_ids": [
+        19610
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0825": {
+      "name": "岸尾だいすけ",
+      "kana": "きしおだいすけ",
+      "aliases": [],
+      "annict_person_ids": [
+        147
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0826": {
+      "name": "所河ひとみ",
+      "kana": "しょがわひとみ",
+      "aliases": [],
+      "annict_person_ids": [
+        31158
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0827": {
+      "name": "芹明希子",
+      "kana": "せりあきこ",
+      "aliases": [],
+      "annict_person_ids": [
+        26342
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0828": {
+      "name": "高森奈津美",
+      "kana": "たかもりなつみ",
+      "aliases": [],
+      "annict_person_ids": [
+        57
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0829": {
+      "name": "立木文彦",
+      "kana": "たちきふみひこ",
+      "aliases": [],
+      "annict_person_ids": [
+        560
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0830": {
+      "name": "恒松あゆみ",
+      "kana": "つねまつあゆみ",
+      "aliases": [],
+      "annict_person_ids": [
+        783
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0831": {
+      "name": "広瀬ゆうき",
+      "kana": "ひろせゆうき",
+      "aliases": [],
+      "annict_person_ids": [
+        18832
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0832": {
+      "name": "峯田大夢",
+      "kana": "みねたひろむ",
+      "aliases": [],
+      "annict_person_ids": [
+        22959
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0833": {
+      "name": "森山未來",
+      "kana": "もりやまみらい",
+      "aliases": [],
+      "annict_person_ids": [
+        14705
       ],
       "first_seen": "2027-winter",
       "last_seen": "2027-winter",

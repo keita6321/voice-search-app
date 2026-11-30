@@ -427,6 +427,440 @@
       "actor_id": "va0163",
       "name": "小林千晃",
       "character": "一瀬柳"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w03d929d6",
+      "actor_id": "va0149",
+      "name": "熊谷俊輝",
+      "character": "吉田稔麿"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w03d929d6",
+      "actor_id": "va0302",
+      "name": "豊永利行",
+      "character": "河合耆三郎"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w03d929d6",
+      "actor_id": "va0370",
+      "name": "平川大輔",
+      "character": "新見錦"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w03d929d6",
+      "actor_id": "va0447",
+      "name": "山口勝平",
+      "character": "桃山鳩斎"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w03d929d6",
+      "actor_id": "va0772",
+      "name": "上川隆也",
+      "character": "梅田新兵衛"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w260f1ea5",
+      "actor_id": "va0021",
+      "name": "雨宮天",
+      "character": "湘南旭"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w260f1ea5",
+      "actor_id": "va0342",
+      "name": "花澤香菜",
+      "character": "春野つぼみ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w260f1ea5",
+      "actor_id": "va0625",
+      "name": "矢野妃菜喜",
+      "character": "難波朋"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w260f1ea5",
+      "actor_id": "va0749",
+      "name": "前田佳織里",
+      "character": "白浜美波"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w29ac6490",
+      "actor_id": "va0050",
+      "name": "石見舞菜香",
+      "character": "ノエル"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w29ac6490",
+      "actor_id": "va0080",
+      "name": "大西沙織",
+      "character": "セシリア"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w29ac6490",
+      "actor_id": "va0371",
+      "name": "広瀬裕也",
+      "character": "ラルフ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w29ac6490",
+      "actor_id": "va0472",
+      "name": "若山詩音",
+      "character": "ベアトリス"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w598621be",
+      "actor_id": "va0401",
+      "name": "松岡禎丞",
+      "character": "リチャード"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w7bdc2f0b",
+      "actor_id": "va0090",
+      "name": "置鮎龍太郎",
+      "character": "ギムレット"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w7c918f6a",
+      "actor_id": "va0276",
+      "name": "鳥海浩輔",
+      "character": "小山田"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w7c918f6a",
+      "actor_id": "va0364",
+      "name": "羊宮妃那",
+      "character": "汐入恋"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9653231e",
+      "actor_id": "va0662",
+      "name": "浦山迅",
+      "character": "ギンジ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9653231e",
+      "actor_id": "va0704",
+      "name": "白城なお",
+      "character": "アイ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9653231e",
+      "actor_id": "va0826",
+      "name": "所河ひとみ",
+      "character": "カオル"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9653231e",
+      "actor_id": "va0827",
+      "name": "芹明希子",
+      "character": "ウーピー"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9ea05b5d",
+      "actor_id": "va0329",
+      "name": "貫井柚佳",
+      "character": "ソフィーア"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9ea05b5d",
+      "actor_id": "va0828",
+      "name": "高森奈津美",
+      "character": "メーリス"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "w9ea05b5d",
+      "actor_id": "va0831",
+      "name": "広瀬ゆうき",
+      "character": "ニクラ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wb129c47a",
+      "actor_id": "va0021",
+      "name": "雨宮天",
+      "character": "フィーネ・ベルーケ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wb129c47a",
+      "actor_id": "va0082",
+      "name": "大橋彩香",
+      "character": "サンドレイン・ローゼンベルグ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wb129c47a",
+      "actor_id": "va0108",
+      "name": "梶裕貴",
+      "character": "シュタイン・フォン・R・ウォルダー"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wb129c47a",
+      "actor_id": "va0348",
+      "name": "葉山翔太",
+      "character": "フレディ・ゼクルス"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wb129c47a",
+      "actor_id": "va0825",
+      "name": "岸尾だいすけ",
+      "character": "ジェラルド・バルリング"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wb129c47a",
+      "actor_id": "va0832",
+      "name": "峯田大夢",
+      "character": "アルバート・ブルメスター"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wde34b447",
+      "actor_id": "va0103",
+      "name": "加隈亜衣",
+      "character": "ソフィエラ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wde34b447",
+      "actor_id": "va0399",
+      "name": "M・A・O",
+      "character": "エルメダ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wecee7e5e",
+      "actor_id": "va0232",
+      "name": "関根明良",
+      "character": "サテュラ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wecee7e5e",
+      "actor_id": "va0400",
+      "name": "増田俊樹",
+      "character": "バト"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wecee7e5e",
+      "actor_id": "va0449",
+      "name": "山下誠一郎",
+      "character": "テレマコス"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wecee7e5e",
+      "actor_id": "va0544",
+      "name": "竹内良太",
+      "character": "ダイマコス"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wecee7e5e",
+      "actor_id": "va0829",
+      "name": "立木文彦",
+      "character": "アンティゴノス"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wecee7e5e",
+      "actor_id": "va0833",
+      "name": "森山未來",
+      "character": "ナレーション"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0012",
+      "name": "朝井彩加",
+      "character": "ハッカ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0023",
+      "name": "安済知佳",
+      "character": "アンネロッサ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0035",
+      "name": "和泉風花",
+      "character": "シロタエ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0044",
+      "name": "井上喜久子",
+      "character": "ママにゃん"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0070",
+      "name": "榎木淳弥",
+      "character": "スタン"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0128",
+      "name": "河瀬茉希",
+      "character": "チークロ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0154",
+      "name": "小市眞琴",
+      "character": "王子"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0162",
+      "name": "小西克幸",
+      "character": "ヤジュウロウ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0212",
+      "name": "白砂沙帆",
+      "character": "ミケミケ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0218",
+      "name": "杉山紀彰",
+      "character": "ハイブチ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0236",
+      "name": "芹澤優",
+      "character": "葉猫"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0261",
+      "name": "田所陽向",
+      "character": "グレーターデーモン"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0267",
+      "name": "種﨑敦美",
+      "character": "ガリー"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0293",
+      "name": "徳留慎乃佑",
+      "character": "クロタマ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0339",
+      "name": "波多野翔",
+      "character": "マルコット"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0341",
+      "name": "花江夏樹",
+      "character": "モナルカ(黒)"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0350",
+      "name": "速水奨",
+      "character": "クロバネ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0356",
+      "name": "潘めぐみ",
+      "character": "少年"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0366",
+      "name": "日野聡",
+      "character": "クロウ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0659",
+      "name": "上田燿司",
+      "character": "四代目モシャモシャ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0687",
+      "name": "子安武人",
+      "character": "猫竜"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0823",
+      "name": "麻生智久",
+      "character": "ポムポラ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0824",
+      "name": "岩井映美里",
+      "character": "クルルカ"
+    },
+    {
+      "date": "2026-11-30",
+      "work_id": "wfa927772",
+      "actor_id": "va0830",
+      "name": "恒松あゆみ",
+      "character": "ナレーション"
     }
   ]
 }
