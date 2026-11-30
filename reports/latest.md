@@ -1,26 +1,26 @@
-# アクセスのまとめ（2026-11-22〜2026-11-28）
+# アクセスのまとめ（2026-11-23〜2026-11-29）
 
-作成：2026-11-29T12:06+09:00（GA4 は昨日まで、Search Console は 2026-10-30〜2026-11-26）
+作成：2026-11-30T12:32+09:00（GA4 は昨日まで、Search Console は 2026-10-31〜2026-11-27）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 12（前週比 -61%）／エンゲージ 11
+- セッション 11（前週比 -59%）／エンゲージ 11
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| Organic Search | 7 | 6 | 258 |
-| Organic Social | 5 | 5 | 1482 |
+| Organic Social | 6 | 6 | 1482 |
+| Organic Search | 5 | 5 | 141 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| /next | 2 | 2 | 188 |
 | /va/0062 | 2 | 2 | 62 |
 | /va/0433 | 2 | 2 | 221 |
 | / | 1 | 1 | 1199 |
+| /next | 1 | 1 | 71 |
 | /ranking | 1 | 1 | 18 |
 | /va/0080 | 1 | 1 | 19 |
+| /va/0234 | 1 | 1 | 0 |
 | /va/0473 | 1 | 1 | 17 |
-| /va/0696 | 1 | 0 | 0 |
 | /work/w4aef8908 | 1 | 1 | 16 |
 
 イベント：
@@ -28,58 +28,56 @@
 |---|---|
 | search | 17 |
 | click | 4 |
-| scroll | 4 |
 | va_open | 4 |
+| scroll | 3 |
 | vod_click | 3 |
 | ranking_click | 2 |
-| cast_click | 1 |
 | official_site_click | 1 |
 | special_click | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 26（前週比 -71%）
-- ユーザー 25（前週比 -71%）／うち新規 25
-- ページの表示 80（前週比 -65%）
-- エンゲージのあったセッション 22（前週比 -69%）
-- 1セッションあたりの滞在 68秒
+- セッション 19（前週比 -75%）
+- ユーザー 18（前週比 -75%）／うち新規 18
+- ページの表示 63（前週比 -68%）
+- エンゲージのあったセッション 16（前週比 -74%）
+- 1セッションあたりの滞在 86秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 14 | 11 |
-| google / organic | 5 | 4 |
-| x / social | 5 | 5 |
+| (direct) / (none) | 8 | 5 |
+| x / social | 6 | 6 |
+| google / organic | 3 | 3 |
 | yahoo / organic | 2 | 2 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 14 | 85.7% | 87 |
-| /next | 2 | 100.0% | 94 |
+| / | 8 | 75.0% | 151 |
 | /va/0062 | 2 | 100.0% | 31 |
 | /va/0433 | 2 | 100.0% | 110 |
+| /next | 1 | 100.0% | 71 |
 | /ranking | 1 | 100.0% | 18 |
 | /va/0080 | 1 | 100.0% | 19 |
 | /va/0206 | 1 | 0.0% | 0 |
+| /va/0234 | 1 | 100.0% | 0 |
 | /va/0473 | 1 | 100.0% | 17 |
-| /va/0696 | 1 | 0.0% | 0 |
 | /work/w4aef8908 | 1 | 100.0% | 16 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 80 | 227 | 25 |
-| session_start | 26 | 82 | 25 |
-| first_visit | 25 | 75 | 25 |
-| user_engagement | 22 | 69 | 15 |
-| search | 17 | 2 | 1 |
-| scroll | 12 | 14 | 10 |
-| click | 4 | 2 | 1 |
-| va_open | 4 | 2 | 1 |
+| page_view | 63 | 196 | 18 |
+| session_start | 19 | 68 | 18 |
+| user_engagement | 19 | 62 | 13 |
+| first_visit | 18 | 62 | 18 |
+| search | 17 | 0 | 1 |
+| scroll | 7 | 16 | 5 |
+| click | 4 | 1 | 1 |
+| va_open | 4 | 1 | 1 |
 | vod_click | 3 | 0 | 1 |
 | ranking_click | 2 | 0 | 1 |
-| cast_click | 1 | 0 | 1 |
-| official_site_click | 1 | 2 | 1 |
+| official_site_click | 1 | 1 | 1 |
 | special_click | 1 | 1 | 1 |
 
 ## 引用ポストから（直近28日、utm_campaign=quote）
@@ -91,16 +89,11 @@
 | (not set) | /va/0266 | 1 | 1 |
 | (not set) | /va/0275 | 1 | 1 |
 | (not set) | /work/wa147cdd6 | 1 | 0 |
+| w1bf13874_va0234_icon_20261128 | /va/0234 | 1 | 1 |
 
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
-| 20261122 | desktop | Chrome | Aspen | / | 1 | 0 |
-| 20261122 | desktop | Chrome | Burnaby | / | 1 | 8 |
-| 20261122 | desktop | Chrome | Glenview | / | 1 | 0 |
-| 20261122 | desktop | Chrome | Xinyi District | / | 1 | 0 |
-| 20261122 | desktop | Edge | Council Bluffs | / | 1 | 2 |
-| 20261122 | mobile | Chrome | Anyang-si | / | 1 | 0 |
 | 20261123 | desktop | Chrome | (not set) | / | 1 | 2 |
 | 20261123 | desktop | Chrome | Northwood | / | 1 | 0 |
 | 20261124 | desktop | Chrome | (not set) | /va/0206 | 1 | 0 |
@@ -113,18 +106,17 @@
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 7 | 2 |
-| Direct | desktop | Linux | 5 | 16 |
-| Organic Search | mobile | Android | 5 | 187 |
+| Direct | desktop | Linux | 4 | 8 |
+| Organic Search | mobile | Android | 4 | 70 |
+| Direct | desktop | Windows | 3 | 0 |
 | Organic Social | mobile | Android | 3 | 1396 |
-| Direct | mobile | Android | 1 | 0 |
 | Direct | mobile | iOS | 1 | 3 |
 | Organic Search | desktop | Windows | 1 | 71 |
-| Organic Search | mobile | iOS | 1 | 0 |
 | Organic Social | desktop | Windows | 1 | 40 |
+| Organic Social | mobile | iOS | 1 | 0 |
 | Organic Social | tablet | iOS | 1 | 46 |
 
-## Google 検索（2026-10-30〜2026-11-26）
+## Google 検索（2026-10-31〜2026-11-27）
 - クリック 12／表示 659
 
 ### 検索された言葉
