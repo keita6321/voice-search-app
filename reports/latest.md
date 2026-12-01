@@ -1,80 +1,72 @@
-# アクセスのまとめ（2026-11-23〜2026-11-29）
+# アクセスのまとめ（2026-11-24〜2026-11-30）
 
-作成：2026-11-30T12:32+09:00（GA4 は昨日まで、Search Console は 2026-10-31〜2026-11-27）
+作成：2026-12-01T19:58+09:00（GA4 は昨日まで、Search Console は 2026-11-01〜2026-11-28）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 11（前週比 -59%）／エンゲージ 11
+- セッション 8（前週比 -71%）／エンゲージ 8
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
 | Organic Social | 6 | 6 | 1482 |
-| Organic Search | 5 | 5 | 141 |
+| Direct | 1 | 1 | 9 |
+| Organic Search | 1 | 1 | 17 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
+| / | 2 | 2 | 1208 |
 | /va/0062 | 2 | 2 | 62 |
 | /va/0433 | 2 | 2 | 221 |
-| / | 1 | 1 | 1199 |
-| /next | 1 | 1 | 71 |
-| /ranking | 1 | 1 | 18 |
-| /va/0080 | 1 | 1 | 19 |
 | /va/0234 | 1 | 1 | 0 |
 | /va/0473 | 1 | 1 | 17 |
-| /work/w4aef8908 | 1 | 1 | 16 |
 
 イベント：
 | イベント | 回数 |
 |---|---|
 | search | 17 |
 | click | 4 |
+| scroll | 4 |
 | va_open | 4 |
-| scroll | 3 |
 | vod_click | 3 |
 | ranking_click | 2 |
 | official_site_click | 1 |
 | special_click | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 19（前週比 -75%）
-- ユーザー 18（前週比 -75%）／うち新規 18
-- ページの表示 63（前週比 -68%）
-- エンゲージのあったセッション 16（前週比 -74%）
-- 1セッションあたりの滞在 86秒
+- セッション 15（前週比 -75%）
+- ユーザー 14（前週比 -75%）／うち新規 14
+- ページの表示 54（前週比 -68%）
+- エンゲージのあったセッション 13（前週比 -75%）
+- 1セッションあたりの滞在 102秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 8 | 5 |
+| (direct) / (none) | 8 | 6 |
 | x / social | 6 | 6 |
-| google / organic | 3 | 3 |
-| yahoo / organic | 2 | 2 |
+| google / organic | 1 | 1 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 8 | 75.0% | 151 |
+| / | 8 | 87.5% | 154 |
 | /va/0062 | 2 | 100.0% | 31 |
 | /va/0433 | 2 | 100.0% | 110 |
-| /next | 1 | 100.0% | 71 |
-| /ranking | 1 | 100.0% | 18 |
-| /va/0080 | 1 | 100.0% | 19 |
 | /va/0206 | 1 | 0.0% | 0 |
 | /va/0234 | 1 | 100.0% | 0 |
 | /va/0473 | 1 | 100.0% | 17 |
-| /work/w4aef8908 | 1 | 100.0% | 16 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 63 | 196 | 18 |
-| session_start | 19 | 68 | 18 |
-| user_engagement | 19 | 62 | 13 |
-| first_visit | 18 | 62 | 18 |
+| page_view | 54 | 167 | 14 |
 | search | 17 | 0 | 1 |
-| scroll | 7 | 16 | 5 |
+| session_start | 15 | 59 | 14 |
+| user_engagement | 15 | 50 | 10 |
+| first_visit | 14 | 53 | 14 |
+| scroll | 8 | 15 | 6 |
 | click | 4 | 1 | 1 |
-| va_open | 4 | 1 | 1 |
+| va_open | 4 | 0 | 1 |
 | vod_click | 3 | 0 | 1 |
 | ranking_click | 2 | 0 | 1 |
 | official_site_click | 1 | 1 | 1 |
@@ -94,29 +86,29 @@
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
-| 20261123 | desktop | Chrome | (not set) | / | 1 | 2 |
-| 20261123 | desktop | Chrome | Northwood | / | 1 | 0 |
 | 20261124 | desktop | Chrome | (not set) | /va/0206 | 1 | 0 |
 | 20261124 | desktop | Chrome | Burnaby | / | 1 | 5 |
 | 20261124 | mobile | Safari | Ashburn | / | 1 | 3 |
 | 20261126 | desktop | Chrome | Minsk | / | 1 | 0 |
 | 20261126 | desktop | Chrome | San Francisco | / | 1 | 1 |
 | 20261128 | desktop | Chrome | Newport | / | 1 | 0 |
+| 20261130 | desktop | Chrome | Shinjuku City | / | 1 | 9 |
+| 20261130 | mobile | Android Webview | Council Bluffs | / | 1 | 14 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Linux | 4 | 8 |
-| Organic Search | mobile | Android | 4 | 70 |
-| Direct | desktop | Windows | 3 | 0 |
+| Direct | desktop | Linux | 3 | 6 |
+| Direct | desktop | Windows | 3 | 9 |
 | Organic Social | mobile | Android | 3 | 1396 |
+| Direct | mobile | Android | 1 | 14 |
 | Direct | mobile | iOS | 1 | 3 |
-| Organic Search | desktop | Windows | 1 | 71 |
+| Organic Search | mobile | Android | 1 | 17 |
 | Organic Social | desktop | Windows | 1 | 40 |
 | Organic Social | mobile | iOS | 1 | 0 |
 | Organic Social | tablet | iOS | 1 | 46 |
 
-## Google 検索（2026-10-31〜2026-11-27）
+## Google 検索（2026-11-01〜2026-11-28）
 - クリック 12／表示 659
 
 ### 検索された言葉
