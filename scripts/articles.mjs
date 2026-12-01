@@ -806,10 +806,9 @@ export function nextIndexPage(ctx, next, castLog = null) {
     const date = startLabel(work.start_date);
     const prev = ctx.prevSeasons?.[work.title] && ctx.partnerLinks?.[ctx.prevSeasons[work.title].provider];
     const names = cast.slice(0, 4).map(({ actor }, i) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="cast_click" data-ga-work-id="${esc(id)}" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${i + 1}" data-ga-page-type="next_index">${esc(actor.name)}</a>`);
-    // タイトルプレート（ジャンルの色・柄と作品名）と、作品紹介のキャッチコピー
+    // タイトルプレート（ジャンルの色・柄と作品名）。AI の下書きのキャッチコピーは出さない（2026-12-01）
     const thumb = miniPlate(work.title, `/work/${id}/`);
-    const catchCopy = ctx.notes?.[work.title]?.catch;
-    return `<li>${thumb}<div><span class="sched-day">${date ? `${Number(match[1])}/${Number(match[2])}${esc(date.slice(-3))}${countdown(work.start_date)}` : '放送日未定'}</span>${genreChip(work.title)}<a class="sched-title" href="/work/${esc(id)}/">${esc(work.title)}</a>${catchCopy ? `<div class="sched-catch">${esc(catchCopy)}</div>` : ''}<div class="sched-cast">${cast.length ? `${names.join('、')}${cast.length > 4 ? ` ほか${cast.length - 4}名` : ''}` : 'キャスト未発表'}</div>${prev ? `<a class="sched-chip" href="/work/${esc(id)}/#prev-h">前のシーズンはPrime Videoで</a>` : ''}</div></li>`;
+    return `<li>${thumb}<div><span class="sched-day">${date ? `${Number(match[1])}/${Number(match[2])}${esc(date.slice(-3))}${countdown(work.start_date)}` : '放送日未定'}</span>${genreChip(work.title)}<a class="sched-title" href="/work/${esc(id)}/">${esc(work.title)}</a><div class="sched-cast">${cast.length ? `${names.join('、')}${cast.length > 4 ? ` ほか${cast.length - 4}名` : ''}` : 'キャスト未発表'}</div>${prev ? `<a class="sched-chip" href="/work/${esc(id)}/#prev-h">前のシーズンはPrime Videoで</a>` : ''}</div></li>`;
   };
   const groups = new Map();
   for (const entry of works) {

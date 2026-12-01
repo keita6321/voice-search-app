@@ -333,7 +333,8 @@ try { workNotesForPlate = JSON.parse(await readFile(path.join(root, 'data', 'wor
 const nextForPlate = await readFile(path.join(root, 'data-next.json'), 'utf8').then(JSON.parse).catch(() => null);
 const plateTitles = [...Object.values(data.works), ...Object.values(nextForPlate?.works ?? {})].map(w => w.title);
 const plateJson = JSON.stringify(plateClientData(plateTitles)).replace(/</g, '\\u003c');
-const featuredTitles = Object.values(data.works).map(w => w.title).filter(t => workNotesForPlate[t]?.catch).map(t => splitTitle(t).main);
+// 注目作品の候補（配信先がある作品）の作品名だけ、Web フォントの文字に含める
+const featuredTitles = Object.values(data.works).filter(w => w.vod_links?.length).map(w => splitTitle(w.title).main);
 const fontHref = plateFontHref(featuredTitles);
 const plateFontHtml = `<!--plate-font-->${fontHref ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${escHtml(fontHref)}">` : ''}<!--/plate-font-->`;
 const template = rawTemplate.replace(/\d{4}年( ?)[冬春夏秋]アニメ/g, (_, space) => (space ? label.replace('年', '年 ') : label))
@@ -466,27 +467,29 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
-// トップの「今期の注目作品」：手書きの紹介（catch）があり、配信先がある作品。提携サービスで見られる作品を先に。
+// トップの「今期の注目作品」：配信先がある作品から20作品。運営者のひとことがある作品を先に、次に提携サービスで見られる作品、
+// その次にキャストの人数が多い作品。AI の下書きの文（キャッチコピー・タグ）は使わない（2026-12-01 オーナー判断）。
 // 画像は使わず、作品ごとのタイトルプレート（scripts/plate.mjs、data/work_style.json）で見せる
 const castByWork = castOf(data);
-const featured = Object.entries(notes)
-  .filter(([title, note]) => title !== '_about' && note.catch)
-  .map(([title, note]) => {
-    const entry = Object.entries(data.works).find(([, work]) => work.title === title);
-    if (!entry || !entry[1].vod_links?.length) return null;
-    const [id, work] = entry;
-    // 紹介文で独占配信とされている作品は、配信先データと食い違うおそれがあるのでバッジを出さない
-    const exclusive = JSON.stringify(note).includes('独占配信');
-    const partner = exclusive ? null : work.vod_links.find(v => partnerServices.includes(v.provider))?.provider ?? null;
+const FEATURED_MAX = 20;
+const featured = Object.entries(data.works)
+  .filter(([, work]) => work.vod_links?.length)
+  .map(([id, work]) => {
+    const title = work.title;
+    const partner = work.vod_links.find(v => partnerServices.includes(v.provider))?.provider ?? null;
     const plate = plateOf(title);
+    const castAll = castByWork.get(id) ?? [];
     // 主役級3人（作品ページのキャストと同じ順番）。役名は「・」より前の短い形
-    const cast = (castByWork.get(id) ?? []).slice(0, 3).map(({ actor, roles }) => ({ c: String(roles[0] ?? '').split(/[・（(]/)[0], n: actor.name }));
+    const cast = castAll.slice(0, 3).map(({ actor, roles }) => ({ c: String(roles[0] ?? '').split(/[・（(]/)[0], n: actor.name }));
     const { main, sub } = splitTitle(title);
-    return { id, title, t1: main, t2: sub, catch: note.catch, partner, owner: Boolean(ownerNoteOf(title)), genre: plate.key, label: plate.label, tags: plate.tags, cast };
+    // 運営者のひとことの最初の一文（カードに引用として出す）
+    const ownerNote = ownerNoteOf(title);
+    const quote = ownerNote ? String(ownerNote.comment).split('。')[0] + '。' : '';
+    return { id, title, t1: main, t2: sub, partner, owner: Boolean(ownerNote), quote, genre: plate.key, label: plate.label, cast, castCount: castAll.length };
   })
-  .filter(Boolean)
-  // 運営者のひとことがある作品を先に、次に提携サービスで見られる作品
-  .sort((a, b) => Number(b.owner) - Number(a.owner) || Number(Boolean(b.partner)) - Number(Boolean(a.partner)));
+  .sort((a, b) => Number(b.owner) - Number(a.owner) || Number(Boolean(b.partner)) - Number(Boolean(a.partner)) || b.castCount - a.castCount)
+  .slice(0, FEATURED_MAX)
+  .map(({ castCount, ...rest }) => rest);
 await writeFile(path.join(root, 'featured.json'), `${JSON.stringify({ season: data.season, works: featured })}\n`);
 let prevSeasons = {};
 try {
