@@ -7,6 +7,6 @@ VOD_PROVIDERS = {
     "ABEMA": "https://abema.tv/",  # A8 で提携中だが、商品リンクがなく文言の変更・リンク部分だけの使用が禁止のため、自前ボタンでは使わない（2026-11-17）
     "Netflix": "https://www.netflix.com/jp",
     "アニメタイムズ": "https://animetimes.com",
-    "DMM TV": "https://tv.dmm.com",
-    "Hulu": "https://www.hulu.jp",
+    "DMM TV": "https://t.afi-b.com/visit.php?a=514357d-c471067O&p=K998634n",  # afb の「自由テキスト」原稿（ID:471067、2026-12-01 提携）。リンク先は DMM TV のトップ
+    "Hulu": "https://t.afi-b.com/visit.php?a=G8792C-4297715w&p=K998634n",  # afb の「自由テキスト」原稿（2026-12-01 提携）。無料体験はないので「Huluで見る」で出す
 }

@@ -257,12 +257,14 @@ function coverage(worksWithVod) {
 }
 
 // 各サービスの料金と無料体験（公式のヘルプ・案内ページで確認した値だけ。確認できない項目は null）。確認日と出典も残す
-const VOD_PLANS_CHECKED = '2026年11月';
+// Prime Video など：2026年11月、DMM TV の無料期間と Hulu：2026年12月1日に確認
+const VOD_PLANS_CHECKED = '2026年11〜12月';
 const VOD_PLANS = {
   'Amazon Prime Video': { price: '600円', trial: '初回30日間', source: 'https://selectra.jp/streaming/amazon-prime' },
   'dアニメストア': { price: '660円', trial: '初回31日間※', source: 'https://animestore.docomo.ne.jp/animestore/CF/help_qa_charge' },
   'U-NEXT': { price: '2,189円', trial: '31日間', source: 'https://help.unext.jp/guide/detail/types-of-service-plan' },
-  'DMM TV': { price: '550円', trial: '初回あり※', source: 'https://support.dmm.com/premium/article/47489' },
+  'DMM TV': { price: '550円', trial: '初回14日間', source: 'https://www.cinematoday.jp/ent/?p=25207' },
+  'Hulu': { price: '1,320円', trial: 'なし', source: 'https://selectra.jp/streaming/news/hulu-price-increase-2026' },
   'ABEMA': { price: '680円〜※', trial: 'なし', source: 'https://www.cinematoday.jp/ent/?p=41980' },
 };
 
@@ -296,7 +298,7 @@ function compareTable(providers, partnerLinks) {
 ${rows}
 </tbody>
 </table>
-<p class="note">料金と無料体験は${VOD_PLANS_CHECKED}時点で各社の案内を確認したものです（${sources}）。「—」は、こちらでまだ確認できていない項目です（各社の公式サイトで確認してください）。dアニメストアの31日間はキャンペーン中の期間で、通常は7日間です。DMM TVの無料期間は登録ページに表示されます。ABEMAの680円は広告つきプランの料金で、広告なしのプランは1,180円です（公式サイトで確認してください）。無料期間が終わると自動で有料になります。リンクは提携しているサービスだけに付けています。</p>`;
+<p class="note">料金と無料体験は${VOD_PLANS_CHECKED}時点で各社の案内を確認したものです（${sources}）。「—」は、こちらでまだ確認できていない項目です（各社の公式サイトで確認してください）。dアニメストアの31日間はキャンペーン中の期間で、通常は7日間です。ABEMAの680円は広告つきプランの料金で、広告なしのプランは1,180円です（公式サイトで確認してください）。無料期間が終わると自動で有料になります。リンクは提携しているサービスだけに付けています。</p>`;
 }
 
 export function vodPage(ctx) {
@@ -428,12 +430,15 @@ export function castOf(data) {
 // 提携サービスの無料体験など。index.html の PARTNER_NOTES と同じ内容にする
 const PARTNER_OFFERS = {
   'Amazon Prime Video': { cta: '30日間無料で試す', note: '※Amazonプライム会員の初回のみ。無料期間が終わると月額600円（2026年11月時点。条件は公式サイトで確認してください）' },
+  'DMM TV': { cta: '14日間無料で試す', note: '※DMMプレミアムに初めて登録する場合のみ。無料期間が終わると月額550円（2026年12月時点。条件は公式サイトで確認してください）' },
+  // 無料体験がないので cta は null（ボタンは「Huluで見る」）
+  'Hulu': { cta: null, note: '※Huluに無料体験はありません。登録した日から月額1,320円（2026年12月時点。条件は公式サイトで確認してください）' },
 };
 const PARTNER_NOTES = Object.fromEntries(Object.entries(PARTNER_OFFERS).map(([k, v]) => [k, v.note]));
-const ctaText = provider => (PARTNER_OFFERS[provider] ? `${label(provider)}を${PARTNER_OFFERS[provider].cta}` : `${label(provider)}で見る`);
+const ctaText = provider => (PARTNER_OFFERS[provider]?.cta ? `${label(provider)}を${PARTNER_OFFERS[provider].cta}` : `${label(provider)}で見る`);
 // 作品ごとのボタン：「この作品は○○で配信中」＋「30日間無料で試す」（見放題かレンタルかはデータでわからないので、無料で見られるとは書かない）
 const workCtaHtml = provider => (PARTNER_OFFERS[provider]
-  ? `<span class="cta-main">この作品は${esc(label(provider))}で配信中</span><span class="cta-sub">${esc(PARTNER_OFFERS[provider].cta)} ↗</span>`
+  ? `<span class="cta-main">この作品は${esc(label(provider))}で配信中</span><span class="cta-sub">${esc(PARTNER_OFFERS[provider].cta || `${label(provider)}で見る`)} ↗</span>`
   : `${esc(ctaText(provider))} ↗`);
 
 // 作品紹介（data/work_notes.json）。中身は Claude の下書きで、運営者が確かめていないため、いまは出さない
@@ -568,7 +573,8 @@ export function workPages(ctx) {
   return Object.entries(data.works).filter(([id]) => !ctx.skip?.has(id)).map(([id, work]) => {
     const cast = byWork.get(id) ?? [];
     const vods = work.vod_links ?? [];
-    const partners = vods.filter(v => partnerServices.includes(v.provider));
+    // 提携サービスは partnerServices の順（Prime Video → DMM TV → Hulu。無料体験があるものを先に）
+    const partners = vods.filter(v => partnerServices.includes(v.provider)).sort((a, b) => partnerServices.indexOf(a.provider) - partnerServices.indexOf(b.provider));
     const others = vods.filter(v => !partnerServices.includes(v.provider));
     const names = vods.map(v => label(v.provider));
 
