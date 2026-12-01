@@ -263,8 +263,8 @@ const VOD_PLANS = {
   'Amazon Prime Video': { price: '600円', trial: '初回30日間', source: 'https://selectra.jp/streaming/amazon-prime' },
   'dアニメストア': { price: '660円', trial: '初回31日間※', source: 'https://animestore.docomo.ne.jp/animestore/CF/help_qa_charge' },
   'U-NEXT': { price: '2,189円', trial: '31日間', source: 'https://help.unext.jp/guide/detail/types-of-service-plan' },
-  'DMM TV': { price: '550円', trial: '初回14日間', source: 'https://www.cinematoday.jp/ent/?p=25207' },
-  'Hulu': { price: '1,320円', trial: 'なし', source: 'https://selectra.jp/streaming/news/hulu-price-increase-2026' },
+  'DMM TV': { price: '550円', trial: '初回14日間', source: 'https://tv.dmm.com/vod/' },  // 公式サイトで運営者が確認（2026-12-01）
+  'Hulu': { price: '1,320円', trial: 'なし', source: 'https://www.hulu.jp/' },  // 公式サイトで運営者が確認（2026-12-01）
   'ABEMA': { price: '680円〜※', trial: 'なし', source: 'https://www.cinematoday.jp/ent/?p=41980' },
 };
 
