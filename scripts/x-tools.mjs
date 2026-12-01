@@ -119,11 +119,19 @@ ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
 <h1>X 運用ツール</h1>
 <p class="sub">自分専用のページです（検索には出ません）。データは毎週月曜に更新されます。最終更新：<span id="updated"></span></p>
 <div class="box">
+<h3 style="margin-top:4px">平日の夜（30分）</h3>
 <ol class="steps">
-<li>毎日：引用ポストを3件（公式ポストの URL を貼って「X で開く」）</li>
-<li>毎日：通知への返信・いいね</li>
-<li>月曜：下の「週のデータポスト」を X の予約投稿に入れる</li>
+<li><b>新キャスト速報</b>を1件（10分）：本文はURLなし。投稿したら自分のポストに返信して「リプ欄に貼る文」を貼る</li>
+<li><b>引用ポスト</b>を1件（10分）：本文はURLなし、URLはリプ欄</li>
+<li>通知への返信・同じ作品の話題をしている人のポストへの返信（10分）</li>
 </ol>
+<h3>土日の夜（2時間）</h3>
+<ol class="steps">
+<li>下の「週のデータポスト」を投稿し、平日分の新キャスト速報を予約投稿に入れる（30分）</li>
+<li>来期の作品から1〜2作品の「運営者のひとこと」を書いて Claude に渡す（60分）</li>
+<li>アクセスのまとめを見て、伸びた投稿の型を Claude に伝える（30分）</li>
+</ol>
+<p class="hint">URL付きの投稿は X で届きにくいため、URLはリプ欄に分けています（2026-12-02 から）。3月末までは、まずフォロワーとプロフィールからの流入を増やすことを優先します。</p>
 </div>
 
 <h2>引用ポストの文面メーカー</h2>
@@ -155,12 +163,19 @@ ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
 <label for="quote">公式ポストの URL（貼ると引用ポストになります）</label>
 <input id="quote" type="url" placeholder="https://x.com/…/status/…">
 <p class="count" id="count"></p>
-<div class="row"><a class="btn" id="intent" href="#" target="_blank" rel="noopener">X で開く</a><button class="ghost" id="copy" type="button">文面をコピー</button></div>
-<p class="hint">セリフの話者は決めつけない／1つの公式ポストに引用は1回まで／リンク付きは1件ずつ時間を空ける</p>
+<div class="row"><a class="btn" id="intent" href="#" target="_blank" rel="noopener">X で開く</a><button class="ghost" id="copy" type="button">本文をコピー</button></div>
+<label for="reply">リプ欄に貼る文（投稿したあと、自分のポストに返信して貼る）</label>
+<textarea id="reply" style="min-height:90px"></textarea>
+<div class="row"><button class="ghost" id="copyReply" type="button">リプ欄の文をコピー</button></div>
+<p class="hint">セリフの話者は決めつけない／1つの公式ポストに引用は1回まで／本文にはURLを入れない</p>
 </div>
 
+<h2>新キャスト速報</h2>
+<p class="sub">直近14日にわかった来期の新キャストを、作品ごとにまとめた下書きです（新しい順）。本文にURLは入れず、X の中で完結させます。気になった人向けに、リプ欄に貼る文も付けています。</p>
+<div id="news"></div>
+
 <h2>週のデータポスト</h2>
-<p class="sub">文面をコピーし、画像を保存して、X の予約投稿に入れてください。スマホなら「共有」で画像と文面をそのまま X に送れます。</p>
+<p class="sub">本文をコピーし、画像を保存して投稿してください。スマホなら「共有」で画像と本文をそのまま X に送れます。URLは投稿のあと、リプ欄に貼ります。</p>
 <div id="cards"></div>
 </main>
 <script id="payload" type="application/json">${payload}</script>
@@ -222,25 +237,27 @@ function bodies() {
     const role = w ? roleOf(a, wi) : '';
     const who = role ? role + '役の' + a.name + 'さん' : a.name + 'さん';
     const others = othersOf(a, wi);
+    // [ラベル, 本文（URLなし）, リプ欄に貼る文（URLあり）]。URLを本文に入れると X で届きにくいので、リプ欄に分ける（2026-12-02）
     if (a.n > 0) {
       const list = others.length ? '\\n' + others.slice(0, 2).join('、') + (others.length > 2 ? ' ほか' : '') : '';
-      out.push(['今期の出演作', (named ? '今期は' : who + 'は、今期') + a.n + '作品に出演中🎙' + list + '\\n出演作と配信先はこちら👇\\n' + url('now')]);
+      out.push(['今期の出演作', (named ? '今期は' : who + 'は、今期') + a.n + '作品に出演中🎙' + list, a.name + 'さんの出演作と配信先はこちら👇\\n' + url('now')]);
     }
     const famous = famousOf(a);
     if (famous.length) {
       const fam = famous.slice(0, 3).map(([t, c]) => (c ? c.split('、')[0] + '（' + brief(t) + '）' : brief(t))).join('、');
-      out.push(['代表作から', (named ? '代表作は、' : who + 'といえば、') + fam + '🎙\\n今期の出演作と代表作はこちら👇\\n' + url('famous')]);
+      out.push(['代表作から', (named ? '代表作は、' : who + 'といえば、') + fam + '🎙', a.name + 'さんの今期の出演作と代表作はこちら👇\\n' + url('famous')]);
     }
     const nx = a.next.find(x => !w || x.w !== w.id);
     if (nx) {
-      out.push(['来期の出演', a.name + 'さん、来期は「' + brief(nx.t) + '」の' + nx.c + '役！\\n'
-        + (a.n > 0 ? '今期は' + a.n + '作品に出演中なので、放送前にチェックできます📺' : '来期の出演予定と代表作はこちら📺') + '\\n' + url('next')]);
+      out.push(['来期の出演', a.name + 'さん、来期は「' + brief(nx.t) + '」の' + nx.c + '役！'
+        + (a.next.length > 1 ? '\\n来期はこれで' + a.next.length + '作品' : '') + (a.n > 0 ? '\\n今期も' + a.n + '作品に出演中です' : ''),
+        a.name + 'さんの来期の出演予定と今期の出演作はこちら📺\\n' + url('next')]);
     }
   }
   if (w) {
     const wurl = utm('/work/' + w.id + '/', 'quote', w.id + '_work');
-    if (!w.x && w.v) out.push(['作品ページ（配信）', '「' + brief(w.t) + '」は配信でも見られます📺\\n見逃した回も追いつけます\\nキャストが今期ほかに出ている作品もまとめました👇\\n' + wurl]);
-    if (w.x) out.push(['作品ページ（来期）', '「' + brief(w.t) + '」のキャスト、今期はほかに何に出てる？🎙\\n放送前にチェック👇\\n' + wurl]);
+    if (!w.x && w.v) out.push(['作品ページ（配信）', '「' + brief(w.t) + '」は配信でも見られます📺\\n見逃した回も追いつけます', 'キャストと配信先、キャストが今期ほかに出ている作品はこちら👇\\n' + wurl]);
+    if (w.x) out.push(['作品ページ（来期）', '「' + brief(w.t) + '」のキャスト、今期はほかに何に出てる？🎙', '放送日とキャストの一覧はこちら👇\\n' + wurl]);
   }
   return out;
 }
@@ -277,8 +294,9 @@ let chosen = 0;
 function renderVariants() {
   const vs = bodies(), vb = $('#variants'); vb.innerHTML = '';
   if (chosen >= vs.length) chosen = 0;
-  vs.forEach(([l, t], i) => chipBtn(vb, l, '', i === chosen, () => { chosen = i; $('#text').value = t; [...vb.children].forEach((c, k) => c.classList.toggle('on', k === i)); update(); }));
+  vs.forEach(([l, t, r], i) => chipBtn(vb, l, '', i === chosen, () => { chosen = i; $('#text').value = t; $('#reply').value = r || ''; [...vb.children].forEach((c, k) => c.classList.toggle('on', k === i)); update(); }));
   $('#text').value = vs[chosen] ? vs[chosen][1] : '';
+  $('#reply').value = vs[chosen] ? vs[chosen][2] || '' : '';
   update();
 }
 function fullText() {
@@ -299,7 +317,11 @@ $('#tags').addEventListener('input', () => {
 $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(fullText()); $('#copy').textContent = 'コピーしました'; }
   catch { $('#text').select(); document.execCommand('copy'); $('#copy').textContent = 'コピーしました'; }
-  setTimeout(() => { $('#copy').textContent = '文面をコピー'; }, 1500);
+  setTimeout(() => { $('#copy').textContent = '本文をコピー'; }, 1500);
+};
+$('#copyReply').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#reply').value); } catch { $('#reply').select(); document.execCommand('copy'); }
+  $('#copyReply').textContent = 'コピーしました'; setTimeout(() => { $('#copyReply').textContent = 'リプ欄の文をコピー'; }, 1500);
 };
 // 今日の狙い目（日替わりで5人）。選ぶと、その人の来期の作品が「公式ポストの作品」に入る
 const strong = P.actors.filter(a => a.next.length && a.n >= 5);
@@ -318,6 +340,45 @@ $('#q').addEventListener('input', () => {
   P.actors.filter(a => norm(a.name).includes(q) || norm(a.reading).includes(q)).sort((a, b) => b.n - a.n).slice(0, 8)
     .forEach(a => chipBtn(box, a.name, '声優・今期' + a.n, false, () => { ST.actor = a; ST.work = null; render(true); }));
 });
+
+// ---- 新キャスト速報（直近14日、作品ごと、新しい順）。URLなしの本文と、リプ欄に貼る文 ----
+(() => {
+  const box = $('#news');
+  if (!P.newCast.length) { box.innerHTML = '<p class="empty">直近の新キャストはありません。</p>'; return; }
+  const byId = new Map(P.actors.map(a => [a.id, a]));
+  const start = new Map(P.schedule.map(s => [s.id, s.d]));
+  const latest = P.newCast.reduce((m, e) => e.date > m ? e.date : m, '');
+  const from = new Date(Date.parse(latest) - 14 * 864e5).toISOString().slice(0, 10);
+  const groups = new Map();
+  for (const e of P.newCast.filter(e => e.date > from)) {
+    if (!groups.has(e.w)) groups.set(e.w, { w: e.w, t: e.t, date: e.date, list: [] });
+    const g = groups.get(e.w); if (e.date > g.date) g.date = e.date; g.list.push(e);
+  }
+  const season = (P.nextLabel.match(/(春|夏|秋|冬)アニメ/) || [''])[0];
+  const md = d => { const [, m, dd] = d.split('-').map(Number); return m + '/' + dd; };
+  [...groups.values()].sort((a, b) => b.date.localeCompare(a.date) || b.list.length - a.list.length).slice(0, 8).forEach(g => {
+    // 来期の出演が多い人から並べる（「冬は計N作品」がいちばんのフックになる）
+    const rows = g.list.map(e => ({ e, a: byId.get(e.id) })).sort((x, y) => (y.a?.next.length || 0) - (x.a?.next.length || 0) || (y.a?.n || 0) - (x.a?.n || 0));
+    const lines = rows.slice(0, 5).map(({ e, a }) => '・' + (e.c ? e.c + '：' : '') + e.name + (a && a.next.length >= 2 ? '（' + (season ? season[0] : '来期') + 'は計' + a.next.length + '作品）' : ''));
+    const d = start.get(g.w);
+    const text = '【' + (season || '来期') + 'の新キャスト🎙】\\n「' + brief(g.t) + '」' + (d ? '（' + md(d) + '〜）' : '') + '\\n' + lines.join('\\n') + (rows.length > 5 ? '\\nほか' + (rows.length - 5) + '名' : '') + '\\n' + tagOf(g.t) + (season ? ' #' + season : '');
+    const reply = 'キャストと放送日の一覧はこちら👇\\n' + utm('/work/' + g.w + '/', 'castnews', g.w);
+    const b = document.createElement('div'); b.className = 'box';
+    const h = document.createElement('h3'); h.textContent = brief(g.t) + '（' + md(g.date) + ' 判明・' + g.list.length + '名）'; b.appendChild(h);
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.minHeight = '150px'; b.appendChild(ta);
+    const cnt = document.createElement('p'); cnt.className = 'count'; b.appendChild(cnt);
+    const lab = document.createElement('label'); lab.textContent = 'リプ欄に貼る文'; b.appendChild(lab);
+    const rta = document.createElement('textarea'); rta.value = reply; rta.style.minHeight = '80px'; b.appendChild(rta);
+    const row = document.createElement('div'); row.className = 'row';
+    const open = document.createElement('a'); open.className = 'btn'; open.target = '_blank'; open.rel = 'noopener'; open.textContent = 'X で開く';
+    const copyR = document.createElement('button'); copyR.type = 'button'; copyR.className = 'ghost'; copyR.textContent = 'リプ欄の文をコピー';
+    copyR.onclick = async () => { try { await navigator.clipboard.writeText(rta.value); } catch { rta.select(); document.execCommand('copy'); } copyR.textContent = 'コピーしました'; setTimeout(() => { copyR.textContent = 'リプ欄の文をコピー'; }, 1500); };
+    const sync = () => { const w = weight(ta.value); cnt.textContent = '文字数の目安：' + w + ' / 280'; cnt.className = 'count' + (w > 280 ? ' over' : ''); open.href = 'https://x.com/intent/post?text=' + encodeURIComponent(ta.value); };
+    ta.addEventListener('input', sync); sync();
+    row.append(open, copyR); b.appendChild(row);
+    box.appendChild(b);
+  });
+})();
 
 // ---- 週のデータポスト（文面＋画像） ----
 const FONT = "'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif";
@@ -348,12 +409,27 @@ function drawCard(canvas, { kicker, title, rows, foot }) {
   ctx.fillStyle = '#c9c1dc'; ctx.font = '700 22px ' + FONT; ctx.fillText(foot, 64, H - 34);
   ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = '800 24px ' + FONT; ctx.fillText('ANIME CAST NOW', W - 64, H - 34); ctx.textAlign = 'left';
 }
-function addCard({ name, text, card }) {
+// 本文から「案内の1行＋URL」を抜き出して、リプ欄に貼る文に分ける（URLは本文に入れない）
+function splitUrl(text) {
+  const L = text.split('\\n'), i = L.findIndex(l => /^https?:\\/\\//.test(l));
+  if (i < 0) return [text, ''];
+  const from = i > 0 && /👇$/.test(L[i - 1]) ? i - 1 : i;
+  const reply = L.slice(from, i + 1).join('\\n');
+  const body = L.slice(0, from).concat(L.slice(i + 1)).join('\\n').replace(/\\n{2,}/g, '\\n');
+  return [body, reply];
+}
+function addCard({ name, text: raw, card }) {
+  const [text, reply] = splitUrl(raw);
   const box = document.createElement('div'); box.className = 'box';
   const h = document.createElement('h3'); h.textContent = name; box.appendChild(h);
   const ta = document.createElement('textarea'); ta.value = text; box.appendChild(ta);
   const canvas = document.createElement('canvas'); box.appendChild(canvas);
   drawCard(canvas, card);
+  let rta = null;
+  if (reply) {
+    const lab = document.createElement('label'); lab.textContent = 'リプ欄に貼る文'; box.appendChild(lab);
+    rta = document.createElement('textarea'); rta.value = reply; rta.style.minHeight = '80px'; box.appendChild(rta);
+  }
   const row = document.createElement('div'); row.className = 'row';
   const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ghost'; copy.textContent = '文面をコピー';
   copy.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); copy.textContent = 'コピーしました'; } catch { ta.select(); document.execCommand('copy'); copy.textContent = 'コピーしました'; } setTimeout(() => { copy.textContent = '文面をコピー'; }, 1500); };
@@ -361,6 +437,11 @@ function addCard({ name, text, card }) {
   const fileName = 'animecastnow-' + name.replace(/[^\\w\\u3040-\\u30ff\\u4e00-\\u9fff]+/g, '-') + '.png';
   save.onclick = () => canvas.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
   row.append(copy, save);
+  if (rta) {
+    const copyR = document.createElement('button'); copyR.type = 'button'; copyR.className = 'ghost'; copyR.textContent = 'リプ欄の文をコピー';
+    copyR.onclick = async () => { try { await navigator.clipboard.writeText(rta.value); } catch { rta.select(); document.execCommand('copy'); } copyR.textContent = 'コピーしました'; setTimeout(() => { copyR.textContent = 'リプ欄の文をコピー'; }, 1500); };
+    row.append(copyR);
+  }
   if (navigator.canShare) {
     const share = document.createElement('button'); share.type = 'button'; share.textContent = '共有（X に送る）';
     share.onclick = () => canvas.toBlob(async blob => {
@@ -380,7 +461,7 @@ if (P.top.length) {
   const lines = P.top.slice(0, 3).map(a => a.rank + '位 ' + a.name + '（' + a.n + '作品）').join('\\n');
   addCard({
     name: '今期の出演作が多い声優 TOP10',
-    text: '今期（' + P.seasonLabel + '）、出演作が多い声優 TOP10🎙\\n' + lines + '\\n4位以下は画像で👀\\n\\n声優名で出演作と配信先を検索👇\\n' + utm('/ranking/', 'datapost') + '\\n#今期アニメ #声優',
+    text: '今期（' + P.seasonLabel + '）、出演作が多い声優 TOP10🎙\\n' + lines + '\\n4位以下は画像で👀\\nあなたの推しは何位でしたか？\\n\\n声優名で出演作と配信先を検索👇\\n' + utm('/ranking/', 'datapost') + '\\n#今期アニメ #声優',
     card: { kicker: P.seasonLabel + '｜配信中の作品で集計・同数は五十音順で10人まで', title: '今期の出演作が多い声優 TOP10', rows: P.top.map(a => ({ lead: a.rank + '位', main: a.name, right: a.n + '作品' })), foot: 'animecastnow.com で声優名を検索' },
   });
 }

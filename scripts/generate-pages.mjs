@@ -137,7 +137,13 @@ function makeNextDescription(actor, upcoming) {
 }
 
 // upcoming: { label, works, roles } 来期の出演予定（なければ null）
+// 今期（配信あり）と来期の出演作が合わせて1作品以下の声優ページは中身が薄いので、noindex にしてサイトマップから外す（2026-12-02、方針B）
+function isThinActor(roles, upcoming) {
+  return new Set(roles.map(r => r.work_id)).size + new Set((upcoming?.roles ?? []).map(r => r.work_id)).size <= 1;
+}
+
 function makePage(template, actor, roles, works, pageId, label, upcoming = null) {
+  const thin = isThinActor(roles, upcoming);
   const pageUrl = `${origin}/va/${pageId}/`;
   const nextOnly = !roles.length;
   // 検索は声優名だけで来ることが多いので、名前を先頭に、「声優」「出演作」「配信先」を入れる
@@ -188,6 +194,7 @@ function makePage(template, actor, roles, works, pageId, label, upcoming = null)
     actorOg = `${origin}/og/va/${toPageId(actor.actor_id)}.jpg?v=${createHash('sha1').update(bytes).digest('hex').slice(0, 8)}`;
   } catch {}
   const metadata = [
+    ...(thin ? ['<meta name="robots" content="noindex, follow">'] : []),
     `<meta name="description" content="${escapeHtml(description)}">`,
     `<link rel="canonical" href="${pageUrl}">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
@@ -380,7 +387,7 @@ for (const actor of data.voice_actors) {
   }
   seenIds.add(pageId);
   const roles = actor.roles.filter(role => data.works[role.work_id]?.vod_links?.length);
-  if (roles.length) actors.push({ actor, roles, pageId });
+  if (roles.length) actors.push({ actor, roles, pageId, thin: isThinActor(roles, upcomingById.get(actor.actor_id)?.upcoming) });
 }
 
 for (const { actor, roles, pageId } of actors) {
@@ -396,7 +403,7 @@ for (const [actorId, { actor, upcoming }] of upcomingById) {
   const directory = path.join(root, 'va', pageId);
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), makePage(template, actor, [], data.works, pageId, label, upcoming));
-  nextOnlyActors.push({ pageId });
+  nextOnlyActors.push({ pageId, thin: isThinActor([], upcoming) });
 }
 
 // 声優詳細で読み込む過去作（/past/va0001.json）。今期・来期の声優の分だけ
@@ -532,7 +539,7 @@ for (const { id, html } of works) {
 const indexedWorkUrls = works.filter(w => w.indexed).map(w => `${origin}/work/${w.id}/`);
 
 const sitemapDate = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-const sitemapUrls = [`${origin}/`, `${origin}/ranking/`, `${origin}/vod/`, `${origin}/work/`, ...(next ? [`${origin}/next/`, `${origin}/next/ranking/`] : []), `${origin}/costar/`, `${origin}/sequel/`, ...seasonUrls, ...indexedWorkUrls, `${origin}/about/`, `${origin}/privacy/`, ...[...actors, ...nextOnlyActors].map(({ pageId }) => `${origin}/va/${pageId}/`)];
+const sitemapUrls = [`${origin}/`, `${origin}/ranking/`, `${origin}/vod/`, `${origin}/work/`, ...(next ? [`${origin}/next/`, `${origin}/next/ranking/`] : []), `${origin}/costar/`, `${origin}/sequel/`, ...seasonUrls, ...indexedWorkUrls, `${origin}/about/`, `${origin}/privacy/`, ...[...actors, ...nextOnlyActors].filter(({ thin }) => !thin).map(({ pageId }) => `${origin}/va/${pageId}/`)];
 // lastmod は、中身が変わったページだけ進める（毎回すべて今日にすると、Google が lastmod を当てにしなくなる）。
 // ページごとの中身のハッシュと更新日を data/sitemap-state.json に残す。日付や「あと○日」など毎回変わる部分は除いて比べる。
 const statePath = path.join(root, 'data', 'sitemap-state.json');
@@ -580,6 +587,7 @@ await writeFile(path.join(root, 'sitemap.xml'), sitemap);
 await ensureRobotsSitemap();
 if (next) console.log(`Next season (${nextLabel}): ${nextWorkIds.size} works, ${upcomingById.size} actors (${nextOnlyActors.length} next-only pages).`);
 console.log(`Past works: ${pastCount} actors.`);
+console.log(`Thin voice actor pages (noindex, not in sitemap): ${[...actors, ...nextOnlyActors].filter(({ thin }) => thin).length}`);
 console.log(`Generated ${actors.length} voice actor pages, ${works.length} work pages (${indexedWorkUrls.length} indexed) and sitemap.xml.`);
 if (registry) {
   console.log(`Kept ${noWorksCount} pages without current works (noindex) and ${redirectCount} redirect pages from the ID registry.`);

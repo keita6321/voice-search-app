@@ -71,6 +71,15 @@ npm run posts -- --start YYYY-MM-DD --days 7 --campaign 2027winter --season-tag 
   - `vod_click` / `feature_click` / `special_click` / `share_native_click` / `costar_click` / `cast_click` / `ranking_click` / `list_open` / `x_follow_click` / `news_click` など。
   - 新しいイベントは `clickParams` に追加する。
 
+## 方針B（2026-12-02 から、2027-03-31 に判断）
+
+- X を主役に、サイトはデータ置き場にする。2026-11 のコアアップデート後に検索の表示がほぼ 0 になったため。
+- X の投稿は本文にURLを入れず、URLは自分のポストへの返信（リプ欄）に貼る。新キャスト速報・ランキング画像など、X の中で完結する投稿を中心にする（/tools/x/ が下書きを作る）。
+- 今期（配信あり）＋来期の出演作が合わせて1作品以下の声優ページは noindex にし、サイトマップから外す（`scripts/generate-pages.mjs` の `isThinActor`）。ページ自体は残す。
+- 冬アニメのページ（/next/ など）に運営者のひとことを足していく（本人の言葉だけ）。
+- オーナーの時間：平日は夜30分、土日は夜2時間。作業はこの範囲に収まるように組む。
+- 判断：3月末に、日本からの月間セッション100以上 または afb の成果1件。
+
 ## アクセスのまとめ（.github/workflows/analytics.yml）
 
 - 毎朝 7:23 JST に GA4 と Search Console の数字を取って、`analytics` ブランチの `reports/latest.md`（まとめ）と `reports/YYYY-MM-DD.json`（数字そのもの）に残す。main には入れない。
