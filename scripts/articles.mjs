@@ -395,7 +395,7 @@ function ownerSection(title) {
   const n = ownerNoteOf(title);
   if (!n) return '';
   const [y, m, d] = String(n.date).split('-').map(Number);
-  return `<section class="owner-note" aria-labelledby="owner-h"><h2 id="owner-h">運営者のひとこと</h2>
+  return `<section class="owner-note" aria-labelledby="owner-h"><h2 id="owner-h">運営者のひとこと${n.before ? '（放送前）' : ''}</h2>
 <p class="owner-meta"><b>ゆすら</b>（<a href="/about/#owner">運営者について</a>）・${esc(n.watched)}（${y}年${m}月${d}日時点）</p>
 <p>${esc(n.comment)}</p>
 ${n.recommend ? `<p class="owner-rec"><b>こんな人におすすめ</b>${esc(n.recommend)}</p>` : ''}</section>`;
