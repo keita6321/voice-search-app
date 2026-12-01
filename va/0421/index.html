@@ -292,7 +292,7 @@ const SERVICE_LABEL={'Amazon Prime Video':'Prime Video'};
 // それ以外は「ほかの配信」として文字だけで案内する（未提携のサービスへは送客しない）。
 // 提携できたら、vod_providers.py のURLをアフィリエイトリンクに差し替え、ここに追加する。
 // ABEMA（A8）は、広告コードの文言変更・リンク部分だけの使用が禁止のため外している（2026-11-17）
-const PARTNER_SERVICES=new Set(['Amazon Prime Video']);
+const PARTNER_SERVICES=new Set(['Amazon Prime Video','DMM TV','Hulu']);
 // 作品のタイトルプレート（ジャンルごとの色・柄・書体・アイコン）。中身は scripts/generate-pages.mjs が data/work_style.json から差し込む。他社の画像は使わない
 // 特集タイルの背景の飾り（自前の SVG）。来期＝カレンダー、ランキング＝王冠
 const SP_DECO={
@@ -307,11 +307,12 @@ const plateHtml=w=>{const p=plateOf(w.title);const t=w.t1||w.title;const size=t.
 // 作品数が同じなら、この順で優先する（無料体験があるサービスを先に）
 const partnerRank=p=>{const i=[...PARTNER_SERVICES].indexOf(p);return i<0?99:i};
 // 提携サービスの無料体験など（各社公式で条件を確認してから書く。確認日も入れる）。scripts/articles.mjs の PARTNER_NOTES と同じ内容にする
-const PARTNER_OFFERS={'Amazon Prime Video':{cta:'30日間無料で試す',note:'※Amazonプライム会員の初回のみ。無料期間が終わると月額600円（2026年11月時点。条件は公式サイトで確認してください）'}};
+const PARTNER_OFFERS={'Amazon Prime Video':{cta:'30日間無料で試す',note:'※Amazonプライム会員の初回のみ。無料期間が終わると月額600円（2026年11月時点。条件は公式サイトで確認してください）'},'DMM TV':{cta:'14日間無料で試す',note:'※DMMプレミアムに初めて登録する場合のみ。無料期間が終わると月額550円（2026年12月時点。条件は公式サイトで確認してください）'},'Hulu':{cta:null,note:'※Huluに無料体験はありません。登録した日から月額1,320円（2026年12月時点。条件は公式サイトで確認してください）'}};
 const PARTNER_NOTES=Object.fromEntries(Object.entries(PARTNER_OFFERS).map(([k,v])=>[k,v.note]));
 // 作品ごとのボタン：「この作品は○○で配信中」＋「30日間無料で試す」（見放題かレンタルかはわからないので、無料で見られるとは書かない）
-const workCtaHtml=p=>PARTNER_OFFERS[p]?`<b>この作品は${esc(serviceLabel(p))}で配信中</b><small>${esc(PARTNER_OFFERS[p].cta)}</small>`:esc(ctaText(p));
-const ctaText=p=>PARTNER_OFFERS[p]?`${serviceLabel(p)}を${PARTNER_OFFERS[p].cta}`:`${serviceLabel(p)}で見る`;
+// 無料体験のないサービス（Hulu）は cta を null にして「○○で見る」にする
+const workCtaHtml=p=>PARTNER_OFFERS[p]?`<b>この作品は${esc(serviceLabel(p))}で配信中</b><small>${esc(PARTNER_OFFERS[p].cta||`${serviceLabel(p)}で見る`)}</small>`:esc(ctaText(p));
+const ctaText=p=>PARTNER_OFFERS[p]?.cta?`${serviceLabel(p)}を${PARTNER_OFFERS[p].cta}`:`${serviceLabel(p)}で見る`;
 // この声優の今期の出演作を、提携サービスで何作品見られるか（いちばん多い提携サービス）
 function partnerFor(a){
   const roles=a.roles.filter(r=>D.works[r.work_id]?.vod_links?.length);
@@ -364,7 +365,7 @@ function bestVodHtml(a){
 }
 const serviceLabel=name=>SERVICE_LABEL[name]||name;
 function vodLinksHtml(w,r,a){
-  const partners=w.vod_links.filter(v=>PARTNER_SERVICES.has(v.provider)),others=w.vod_links.filter(v=>!PARTNER_SERVICES.has(v.provider));
+  const partners=w.vod_links.filter(v=>PARTNER_SERVICES.has(v.provider)).sort((a,b)=>partnerRank(a.provider)-partnerRank(b.provider)),others=w.vod_links.filter(v=>!PARTNER_SERVICES.has(v.provider));
   const pageType=location.pathname.startsWith('/va/')?'va_detail':'home';
   return partners.map((v,index)=>`<a class="vod" href="${esc(v.url)}" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" data-ga-position="${index+1}" data-ga-page-type="${pageType}" target="_blank" rel="sponsored noopener"><span class="vod-txt">${workCtaHtml(v.provider)}</span><i class="vod-go" aria-hidden="true">↗</i></a>`).join('')
     +(others.length?`<p class="vod-others"><span>${partners.length?'ほかの配信':'配信'}</span>${esc(others.map(v=>serviceLabel(v.provider)).join('・'))}</p>`:'');

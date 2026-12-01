@@ -476,7 +476,7 @@ const featured = Object.entries(data.works)
   .filter(([, work]) => work.vod_links?.length)
   .map(([id, work]) => {
     const title = work.title;
-    const partner = work.vod_links.find(v => partnerServices.includes(v.provider))?.provider ?? null;
+    const partner = partnerServices.find(p => work.vod_links.some(v => v.provider === p)) ?? null;
     const plate = plateOf(title);
     const castAll = castByWork.get(id) ?? [];
     // 主役級3人（作品ページのキャストと同じ順番）。役名は「・」より前の短い形
