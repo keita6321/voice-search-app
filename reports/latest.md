@@ -1,71 +1,59 @@
-# アクセスのまとめ（2026-11-25〜2026-12-01）
+# アクセスのまとめ（2026-11-26〜2026-12-02）
 
-作成：2026-12-02T00:18+09:00（GA4 は昨日まで、Search Console は 2026-11-02〜2026-11-29）
+作成：2026-12-03T02:35+09:00（GA4 は昨日まで、Search Console は 2026-11-03〜2026-11-30）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 7（前週比 -72%）／エンゲージ 7
+- セッション 5（前週比 -77%）／エンゲージ 5
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| Organic Social | 6 | 6 | 1482 |
+| Organic Social | 4 | 4 | 86 |
 | Direct | 1 | 1 | 9 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| / | 2 | 2 | 1208 |
 | /va/0062 | 2 | 2 | 62 |
-| /va/0433 | 2 | 2 | 221 |
+| / | 1 | 1 | 9 |
+| /va/0177 | 1 | 1 | 24 |
 | /va/0234 | 1 | 1 | 0 |
 
 イベント：
 | イベント | 回数 |
 |---|---|
-| search | 17 |
-| click | 4 |
-| scroll | 4 |
-| va_open | 4 |
-| vod_click | 3 |
-| ranking_click | 2 |
-| official_site_click | 1 |
-| special_click | 1 |
+| scroll | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 11（前週比 -78%）
-- ユーザー 10（前週比 -78%）／うち新規 10
-- ページの表示 47（前週比 -68%）
-- エンゲージのあったセッション 10（前週比 -77%）
-- 1セッションあたりの滞在 137秒
+- セッション 12（前週比 -71%）
+- ユーザー 12（前週比 -67%）／うち新規 12
+- ページの表示 22（前週比 -85%）
+- エンゲージのあったセッション 10（前週比 -73%）
+- 1セッションあたりの滞在 9秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| x / social | 6 | 6 |
-| (direct) / (none) | 5 | 4 |
+| (direct) / (none) | 8 | 6 |
+| x / social | 4 | 4 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 6 | 83.3% | 204 |
+| / | 6 | 66.7% | 4 |
 | /va/0062 | 2 | 100.0% | 31 |
-| /va/0433 | 2 | 100.0% | 110 |
+| /next | 1 | 100.0% | 0 |
+| /va/0177 | 1 | 100.0% | 24 |
 | /va/0234 | 1 | 100.0% | 0 |
+| /work/w2642185a | 1 | 100.0% | 0 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 47 | 147 | 10 |
-| search | 17 | 0 | 1 |
-| user_engagement | 12 | 46 | 7 |
-| session_start | 11 | 50 | 10 |
-| first_visit | 10 | 44 | 10 |
-| scroll | 5 | 18 | 3 |
-| click | 4 | 0 | 1 |
-| va_open | 4 | 0 | 1 |
-| vod_click | 3 | 0 | 1 |
-| ranking_click | 2 | 0 | 1 |
-| official_site_click | 1 | 0 | 1 |
-| special_click | 1 | 1 | 1 |
+| page_view | 22 | 149 | 12 |
+| first_visit | 12 | 34 | 12 |
+| session_start | 12 | 41 | 12 |
+| user_engagement | 6 | 44 | 6 |
+| scroll | 3 | 16 | 3 |
 
 ## 引用ポストから（直近28日、utm_campaign=quote）
 | utm_content | 着地 | セッション | エンゲージ |
@@ -77,6 +65,7 @@
 | (not set) | /va/0275 | 1 | 1 |
 | (not set) | /work/wa147cdd6 | 1 | 0 |
 | w1bf13874_va0234_icon_20261128 | /va/0234 | 1 | 1 |
+| w9d976cd6_va0177_now_20261201 | /va/0177 | 1 | 1 |
 
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
@@ -86,19 +75,21 @@
 | 20261128 | desktop | Chrome | Newport | / | 1 | 0 |
 | 20261130 | desktop | Chrome | Shinjuku City | / | 1 | 9 |
 | 20261130 | mobile | Android Webview | Council Bluffs | / | 1 | 14 |
+| 20261202 | desktop | Chrome | Beijing | /next | 1 | 0 |
+| 20261202 | desktop | Chrome | Beijing | /work/w2642185a | 1 | 0 |
+| 20261202 | mobile | Chrome | Tehran | / | 1 | 0 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Organic Social | mobile | Android | 3 | 1396 |
+| Direct | desktop | Windows | 4 | 9 |
 | Direct | desktop | Linux | 2 | 1 |
-| Direct | desktop | Windows | 2 | 9 |
-| Direct | mobile | Android | 1 | 14 |
-| Organic Social | desktop | Windows | 1 | 40 |
+| Direct | mobile | Android | 2 | 14 |
+| Organic Social | desktop | Windows | 2 | 64 |
+| Organic Social | mobile | Android | 1 | 22 |
 | Organic Social | mobile | iOS | 1 | 0 |
-| Organic Social | tablet | iOS | 1 | 46 |
 
-## Google 検索（2026-11-02〜2026-11-29）
+## Google 検索（2026-11-03〜2026-11-30）
 - クリック 12／表示 660
 
 ### 検索された言葉
