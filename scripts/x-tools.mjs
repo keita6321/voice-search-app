@@ -10,14 +10,15 @@ function vodWorkIds(data, actor) {
   return [...new Set(actor.roles.filter(r => data.works[r.work_id]?.vod_links?.length).map(r => r.work_id))];
 }
 
-export function xToolsPayload({ data, next, castLog, seasonLabel, nextLabel, past }) {
+export function xToolsPayload({ data, next, castLog, seasonLabel, nextLabel, past, ownerNoteOf }) {
   // 作品の一覧（今期＋来期）。文面メーカーで「どの作品の公式ポストか」を選ぶのに使う
   const W = [];
   const widx = new Map();
   const addWork = (id, work, isNext) => {
     if (widx.has(id)) return;
     widx.set(id, W.length);
-    W.push({ id, t: work.title, x: isNext ? 1 : 0, v: work.vod_links?.length ? 1 : 0 });
+    // o: 運営者のひとことがある作品（＝運営者が見ている・見る予定の作品。返信する相手を探す対象）
+    W.push({ id, t: work.title, x: isNext ? 1 : 0, v: work.vod_links?.length ? 1 : 0, ...(ownerNoteOf?.(work.title) ? { o: 1 } : {}) });
   };
   for (const [id, work] of Object.entries(data.works)) addWork(id, work, false);
   for (const [id, work] of Object.entries(next?.works ?? {})) addWork(id, work, true);
@@ -133,6 +134,11 @@ ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
 </ol>
 <p class="hint">URL付きの投稿は X で届きにくいため、URLはリプ欄に分けています（2026-12-02 から）。3月末までは、まずフォロワーとプロフィールからの流入を増やすことを優先します。</p>
 </div>
+
+<h2>返信する相手を探す</h2>
+<p class="sub">運営者のひとことがある作品（見ている・見る予定の作品）です。放送中の作品は感想が多いので、まずはそちらから。ボタンを押すと、X の検索が「最新」の順で開きます。いいねが少しついている普通のファンの感想（リンクなし・返信ではない投稿）に絞っています。</p>
+<div id="finder"></div>
+<p class="hint">2〜3件選んで、相手の感想に乗る一言＋データの小ネタで返信。知らない人への返信にはURLを入れない。同じ文のコピペはしない。</p>
 
 <h2>引用ポストの文面メーカー</h2>
 <ol class="steps">
@@ -340,6 +346,27 @@ $('#q').addEventListener('input', () => {
   P.actors.filter(a => norm(a.name).includes(q) || norm(a.reading).includes(q)).sort((a, b) => b.n - a.n).slice(0, 8)
     .forEach(a => chipBtn(box, a.name, '声優・今期' + a.n, false, () => { ST.actor = a; ST.work = null; render(true); }));
 });
+
+// ---- 返信する相手を探す（X の検索リンク）。ハッシュタグは文面メーカーで直したものを使う ----
+(() => {
+  const box = $('#finder');
+  const list = P.W.map((w, i) => [w, i]).filter(([w]) => w.o).sort((a, b) => a[0].x - b[0].x); // 放送中の作品から（感想がいま流れている）
+  if (!list.length) { box.innerHTML = '<p class="empty">運営者のひとことがある作品がまだありません。</p>'; return; }
+  const search = q => 'https://x.com/search?q=' + encodeURIComponent(q) + '&f=live';
+  const base = ' -filter:links -filter:replies lang:ja';
+  list.forEach(([w]) => {
+    let tag = ''; try { tag = localStorage.getItem('acn_tag_' + w.id) || ''; } catch {}
+    tag = (tag.split(/\\s+/)[0] || tagOf(w.t));
+    const b = document.createElement('div'); b.className = 'box';
+    const h = document.createElement('h3'); h.style.marginTop = '0'; h.textContent = shortTitle(w.t) + (w.x ? '（来期・放送前）' : '（放送中）'); b.appendChild(h);
+    const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '4px';
+    const link = (label, q, ghost) => { const a = document.createElement('a'); a.className = 'btn' + (ghost ? ' ghost' : ''); a.href = search(q); a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; row.appendChild(a); };
+    link('感想を探す（' + tag + '）', tag + ' min_faves:2 -min_faves:300' + base);
+    link('タグなしで探す', '"' + brief(w.t) + '"' + ' min_faves:2 -min_faves:300' + base, true);
+    b.appendChild(row);
+    box.appendChild(b);
+  });
+})();
 
 // ---- 新キャスト速報（直近14日、作品ごと、新しい順）。URLなしの本文と、リプ欄に貼る文 ----
 (() => {

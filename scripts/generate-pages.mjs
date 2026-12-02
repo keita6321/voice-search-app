@@ -507,7 +507,7 @@ try {
 const articleContext = { data, notes, past: pastWorksOf, prevSeasons, seasonLabel: label, seasonLabelOf: seasonLabel, nextLabel: next ? seasonLabel(next.season) : '', origin, ogImage, aboutHtml, partnerLinks, partnerServices };
 // X 運用ツール（オーナー専用。noindex、サイトマップにも入れない）
 await mkdir(path.join(root, 'tools', 'x'), { recursive: true });
-await writeFile(path.join(root, 'tools', 'x', 'index.html'), xToolsPage({ data, next, castLog, origin, past: pastWorksOf, seasonLabel: label, nextLabel: next ? seasonLabel(next.season) : '' }));
+await writeFile(path.join(root, 'tools', 'x', 'index.html'), xToolsPage({ data, next, castLog, origin, past: pastWorksOf, ownerNoteOf, seasonLabel: label, nextLabel: next ? seasonLabel(next.season) : '' }));
 for (const [dir, html] of [['ranking', rankingPage(articleContext)], ['vod', vodPage(articleContext)], ['work', workIndexPage(articleContext)], ['next', nextIndexPage(articleContext, next, castLog)], ...(next ? [['next/ranking', rankingPage({ ...articleContext, data: next, seasonLabel: seasonLabel(next.season), upcoming: true })]] : []), ['costar', costarPairsPage(articleContext)], ['sequel', sequelGuidePage(articleContext, next)]]) {
   await mkdir(path.join(root, dir), { recursive: true });
   await writeFile(path.join(root, dir, 'index.html'), html);
