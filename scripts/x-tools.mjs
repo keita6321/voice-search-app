@@ -63,6 +63,7 @@ export function xToolsPayload({ data, next, castLog, seasonLabel, nextLabel, pas
   });
   const castWorks = nextWorks.filter(w => w.cast.filter(x => x.n > 0).length >= 2).sort((a, b) => b.sum - a.sum).slice(0, 8)
     .map(({ id, t, cast }) => ({ id, t, cast: cast.filter(x => x.n > 0).slice(0, 6) }));
+  const nextAll = nextWorks.map(({ id, t, d }) => ({ id, t, d })).sort((a, b) => (a.d || '9').localeCompare(b.d || '9') || a.t.localeCompare(b.t, 'ja'));
   const schedule = nextWorks.filter(w => w.d).sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t, 'ja')).map(({ id, t, d }) => ({ id, t, d }));
 
   // 同数は同順位（1, 2, 2, 2, 5…）。10人目で切り、同数の残りがいることはカードに書く
@@ -74,7 +75,7 @@ export function xToolsPayload({ data, next, castLog, seasonLabel, nextLabel, pas
 
   return {
     seasonLabel, nextLabel, updated: data.updated_at?.slice(0, 10),
-    W, actors: [...actors.values()], top, castWorks, schedule, newCast,
+    W, actors: [...actors.values()], top, castWorks, schedule, nextAll, newCast,
   };
 }
 
@@ -140,6 +141,10 @@ ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
 <div id="finder"></div>
 <p class="hint">2〜3件選んで、相手の感想に乗る一言＋データの小ネタで返信。知らない人への返信にはURLを入れない。同じ文のコピペはしない。</p>
 
+<h2>冬アニメの公式アカウント</h2>
+<p class="sub">放送日順です。「公式を探す」で X のアカウント検索が開くので、公式（作品名＋「公式」「TVアニメ」のアカウント）をフォローしてください。フォローすると、キャスト発表がタイムラインに流れてきます。X の「リスト」（非公開）にも入れておくと、発表だけをまとめて見られます。</p>
+<div id="officials"></div>
+
 <h2>引用ポストの文面メーカー</h2>
 <ol class="steps">
 <li>引用する公式ポストの<b>作品</b>か<b>声優</b>を選ぶ</li>
@@ -177,6 +182,11 @@ ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
 </div>
 
 <h2>新キャスト速報</h2>
+<h3 style="margin-top:6px">X でキャスト発表を探す</h3>
+<p class="sub">今日・昨日の発表を X の検索（最新順）で開きます。公式の発表はいいねが多いので「公式っぽい発表だけ」が早いです。サイトのデータに入るのは毎週月曜なので、それより早く速報できます。</p>
+<div class="row" id="castSearch"></div>
+<p class="hint">発表を見つけたら、下の下書きの形で「【冬アニメの新キャスト🎙】『作品名』・役名：声優名」と書けば OK。公式ポストの引用にしても大丈夫です。</p>
+<h3>データからの下書き（直近14日）</h3>
 <p class="sub">直近14日にわかった来期の新キャストを、作品ごとにまとめた下書きです（新しい順）。本文にURLは入れず、X の中で完結させます。気になった人向けに、リプ欄に貼る文も付けています。</p>
 <div id="news"></div>
 
@@ -365,6 +375,30 @@ $('#q').addEventListener('input', () => {
     link('タグなしで探す', '"' + brief(w.t) + '"' + ' min_faves:2 -min_faves:300' + base, true);
     b.appendChild(row);
     box.appendChild(b);
+  });
+})();
+
+// ---- X でキャスト発表を探す／冬アニメの公式アカウント ----
+(() => {
+  const search = (q, f) => 'https://x.com/search?q=' + encodeURIComponent(q) + '&f=' + (f || 'live');
+  const jst = n => new Date(Date.now() + 9 * 3600e3 - n * 864e5).toISOString().slice(0, 10);
+  const words = '(追加キャスト OR 新キャスト OR キャスト解禁 OR キャスト決定 OR 出演決定 OR キャスト情報)';
+  const season = (P.nextLabel.match(/(春|夏|秋|冬)/) || ['冬'])[0];
+  const when = '(TVアニメ OR ' + season + 'アニメ OR 1月 OR 放送開始)';
+  const box = $('#castSearch');
+  const btn = (label, href, ghost) => { const a = document.createElement('a'); a.className = 'btn' + (ghost ? ' ghost' : ''); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; return a; };
+  box.append(
+    btn('公式っぽい発表だけ（今日・昨日）', search(words + ' ' + when + ' min_faves:50 -filter:replies lang:ja since:' + jst(1))),
+    btn('すべて（今日）', search(words + ' ' + when + ' -filter:replies lang:ja since:' + jst(0)), true));
+  const of = $('#officials');
+  const md = d => { const [, m, dd] = d.split('-').map(Number); return m + '/' + dd + '〜'; };
+  P.nextAll.forEach(w => {
+    const row = document.createElement('div'); row.className = 'row'; row.style.cssText = 'margin-top:6px;padding:8px 0;border-bottom:1px solid var(--ln)';
+    const name = document.createElement('div'); name.style.cssText = 'flex:1 1 100%;font-weight:700;font-size:14px';
+    name.textContent = shortTitle(w.t) + '　'; const sm = document.createElement('small'); sm.style.cssText = 'color:var(--sub);font-weight:600'; sm.textContent = w.d ? md(w.d) : '放送日未定'; name.appendChild(sm);
+    const a1 = btn('公式を探す', search(shortTitle(w.t).slice(0, 20) + ' 公式', 'user')); a1.style.minHeight = '36px';
+    const a2 = btn('キャスト発表', search('"' + brief(w.t) + '" (キャスト OR 出演) -filter:replies lang:ja'), true); a2.style.minHeight = '36px';
+    row.append(name, a1, a2); of.appendChild(row);
   });
 })();
 
