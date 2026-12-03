@@ -1,9 +1,9 @@
-# アクセスのまとめ（2026-11-26〜2026-12-02）
+# アクセスのまとめ（2026-11-27〜2026-12-03）
 
-作成：2026-12-03T02:35+09:00（GA4 は昨日まで、Search Console は 2026-11-03〜2026-11-30）
+作成：2026-12-04T06:36+09:00（GA4 は昨日まで、Search Console は 2026-11-04〜2026-12-01）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 5（前週比 -77%）／エンゲージ 5
+- セッション 5（前週比 -76%）／エンゲージ 5
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
@@ -24,10 +24,10 @@
 | scroll | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 12（前週比 -71%）
-- ユーザー 12（前週比 -67%）／うち新規 12
-- ページの表示 22（前週比 -85%）
-- エンゲージのあったセッション 10（前週比 -73%）
+- セッション 12（前週比 -68%）
+- ユーザー 12（前週比 -62%）／うち新規 12
+- ページの表示 22（前週比 -84%）
+- エンゲージのあったセッション 10（前週比 -70%）
 - 1セッションあたりの滞在 9秒
 
 ## 流入元（直近7日）
@@ -49,10 +49,10 @@
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 22 | 149 | 12 |
-| first_visit | 12 | 34 | 12 |
-| session_start | 12 | 41 | 12 |
-| user_engagement | 6 | 44 | 6 |
+| page_view | 22 | 141 | 12 |
+| first_visit | 12 | 30 | 12 |
+| session_start | 12 | 37 | 12 |
+| user_engagement | 6 | 41 | 6 |
 | scroll | 3 | 16 | 3 |
 
 ## 引用ポストから（直近28日、utm_campaign=quote）
@@ -70,14 +70,14 @@
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
-| 20261126 | desktop | Chrome | Minsk | / | 1 | 0 |
-| 20261126 | desktop | Chrome | San Francisco | / | 1 | 1 |
 | 20261128 | desktop | Chrome | Newport | / | 1 | 0 |
 | 20261130 | desktop | Chrome | Shinjuku City | / | 1 | 9 |
 | 20261130 | mobile | Android Webview | Council Bluffs | / | 1 | 14 |
 | 20261202 | desktop | Chrome | Beijing | /next | 1 | 0 |
 | 20261202 | desktop | Chrome | Beijing | /work/w2642185a | 1 | 0 |
 | 20261202 | mobile | Chrome | Tehran | / | 1 | 0 |
+| 20261203 | desktop | Chrome | Mesa | / | 1 | 0 |
+| 20261203 | desktop | Chrome | New York | / | 1 | 1 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
@@ -89,8 +89,8 @@
 | Organic Social | mobile | Android | 1 | 22 |
 | Organic Social | mobile | iOS | 1 | 0 |
 
-## Google 検索（2026-11-03〜2026-11-30）
-- クリック 12／表示 660
+## Google 検索（2026-11-04〜2026-12-01）
+- クリック 12／表示 661
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
@@ -135,7 +135,7 @@
 | https://animecastnow.com/va/0617/ | 1 | 2 | 6.5 |
 | https://animecastnow.com/work/w1cb15f5c/ | 1 | 2 | 19.5 |
 | https://animecastnow.com/va/0696/ | 1 | 1 | 1 |
-| https://animecastnow.com/ | 0 | 37 | 10.2 |
+| https://animecastnow.com/ | 0 | 38 | 9.9 |
 | https://animecastnow.com/va/0050/ | 0 | 28 | 7.9 |
 | https://animecastnow.com/work/wf0774604/ | 0 | 24 | 12.6 |
 | https://animecastnow.com/work/wfafd71ff/ | 0 | 16 | 15.4 |
