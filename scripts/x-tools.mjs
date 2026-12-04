@@ -48,6 +48,12 @@ export function xToolsPayload({ data, next, castLog, seasonLabel, nextLabel, pas
       entry.r.push([widx.get(role.work_id), role.character_name]);
     }
   }
+  // 来期の役は作品ごとに1つにまとめる（1作品で複数の役があっても「来期N作品」を正しく数えるため）
+  for (const a of actors.values()) {
+    const by = new Map();
+    for (const x of a.next) { if (by.has(x.w)) by.get(x.w).c += '、' + x.c; else by.set(x.w, { ...x }); }
+    a.next = [...by.values()];
+  }
   const counts = new Map([...actors].map(([key, a]) => [key, a.n]));
 
   // 来期の作品ごとに、キャストの今期の出演作数（キャストの今期の出演が多い作品から）
@@ -114,85 +120,104 @@ button.ghost,.btn.ghost{background:#efeaf6;color:#4b3d6b}
 canvas{width:100%;height:auto;border-radius:10px;display:block;margin-top:10px;background:var(--navy)}
 .empty{color:var(--sub);font-size:14px}
 ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:2px;overflow-x:auto;background:rgba(246,243,236,.96);border-bottom:1px solid var(--ln);padding:0 8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:0;background:none;color:var(--sub);font-size:13px;font-weight:700;border-bottom:2.5px solid transparent}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--ac)}
+main{padding-top:10px}
+details.more{margin-top:18px;border-top:1px solid var(--ln);padding-top:10px}details.more summary{font-weight:800;font-size:14px;cursor:pointer}
+.nug{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.nug span{flex:1}.nug button{min-height:34px;padding:0 12px;font-size:12px}
 </style>
 </head>
 <body>
+<nav class="tabs" id="tabs" aria-label="用途">
+<button type="button" data-tab="quote">引用ポスト</button>
+<button type="button" data-tab="reply">ファンに返信</button>
+<button type="button" data-tab="cast">新キャスト</button>
+<button type="button" data-tab="weekly">週のデータ</button>
+<button type="button" data-tab="follow">公式フォロー</button>
+<button type="button" data-tab="guide">手順</button>
+</nav>
 <main>
-<h1>X 運用ツール</h1>
-<p class="sub">自分専用のページです（検索には出ません）。データは毎週月曜に更新されます。最終更新：<span id="updated"></span></p>
-<div class="box">
-<h3 style="margin-top:4px">平日の夜（30分）</h3>
-<ol class="steps">
-<li><b>新キャスト速報</b>を1件（10分）：本文はURLなし。投稿したら自分のポストに返信して「リプ欄に貼る文」を貼る</li>
-<li><b>引用ポスト</b>を1件（10分）：本文はURLなし、URLはリプ欄</li>
-<li>通知への返信・同じ作品の話題をしている人のポストへの返信（10分）</li>
-</ol>
-<h3>土日の夜（2時間）</h3>
-<ol class="steps">
-<li>下の「週のデータポスト」を投稿し、平日分の新キャスト速報を予約投稿に入れる（30分）</li>
-<li>来期の作品から1〜2作品の「運営者のひとこと」を書いて Claude に渡す（60分）</li>
-<li>アクセスのまとめを見て、伸びた投稿の型を Claude に伝える（30分）</li>
-</ol>
-<p class="hint">URL付きの投稿は X で届きにくいため、URLはリプ欄に分けています（2026-12-02 から）。3月末までは、まずフォロワーとプロフィールからの流入を増やすことを優先します。</p>
-</div>
 
-<h2>返信する相手を探す</h2>
-<p class="sub">運営者のひとことがある作品（見ている・見る予定の作品）です。放送中の作品は感想が多いので、まずはそちらから。ボタンを押すと、X の検索が「最新」の順で開きます。いいねが少しついている普通のファンの感想（リンクなし・返信ではない投稿）に絞っています。</p>
-<div id="finder"></div>
-<p class="hint">2〜3件選んで、相手の感想に乗る一言＋データの小ネタで返信。知らない人への返信にはURLを入れない。同じ文のコピペはしない。</p>
-
-<h2>冬アニメの公式アカウント</h2>
-<p class="sub">放送日順です。「公式を探す」で X のアカウント検索が開くので、公式（作品名＋「公式」「TVアニメ」のアカウント）をフォローしてください。フォローすると、キャスト発表がタイムラインに流れてきます。X の「リスト」（非公開）にも入れておくと、発表だけをまとめて見られます。</p>
-<div id="officials"></div>
-
-<h2>引用ポストの文面メーカー</h2>
-<ol class="steps">
-<li>引用する公式ポストの<b>作品</b>か<b>声優</b>を選ぶ</li>
-<li><b>一言目</b>を選んで、「◯◯」を公式ポストの話題に書き換える</li>
-<li><b>本文</b>を選び、公式ポストの URL を貼って「X で開く」</li>
-</ol>
-<h3>今日の狙い目</h3>
-<p class="sub">来期の出演が決まっていて、今期の出演作も多い声優です（日替わり）。</p>
-<div class="chips" id="picks"></div>
-<label for="q">作品名・声優名で探す（ひらがなでも可）</label>
+<section data-panel="quote">
+<label for="q" style="margin-top:4px">作品名・声優名で探す（ひらがなでも可）</label>
 <input id="q" type="search" placeholder="例：氷の城壁、すぎた" autocomplete="off">
 <div class="chips" id="results" style="margin-top:8px"></div>
+<p class="sub" style="margin-top:10px">今日の狙い目（来期の出演あり・今期の出演が多い人）</p>
+<div class="chips" id="picks"></div>
 
 <div class="box" id="composer" hidden>
 <p class="picked" id="picked"></p>
 <p class="sub" id="pickedInfo"></p>
-<div id="workBox" hidden><label>どの作品の公式ポスト？（選ぶと役名が入ります）</label><div class="chips" id="works"></div></div>
-<div id="castBox" hidden><label>この作品のキャスト（選ぶとその声優の文面になります）</label><div class="chips" id="cast"></div></div>
+<div id="workBox" hidden><label>どの作品の公式ポスト？</label><div class="chips" id="works"></div></div>
+<div id="castBox" hidden><label>この作品のキャスト</label><div class="chips" id="cast"></div></div>
 <label for="opener">一言目（公式ポストの話題に合わせて書き換える）</label>
 <div class="chips" id="openers"></div>
-<input id="opener" type="text" placeholder="例：第22話、今夜も目が離せない…" style="margin-top:8px">
+<input id="opener" type="text" placeholder="例：新しいPV、期待しかない…！" style="margin-top:8px">
 <label>本文</label>
 <div class="chips" id="variants"></div>
 <textarea id="text" style="margin-top:8px"></textarea>
-<label for="tags">ハッシュタグ（公式ポストに付いているタグに合わせて直す）</label>
+<label for="tags">ハッシュタグ</label>
 <input id="tags" type="text" placeholder="例：#氷の城壁">
 <label for="quote">公式ポストの URL（貼ると引用ポストになります）</label>
 <input id="quote" type="url" placeholder="https://x.com/…/status/…">
 <p class="count" id="count"></p>
 <div class="row"><a class="btn" id="intent" href="#" target="_blank" rel="noopener">X で開く</a><button class="ghost" id="copy" type="button">本文をコピー</button></div>
-<label for="reply">リプ欄に貼る文（投稿したあと、自分のポストに返信して貼る）</label>
+<label for="reply">リプ欄に貼る文（投稿後、自分のポストに返信して貼る）</label>
 <textarea id="reply" style="min-height:90px"></textarea>
 <div class="row"><button class="ghost" id="copyReply" type="button">リプ欄の文をコピー</button></div>
-<p class="hint">セリフの話者は決めつけない／1つの公式ポストに引用は1回まで／本文にはURLを入れない</p>
+<p class="hint">本文にURLは入れない／1つの公式ポストに引用は1回まで／セリフの話者は決めつけない</p>
 </div>
+</section>
 
-<h2>新キャスト速報</h2>
-<h3 style="margin-top:6px">X でキャスト発表を探す</h3>
-<p class="sub">今日・昨日の発表を X の検索（最新順）で開きます。公式の発表はいいねが多いので「公式っぽい発表だけ」が早いです。サイトのデータに入るのは毎週月曜なので、それより早く速報できます。</p>
-<div class="row" id="castSearch"></div>
-<p class="hint">発表を見つけたら、下の下書きの形で「【冬アニメの新キャスト🎙】『作品名』・役名：声優名」と書けば OK。公式ポストの引用にしても大丈夫です。</p>
-<h3>データからの下書き（直近14日）</h3>
-<p class="sub">直近14日にわかった来期の新キャストを、作品ごとにまとめた下書きです（新しい順）。本文にURLは入れず、X の中で完結させます。気になった人向けに、リプ欄に貼る文も付けています。</p>
+<section data-panel="reply" hidden>
+<label for="rq" style="margin-top:4px">返信に入れる小ネタ（声優名・作品名で探す）</label>
+<input id="rq" type="search" placeholder="例：ゆうきあおい、薬屋" autocomplete="off">
+<div class="chips" id="rresults" style="margin-top:8px"></div>
+<div id="rnuggets"></div>
+<p class="hint">相手の感想に乗る一言を先に。小ネタは1つだけ。URLは入れない。同じ文のコピペはしない。</p>
+<details class="more"><summary>返信する相手を探す（見ている作品の感想）</summary>
+<p class="sub">X の検索が最新順で開きます。いいね2〜299件・リンクなし・返信ではない投稿だけに絞っています。</p>
+<div id="finder"></div>
+</details>
+</section>
+
+<section data-panel="cast" hidden>
+<div class="row" id="castSearch" style="margin-top:4px"></div>
+<p class="hint">X で発表を見つけたら、下の下書きと同じ形で書けば OK（データの更新は毎週月曜）。</p>
+<p class="sub" style="margin-top:14px">データからの下書き（直近14日・新しい順）</p>
 <div id="news"></div>
+</section>
 
-<h2>週のデータポスト</h2>
-<p class="sub">本文をコピーし、画像を保存して投稿してください。スマホなら「共有」で画像と本文をそのまま X に送れます。URLは投稿のあと、リプ欄に貼ります。</p>
+<section data-panel="weekly" hidden>
+<p class="sub" style="margin-top:4px">画像を保存し、本文をコピーして投稿。URLは投稿後にリプ欄へ。</p>
 <div id="cards"></div>
+</section>
+
+<section data-panel="follow" hidden>
+<p class="sub" style="margin-top:4px">放送日順。「公式を探す」でアカウント検索が開きます。1日20件くらいずつフォロー。</p>
+<div id="officials"></div>
+</section>
+
+<section data-panel="guide" hidden>
+<p class="sub" style="margin-top:4px">データは毎週月曜に更新（最終更新：<span id="updated"></span>）。自分専用のページです。</p>
+<div class="box">
+<h3 style="margin-top:4px">平日の夜（30分）</h3>
+<ol class="steps">
+<li>新キャスト速報を1件（10分）</li>
+<li>引用ポストを1件（10分）。URLはリプ欄</li>
+<li>通知への返信・ファンの感想への返信（10分）</li>
+</ol>
+<h3>土日の夜（2時間）</h3>
+<ol class="steps">
+<li>週のデータポストを投稿、平日分の速報を予約（30分）</li>
+<li>来期の作品の「運営者のひとこと」を Claude に渡す（60分）</li>
+<li>伸びた投稿の型を Claude に伝える（30分）</li>
+</ol>
+</div>
+</section>
 </main>
 <script id="payload" type="application/json">${payload}</script>
 <script>
@@ -356,6 +381,57 @@ $('#q').addEventListener('input', () => {
   P.actors.filter(a => norm(a.name).includes(q) || norm(a.reading).includes(q)).sort((a, b) => b.n - a.n).slice(0, 8)
     .forEach(a => chipBtn(box, a.name, '声優・今期' + a.n, false, () => { ST.actor = a; ST.work = null; render(true); }));
 });
+
+// ---- タブ（最後に開いたタブを覚える。#reply などで直接開ける） ----
+(() => {
+  const tabs = [...document.querySelectorAll('#tabs button')];
+  const show = name => {
+    if (!document.querySelector('[data-panel="' + name + '"]')) name = 'quote';
+    tabs.forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== name; });
+    try { localStorage.setItem('acn_xtab', name); } catch {}
+    if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+    window.scrollTo(0, 0);
+  };
+  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  let first = location.hash.slice(1);
+  if (!first) { try { first = localStorage.getItem('acn_xtab') || ''; } catch {} }
+  show(first || 'quote');
+})();
+
+// ---- ファンに返信：小ネタ（URLなし・1文） ----
+(() => {
+  const box = $('#rresults'), out = $('#rnuggets');
+  const copyBtn = text => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.textContent = 'コピー';
+    b.onclick = async () => { try { await navigator.clipboard.writeText(text); } catch {} b.textContent = 'コピー済'; setTimeout(() => { b.textContent = 'コピー'; }, 1500); }; return b; };
+  const nug = text => { const d = document.createElement('div'); d.className = 'nug'; const sp = document.createElement('span'); sp.textContent = text; d.append(sp, copyBtn(text)); out.appendChild(d); };
+  const season = (P.nextLabel.match(/(春|夏|秋|冬)/) || ['来期'])[0];
+  const showActor = a => {
+    out.innerHTML = '';
+    const h = document.createElement('p'); h.className = 'picked'; h.style.marginTop = '12px'; h.textContent = a.name + 'さん'; out.appendChild(h);
+    const cur = [...new Set(a.r.filter(([i]) => P.W[i] && !P.W[i].x).map(([i]) => shortTitle(P.W[i].t)))];
+    if (a.n > 0) nug(a.name + 'さん、今期は' + cur.slice(0, 2).map(t => '『' + t + '』').join('') + (a.n > 2 ? 'など' + a.n + '作品' : '') + 'にも出てるんですよね');
+    if (a.next.length) nug(season + 'は『' + shortTitle(a.next[0].t) + '』の' + a.next[0].c + '役も決まってて楽しみです' + (a.next.length > 1 ? '（' + season + 'は' + a.next.length + '作品）' : ''));
+    const f = famousOf(a)[0]; if (f) nug(f[1] ? '『' + shortTitle(f[0]) + '』の' + f[1].split('、')[0] + 'の声の方ですよね' : '『' + shortTitle(f[0]) + '』にも出ていた方ですよね');
+    if (!out.querySelector('.nug')) out.insertAdjacentHTML('beforeend', '<p class="empty">使える小ネタがありません。</p>');
+  };
+  const showWork = i => {
+    out.innerHTML = '';
+    const w = P.W[i];
+    const h = document.createElement('p'); h.className = 'picked'; h.style.marginTop = '12px'; h.textContent = shortTitle(w.t) + '（キャストを選ぶ）'; out.appendChild(h);
+    const c = document.createElement('div'); c.className = 'chips'; out.appendChild(c);
+    P.actors.filter(a => a.r.some(([j]) => j === i)).sort((a, b) => b.n - a.n).slice(0, 12)
+      .forEach(a => chipBtn(c, (a.r.find(([j]) => j === i) || [])[1] || a.name, a.name, false, () => showActor(a)));
+  };
+  $('#rq').addEventListener('input', () => {
+    const q = norm($('#rq').value); box.innerHTML = '';
+    if (!q) return;
+    P.W.map((w, i) => [w, i]).filter(([w]) => norm(w.t).includes(q)).slice(0, 5)
+      .forEach(([w, i]) => chipBtn(box, shortTitle(w.t), w.x ? '来期' : '作品', false, () => showWork(i)));
+    P.actors.filter(a => norm(a.name).includes(q) || norm(a.reading).includes(q)).sort((a, b) => b.n - a.n).slice(0, 8)
+      .forEach(a => chipBtn(box, a.name, '今期' + a.n, false, () => showActor(a)));
+  });
+})();
 
 // ---- 返信する相手を探す（X の検索リンク）。ハッシュタグは文面メーカーで直したものを使う ----
 (() => {
