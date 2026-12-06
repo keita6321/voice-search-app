@@ -92,7 +92,7 @@ export function xToolsPage(ctx) {
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>X 運用ツール｜ANIME CAST NOW</title>
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -120,7 +120,7 @@ button.ghost,.btn.ghost{background:#efeaf6;color:#4b3d6b}
 canvas{width:100%;height:auto;border-radius:10px;display:block;margin-top:10px;background:var(--navy)}
 .empty{color:var(--sub);font-size:14px}
 ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
-.tabs{position:sticky;top:0;z-index:10;display:flex;gap:2px;overflow-x:auto;background:rgba(246,243,236,.96);border-bottom:1px solid var(--ln);padding:0 8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tabs{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);display:flex;gap:2px;overflow-x:auto;background:rgba(246,243,236,.96);border-bottom:1px solid var(--ln);padding-left:8px;padding-right:8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:0;background:none;color:var(--sub);font-size:13px;font-weight:700;border-bottom:2.5px solid transparent}
 .tabs button.on{color:var(--navy);border-bottom-color:var(--ac)}
