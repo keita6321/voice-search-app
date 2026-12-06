@@ -30,10 +30,11 @@ button.ghost,.btn.ghost{background:#efeaf6;color:#4b3d6b}
 canvas{width:100%;height:auto;border-radius:10px;display:block;margin-top:10px;background:var(--navy)}
 .empty{color:var(--sub);font-size:14px}
 ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
-.tabs{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);display:flex;gap:2px;overflow-x:auto;background:rgba(246,243,236,.96);border-bottom:1px solid var(--ln);padding-left:8px;padding-right:8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tabs{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top,0px);display:flex;gap:2px;overflow-x:auto;background:rgba(246,243,236,.96);border-bottom:1px solid var(--ln);padding-left:8px;padding-right:8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:0;background:none;color:var(--sub);font-size:13px;font-weight:700;border-bottom:2.5px solid transparent}
 .tabs button.on{color:var(--navy);border-bottom-color:var(--ac)}
+body{padding-top:calc(40px + env(safe-area-inset-top,0px))}
 main{padding-top:10px}
 details.more{margin-top:18px;border-top:1px solid var(--ln);padding-top:10px}details.more summary{font-weight:800;font-size:14px;cursor:pointer}
 .nug{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
