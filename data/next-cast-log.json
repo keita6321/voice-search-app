@@ -861,6 +861,853 @@
       "actor_id": "va0830",
       "name": "恒松あゆみ",
       "character": "ナレーション"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0087",
+      "name": "岡村明美",
+      "character": "ナミ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0141",
+      "name": "銀河万丈",
+      "character": "モーガン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0338",
+      "name": "畠中祐",
+      "character": "カバジ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0447",
+      "name": "山口勝平",
+      "character": "ウソップ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0650",
+      "name": "池田秀一",
+      "character": "シャンクス"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0738",
+      "name": "平田広明",
+      "character": "サンジ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0794",
+      "name": "中井和哉",
+      "character": "ロロノア・ゾロ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0813",
+      "name": "千葉繁",
+      "character": "バギー"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w000eaa2a",
+      "actor_id": "va0854",
+      "name": "土井美加",
+      "character": "コビー"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w01c86e51",
+      "actor_id": "va0847",
+      "name": "櫻井もも",
+      "character": "モフット"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0038",
+      "name": "市ノ瀬加那",
+      "character": "ナマコ男"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0050",
+      "name": "石見舞菜香",
+      "character": "峰さやか"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0062",
+      "name": "内山昂輝",
+      "character": "ツキカゲ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0069",
+      "name": "越後屋コースケ",
+      "character": "庄之介"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0076",
+      "name": "大塚明夫",
+      "character": "龍神"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0159",
+      "name": "小清水亜美",
+      "character": "かぐや"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0162",
+      "name": "小西克幸",
+      "character": "鉄剣十郎"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0176",
+      "name": "斉藤貴美子",
+      "character": "峰ふじ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0228",
+      "name": "諏訪部順一",
+      "character": "宮本武蔵"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0237",
+      "name": "千本木彩花",
+      "character": "大和撫子"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0249",
+      "name": "高山みなみ",
+      "character": "鉄刃"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0391",
+      "name": "細谷佳正",
+      "character": "鬼丸猛"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0504",
+      "name": "宮内敦士",
+      "character": "峰雷蔵"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0558",
+      "name": "阪口周平",
+      "character": "クモ男"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0666",
+      "name": "大西健晴",
+      "character": "ゲロ田ゲロ左衛門"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0840",
+      "name": "井上剛",
+      "character": "佐々木小次郎"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0848",
+      "name": "佐藤利奈",
+      "character": "峰静香"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0852",
+      "name": "高橋英則",
+      "character": "柳生十兵衛三厳"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w131d8f1f",
+      "actor_id": "va0853",
+      "name": "千葉一伸",
+      "character": "カゲトラ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w292f069b",
+      "actor_id": "va0158",
+      "name": "古賀葵",
+      "character": "たま"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w292f069b",
+      "actor_id": "va0476",
+      "name": "渡辺明乃",
+      "character": "さたけ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w292f069b",
+      "actor_id": "va0846",
+      "name": "下山吉光",
+      "character": "とら"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0066",
+      "name": "梅原裕一郎",
+      "character": "黒い精子"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0190",
+      "name": "櫻井孝宏",
+      "character": "ゾンビマン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0249",
+      "name": "高山みなみ",
+      "character": "童帝"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0280",
+      "name": "津田健次郎",
+      "character": "アトミック侍"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0324",
+      "name": "浪川大輔",
+      "character": "豚神"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0349",
+      "name": "早見沙織",
+      "character": "地獄のフブキ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0358",
+      "name": "日笠陽子",
+      "character": "サイコス"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0366",
+      "name": "日野聡",
+      "character": "超合金クロビカリ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0419",
+      "name": "緑川光",
+      "character": "ガロウ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0430",
+      "name": "宮野真守",
+      "character": "イケメン仮面アマイマスク"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0445",
+      "name": "安元洋貴",
+      "character": "キング"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0453",
+      "name": "山路和弘",
+      "character": "シルバーファング"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0461",
+      "name": "悠木碧",
+      "character": "戦慄のタツマキ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0580",
+      "name": "小野坂昌也",
+      "character": "ぷりぷりプリズナー"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0659",
+      "name": "上田燿司",
+      "character": "駆動騎士"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0687",
+      "name": "子安武人",
+      "character": "ギョロギョロ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0808",
+      "name": "黒田崇矢",
+      "character": "ホームレス帝"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0841",
+      "name": "岩田光央",
+      "character": "ブサイク大総統"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0842",
+      "name": "川田紳司",
+      "character": "ハグキ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0850",
+      "name": "菅原慎介",
+      "character": "ニャーン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w3d7ea0cc",
+      "actor_id": "va0857",
+      "name": "松重慎",
+      "character": "育ち過ぎたポチ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0069",
+      "name": "越後屋コースケ",
+      "character": "夏侯惇"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0129",
+      "name": "木内太郎",
+      "character": "許褚"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0160",
+      "name": "木立萌子",
+      "character": "貂蝉"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0165",
+      "name": "小林ゆう",
+      "character": "劉備"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0181",
+      "name": "榊原優希",
+      "character": "呂布"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0265",
+      "name": "谷口夢奈",
+      "character": "孫策"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0272",
+      "name": "田村睦心",
+      "character": "関羽"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0392",
+      "name": "堀江瞬",
+      "character": "曹操"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0454",
+      "name": "山寺宏一",
+      "character": "ナレーション"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0532",
+      "name": "永塚拓馬",
+      "character": "諸葛亮孔明"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0667",
+      "name": "大森日雅",
+      "character": "張飛"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0838",
+      "name": "いとうさとる",
+      "character": "袁紹"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0839",
+      "name": "犬丸義貴",
+      "character": "趙雲"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0843",
+      "name": "菊池通武",
+      "character": "袁述"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0845",
+      "name": "栗坂南美",
+      "character": "献帝"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0851",
+      "name": "高橋伸也",
+      "character": "陳宮"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w4e278659",
+      "actor_id": "va0858",
+      "name": "吉田勝哉",
+      "character": "董卓"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w636ddaee",
+      "actor_id": "va0356",
+      "name": "潘めぐみ",
+      "character": "トート・コル"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w73e4a075",
+      "actor_id": "va0078",
+      "name": "大塚芳忠",
+      "character": "学園長"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w73e4a075",
+      "actor_id": "va0161",
+      "name": "寿美菜子",
+      "character": "フィリス"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w73e4a075",
+      "actor_id": "va0625",
+      "name": "矢野妃菜喜",
+      "character": "マリー"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0011",
+      "name": "明智璃子",
+      "character": "蔵王エリナ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0036",
+      "name": "伊瀬茉莉也",
+      "character": "潮雫"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0067",
+      "name": "浦和希",
+      "character": "盃レイジ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0120",
+      "name": "上村祐翔",
+      "character": "下呂テルアキ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0162",
+      "name": "小西克幸",
+      "character": "鉄輪カズマ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0210",
+      "name": "白石晴香",
+      "character": "下呂アカリ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0226",
+      "name": "鈴代紗弓",
+      "character": "赤倉ちなつ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0233",
+      "name": "関根瞳",
+      "character": "氷見マコト"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0381",
+      "name": "福西勝也",
+      "character": "別府レオ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w761d0b95",
+      "actor_id": "va0687",
+      "name": "子安武人",
+      "character": "黒川灰兵衛"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w79734f5b",
+      "actor_id": "va0366",
+      "name": "日野聡",
+      "character": "ジャバラ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w7bdc2f0b",
+      "actor_id": "va0204",
+      "name": "島袋美由利",
+      "character": "壽翠"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w86a9704a",
+      "actor_id": "va0018",
+      "name": "天﨑滉平",
+      "character": "ミン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w86a9704a",
+      "actor_id": "va0189",
+      "name": "佐倉綾音",
+      "character": "シャオホン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "w86a9704a",
+      "actor_id": "va0206",
+      "name": "下野紘",
+      "character": "レツ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wa3d66d4d",
+      "actor_id": "va0028",
+      "name": "石川界人",
+      "character": "燎メラ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wa3d66d4d",
+      "actor_id": "va0145",
+      "name": "久野美咲",
+      "character": "レンゲ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wa3d66d4d",
+      "actor_id": "va0361",
+      "name": "菱川花菜",
+      "character": "燎ミズキ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wa3d66d4d",
+      "actor_id": "va0472",
+      "name": "若山詩音",
+      "character": "サーティーン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0054",
+      "name": "上田麗奈",
+      "character": "白雪姫"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0258",
+      "name": "橘龍丸",
+      "character": "アンドレ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0271",
+      "name": "田丸篤志",
+      "character": "アントニオ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0302",
+      "name": "豊永利行",
+      "character": "ミファンテ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0327",
+      "name": "西山宏太朗",
+      "character": "パオロ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0358",
+      "name": "日笠陽子",
+      "character": "ヒルデヒルデ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0392",
+      "name": "堀江瞬",
+      "character": "ソラン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0441",
+      "name": "諸星すみれ",
+      "character": "ヘンゼル"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0545",
+      "name": "綿貫竜之介",
+      "character": "マイケル"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0649",
+      "name": "五十嵐裕美",
+      "character": "グレーテル"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0659",
+      "name": "上田燿司",
+      "character": "ドレイツェル"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0697",
+      "name": "佐藤拓也",
+      "character": "ジル"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0836",
+      "name": "雨蘭咲木子",
+      "character": "親指姫"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0844",
+      "name": "くまいもとこ",
+      "character": "ロドリゴ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0849",
+      "name": "白石涼子",
+      "character": "ナレーション"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wc72a2c78",
+      "actor_id": "va0856",
+      "name": "古屋亜南",
+      "character": "パトリック"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wefe2e801",
+      "actor_id": "va0001",
+      "name": "会沢紗弥",
+      "character": "セレスティーナ・ヴァン・ソリステア"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wefe2e801",
+      "actor_id": "va0107",
+      "name": "風間万裕子",
+      "character": "ルーセリス"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wefe2e801",
+      "actor_id": "va0285",
+      "name": "寺澤百花",
+      "character": "イリス"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wefe2e801",
+      "actor_id": "va0837",
+      "name": "石井孝英",
+      "character": "ツヴェイト・ヴァン・ソリステア"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wf96a171b",
+      "actor_id": "va0057",
+      "name": "内田彩",
+      "character": "ソマリ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wf96a171b",
+      "actor_id": "va0073",
+      "name": "大久保瑠美",
+      "character": "エンコ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wf96a171b",
+      "actor_id": "va0217",
+      "name": "杉田智和",
+      "character": "グリン"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wf96a171b",
+      "actor_id": "va0226",
+      "name": "鈴代紗弓",
+      "character": "キイコ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wf96a171b",
+      "actor_id": "va0358",
+      "name": "日笠陽子",
+      "character": "エレレ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wf96a171b",
+      "actor_id": "va0855",
+      "name": "福島美里衣",
+      "character": "アンコ"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wfed89f17",
+      "actor_id": "va0602",
+      "name": "大地葉",
+      "character": "朽葉怜子"
+    },
+    {
+      "date": "2026-12-07",
+      "work_id": "wfed89f17",
+      "actor_id": "va0667",
+      "name": "大森日雅",
+      "character": "浅葱凛子"
     }
   ]
 }
