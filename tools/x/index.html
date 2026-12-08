@@ -89,6 +89,13 @@ details.more{margin-top:18px;border-top:1px solid var(--ln);padding-top:10px}det
 <div class="chips" id="rresults" style="margin-top:8px"></div>
 <div id="rnuggets"></div>
 <p class="hint">相手の感想に乗る一言を先に。小ネタは1つだけ。URLは入れない。同じ文のコピペはしない。</p>
+<details class="more" open><summary>リストにためるファンを探す</summary>
+<p class="sub">「繋がりたい」タグで自己紹介している人を、最新順で探します。よさそうな人を X の非公開リスト（例：声優ファン）に入れておき、毎日はリストのタイムラインから返信します。リストに入れても相手には通知されません。</p>
+<div class="row" id="fanTags"></div>
+<p class="sub" style="margin-top:12px">タグ＋作品・推しで絞る（好みが近い人）</p>
+<div class="row" id="fanWorks"></div>
+<p class="hint">返事をくれた人はフォロー。リストに入れるのは1日20〜30人まで。</p>
+</details>
 <details class="more"><summary>返信する相手を探す（見ている作品の感想）</summary>
 <p class="sub">X の検索が最新順で開きます。いいね2〜299件・リンクなし・返信ではない投稿だけに絞っています。</p>
 <div id="finder"></div>
@@ -342,6 +349,20 @@ $('#q').addEventListener('input', () => {
     P.actors.filter(a => norm(a.name).includes(q) || norm(a.reading).includes(q)).sort((a, b) => b.n - a.n).slice(0, 8)
       .forEach(a => chipBtn(box, a.name, '今期' + a.n, false, () => showActor(a)));
   });
+})();
+
+// ---- リストにためるファンを探す（「繋がりたい」タグ。作品・推しで絞る） ----
+(() => {
+  const search = q => 'https://x.com/search?q=' + encodeURIComponent(q) + '&f=live';
+  const TAGS = '(#声優好きさんと繋がりたい OR #アニメ好きさんと繋がりたい OR #アニメ好きと繋がりたい OR #声優オタクさんと繋がりたい OR #アニオタさんと繋がりたい)';
+  const btn = (box, label, q, ghost) => { const a = document.createElement('a'); a.className = 'btn' + (ghost ? ' ghost' : ''); a.href = search(q); a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; a.style.minHeight = '38px'; box.appendChild(a); };
+  const t = $('#fanTags');
+  btn(t, 'タグ全部（最新）', TAGS + ' -filter:replies lang:ja');
+  btn(t, '#声優好きさんと繋がりたい', '#声優好きさんと繋がりたい -filter:replies', true);
+  const w = $('#fanWorks');
+  // 運営者の推し（/about/ に書いているもの）と、ひとことがある作品
+  ['沢城みゆき', '東山奈央'].forEach(n => btn(w, n, TAGS + ' ' + n + ' -filter:replies', true));
+  P.W.filter(x => x.o).forEach(x => btn(w, brief(x.t).slice(0, 14), TAGS + ' "' + brief(x.t) + '" -filter:replies', true));
 })();
 
 // ---- 返信する相手を探す（X の検索リンク）。ハッシュタグは文面メーカーで直したものを使う ----
