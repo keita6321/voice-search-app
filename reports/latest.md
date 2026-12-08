@@ -1,48 +1,44 @@
-# アクセスのまとめ（2026-11-30〜2026-12-06）
+# アクセスのまとめ（2026-12-01〜2026-12-07）
 
-作成：2026-12-07T12:36+09:00（GA4 は昨日まで、Search Console は 2026-11-07〜2026-12-04）
+作成：2026-12-08T16:45+09:00（GA4 は昨日まで、Search Console は 2026-11-08〜2026-12-05）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 8（前週比 -27%）／エンゲージ 8
+- セッション 7（前週比 -12%）／エンゲージ 7
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
 | Organic Social | 6 | 6 | 115 |
-| Direct | 1 | 1 | 9 |
 | Organic Search | 1 | 1 | 5 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
 | /va/0077 | 4 | 4 | 91 |
-| / | 1 | 1 | 9 |
 | /next | 1 | 1 | 5 |
 | /va/0177 | 1 | 1 | 24 |
 | /va/0275 | 1 | 1 | 0 |
 
 イベント：
-| イベント | 回数 |
-|---|---|
-| scroll | 1 |
+（データなし）
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 17（前週比 -11%）
-- ユーザー 17（前週比 -6%）／うち新規 16
-- ページの表示 39（前週比 -38%）
-- エンゲージのあったセッション 15（前週比 -6%）
-- 1セッションあたりの滞在 16秒
+- セッション 15（前週比 +0%）
+- ユーザー 15（前週比 +7%）／うち新規 14
+- ページの表示 35（前週比 -35%）
+- エンゲージのあったセッション 13（前週比 +0%）
+- 1セッションあたりの滞在 17秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 9 | 7 |
+| (direct) / (none) | 7 | 5 |
 | x / social | 7 | 7 |
 | bing / organic | 1 | 1 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 7 | 71.4% | 5 |
+| / | 5 | 60.0% | 3 |
 | /va/0077 | 4 | 100.0% | 23 |
 | /next | 2 | 100.0% | 2 |
 | /va/0177 | 1 | 100.0% | 24 |
@@ -53,11 +49,11 @@
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 39 | 63 | 17 |
-| session_start | 17 | 19 | 17 |
-| first_visit | 16 | 18 | 16 |
-| user_engagement | 9 | 19 | 8 |
-| scroll | 6 | 7 | 6 |
+| page_view | 35 | 54 | 15 |
+| session_start | 15 | 15 | 15 |
+| first_visit | 14 | 14 | 14 |
+| user_engagement | 7 | 15 | 6 |
+| scroll | 5 | 8 | 5 |
 | season_view_change | 1 | 0 | 1 |
 
 ## 引用ポストから（直近28日、utm_campaign=quote）
@@ -78,8 +74,6 @@
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
-| 20261130 | desktop | Chrome | Shinjuku City | / | 1 | 9 |
-| 20261130 | mobile | Android Webview | Council Bluffs | / | 1 | 14 |
 | 20261202 | desktop | Chrome | Beijing | /next | 1 | 0 |
 | 20261202 | desktop | Chrome | Beijing | /work/w2642185a | 1 | 0 |
 | 20261202 | mobile | Chrome | Tehran | / | 1 | 0 |
@@ -91,18 +85,18 @@
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 5 | 23 |
+| Direct | desktop | Windows | 4 | 14 |
 | Organic Social | mobile | Android | 3 | 114 |
-| Direct | mobile | Android | 2 | 14 |
 | Organic Social | desktop | Windows | 2 | 36 |
 | Direct | desktop | Linux | 1 | 1 |
+| Direct | mobile | Android | 1 | 0 |
 | Direct | mobile | iOS | 1 | 0 |
 | Organic Search | desktop | Windows | 1 | 5 |
 | Organic Social | mobile | iOS | 1 | 0 |
 | Organic Social | tablet | iOS | 1 | 79 |
 
-## Google 検索（2026-11-07〜2026-12-04）
-- クリック 12／表示 690
+## Google 検索（2026-11-08〜2026-12-05）
+- クリック 12／表示 691
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
@@ -147,7 +141,7 @@
 | https://animecastnow.com/va/0617/ | 1 | 2 | 6.5 |
 | https://animecastnow.com/work/w1cb15f5c/ | 1 | 2 | 19.5 |
 | https://animecastnow.com/va/0696/ | 1 | 1 | 1 |
-| https://animecastnow.com/ | 0 | 62 | 10.5 |
+| https://animecastnow.com/ | 0 | 63 | 11.7 |
 | https://animecastnow.com/va/0050/ | 0 | 28 | 7.9 |
 | https://animecastnow.com/work/wf0774604/ | 0 | 24 | 12.6 |
 | https://animecastnow.com/work/wfafd71ff/ | 0 | 16 | 15.4 |
