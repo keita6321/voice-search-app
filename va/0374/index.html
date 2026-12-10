@@ -159,16 +159,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .profile small{display:block;margin-top:2px;color:var(--sub);font-size:12px;line-height:1.3}
 .share-native{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0 0 6px;padding:0 14px;border:1px solid var(--ac);border-radius:999px;background:#fff;color:var(--ac);font-size:12px;font-weight:700;cursor:pointer}.share-native[hidden]{display:none}
 .dialog .detail-head{transition:padding .15s}
-.dialog.compact .profile small,.dialog.compact .profile em,.dialog.compact .share-x,.dialog.compact .share-native{display:none}
+.dialog.compact .profile small,.dialog.compact .pchips,.dialog.compact .fam{display:none}
 .dialog.compact .profile{margin-top:4px}.dialog.compact .profile h2{font-size:18px}
 @media(max-width:540px){#list:not(.filtered) .service-text{display:none}#list .role-count{color:var(--ac);font-weight:800}
-.profile em{display:table!important}.profile .share-x,.profile .share-native{min-height:36px!important;padding:0 13px!important;font-size:12px!important}.profile .share-native{margin-left:6px}
 .feature-links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:4px;margin-left:-2px;margin-right:-16px;padding-right:16px}.feature-links::-webkit-scrollbar{display:none}}
 .profile em{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:999px;background:#eeeaf3;color:var(--ac);font-size:11px;font-style:normal;font-weight:700;line-height:1.3}
 .share-x{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--ac);border-radius:999px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;text-decoration:none}
 .share-x:hover{filter:brightness(.95)}
 .modal-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 20px}
 .modal-scroll>h3{margin:0 2px 9px;font-size:13px;font-weight:900}
+.detail-bar .share-x{width:36px;height:36px;min-height:36px;margin:0;padding:0;border-radius:50%;background:var(--tx);border-color:var(--tx)}.detail-bar .share-x svg{width:16px;height:16px}
+.profile h2 small{display:inline;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:0;color:var(--sub)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.pchip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:#eeeaf3;color:var(--ac);font-size:12px;font-weight:800;text-decoration:none}.pchip.nx{background:#fff;border:1px solid #d8d0e4}
+.fam{margin:7px 0 0;color:#4b5568;font-size:12px;line-height:1.5}.fam b{margin-right:8px;color:var(--tx)}
+.h3n{margin-left:6px;color:var(--sub);font-size:12px;font-weight:800}
+.wlist{list-style:none;margin:0;padding:0;border:1px solid #ebe6dc;border-radius:12px;background:var(--sf);overflow:hidden}
+.wrow{display:flex;align-items:center;gap:9px;min-height:56px;padding:7px 0 7px 0;border-top:1px solid #f0ebe2;border-left:4px solid var(--wc,#1d2a44)}.wrow:first-child{border-top:0}
+.wic{flex:none;align-self:flex-start;padding:3px 0 0 9px;display:grid}.wic svg{width:16px;height:16px}
+.wtx{flex:1;min-width:0}.wtitle{display:block;color:var(--tx);font-size:14px;font-weight:900;line-height:1.3;text-decoration:none}
+.wl2{display:flex;align-items:center;gap:8px;margin-top:3px}.wrole{flex:1;min-width:0;overflow:hidden;color:#5c5a55;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.wrole b{color:var(--tx);font-weight:700}
+.wsv{display:flex;flex:none;align-items:center;gap:4px}
+.wtag{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:1px solid #e0d9cb;border-radius:999px;color:var(--sub);font-size:10px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap}
+.wtag.p{position:relative;border-color:#cfc4e2;color:var(--ac)}.wtag.p:after{content:'';position:absolute;inset:-8px -2px}
+.wmore{color:var(--sub);font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap}.wnone{color:#9a917f;font-size:10px;font-weight:700}
+.wchev{flex:none;align-self:stretch;display:grid;place-items:center;width:26px;color:#b5ad9c;font-size:18px;text-decoration:none}
+.best-vod{margin-top:16px!important}.best-h{margin:0 0 4px;font-size:12px;font-weight:900;color:var(--sub)}
+.share-native{display:flex;margin:14px auto 0}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .work{min-width:0;padding:13px;border:1px solid #ebe9e3;border-left:5px solid var(--wc,#1d2a44);border-radius:13px;background:var(--sf);box-shadow:0 2px 6px rgba(35,42,53,.06)}
 .work-main{display:flex;align-items:flex-start;gap:10px;min-width:0}
@@ -198,7 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .best-note{margin:6px 0 0;color:var(--sub);font-size:10px;line-height:1.5}
 .end-cta{margin:20px 0 6px;padding:14px;border-radius:14px;background:#f5f2fa;border:1px solid #e3dcef}.end-cta>p:first-child{margin:0;font-size:13px;line-height:1.6}.end-cta b{color:var(--ac)}
 .cta-bar{display:none}
-@media(max-width:760px){.cta-bar{display:flex;flex:none;align-items:center;gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e3dcef;background:rgba(255,255,255,.97);box-shadow:0 -6px 18px rgba(40,30,70,.10)}
+@media(max-width:760px){.cta-bar.show{display:flex;flex:none;align-items:center;gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e3dcef;background:rgba(255,255,255,.97);box-shadow:0 -6px 18px rgba(40,30,70,.10)}
 .cta-bar p{flex:1;min-width:0;margin:0;font-size:11px;line-height:1.4;color:var(--ink,#2b2540)}.cta-bar b{color:var(--ac)}
 .cta-bar-btn{flex:none;padding:9px 13px;border-radius:999px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;text-decoration:none}
 .cta-bar-close{flex:none;width:30px;height:30px;border:0;background:none;color:var(--sub);font-size:17px;cursor:pointer}}
@@ -220,7 +236,7 @@ body.modal-open{overflow:hidden}
 .seo-content{padding-top:24px;padding-bottom:24px}
 .pr{padding:24px 4px 30px;font-size:11px;color:var(--sub);text-align:center}.pr a{margin-left:8px;color:inherit}
 #sub{font-size:18px;font-weight:900;color:#fff;margin:0;line-height:1.4}.hero-sub #sub{font-size:12px;color:var(--ac);line-height:1.6}#scope{margin-top:4px}
-@media(max-width:540px){.wrap{padding:0 16px}#list{grid-template-columns:1fr}.row{min-height:60px}.role-count{font-size:12px}#s2{padding:12px}.dialog{width:100%;max-height:94dvh;border-radius:16px}.detail-head{padding:10px 13px 12px}.modal-scroll{padding:10px 11px 16px}.work-grid{grid-template-columns:1fr;gap:8px}.work{padding:10px}.work-main{gap:8px}.work-intro{gap:8px}.work-thumb{width:42%}.work h4{font-size:13px}.castline{font-size:10px}.vod{font-size:12px;min-height:44px}}
+@media(max-width:540px){.wrap{padding:0 16px}#list{grid-template-columns:1fr}.row{min-height:60px}.role-count{font-size:12px}#s2{padding:0}.dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.detail-head{padding:10px 13px 12px}.modal-scroll{padding:10px 11px 16px}.work-grid{grid-template-columns:1fr;gap:8px}.work{padding:10px}.work-main{gap:8px}.work-intro{gap:8px}.work-thumb{width:42%}.work h4{font-size:13px}.castline{font-size:10px}.vod{font-size:12px;min-height:44px}}
 @media(max-width:360px){#s2{padding:0}.dialog{height:100dvh;max-height:100dvh;border:0;border-radius:0}.work{padding:8px}.work-main{gap:7px}.work h4{font-size:12px}.vods{gap:4px}.vod{font-size:12px;min-height:44px}}
 @media(max-width:400px){.top{padding-top:calc(env(safe-area-inset-top) + 24px)}.tagline{margin-bottom:22px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -337,6 +353,19 @@ function stickyBarHtml(a){
   const p=partnerFor(a);if(!p||barClosedToday())return '';
   return `<div class="cta-bar" id="cta-bar"><p><b>${esc(a.name)}さんの出演作${p.count}作品</b><br>${esc(serviceLabel(p.provider))}で見られます</p>${partnerLinkHtml(a,p,'_bar','cta-bar-btn')}${esc(PARTNER_OFFERS[p.provider]?.cta||'見る')}</a><button type="button" class="cta-bar-close" id="cta-bar-close" aria-label="閉じる">×</button></div>`;
 }
+// 声優ページの出演作の1行：作品名（作品ページへ）・役名・配信サービス2つ（提携先を優先）・ほか○社
+const SHORT_LABEL={'Amazon Prime Video':'Prime Video','dアニメストア':'dアニメ'};
+function workRowHtml(a,r){
+  const w=D.works[r.work_id],p=plateOf(w.title),vl=w.vod_links||[];
+  const roleNames=(a.allRoles||a.roles).filter(x=>x.work_id===r.work_id).map(x=>x.character_name).join('、');
+  const order=[...vl.filter(v=>PARTNER_SERVICES.has(v.provider)).sort((x,y)=>partnerRank(x.provider)-partnerRank(y.provider)),...vl.filter(v=>!PARTNER_SERVICES.has(v.provider))];
+  const pageType=location.pathname.startsWith('/va/')?'va_detail':'home';
+  const tags=order.slice(0,2).map((v,i)=>PARTNER_SERVICES.has(v.provider)
+    ?`<a class="wtag p" href="${esc(v.url)}" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" data-ga-position="${i+1}" data-ga-page-type="${pageType}" target="_blank" rel="sponsored noopener">${esc(SHORT_LABEL[v.provider]||serviceLabel(v.provider))}</a>`
+    :`<span class="wtag">${esc(SHORT_LABEL[v.provider]||serviceLabel(v.provider))}</span>`).join('');
+  const more=vl.length>2?`<a class="wmore" href="/work/${esc(r.work_id)}/">ほか${vl.length-2}社</a>`:'';
+  return `<li class="wrow" style="--wc:${p.c}"><span class="wic" style="color:${p.c}">${plateIcon(p.i,'')}</span><div class="wtx"><a class="wtitle" href="/work/${esc(r.work_id)}/">${esc(w.title)}</a><div class="wl2"><span class="wrole"><b>${esc(roleNames)}</b> 役</span><span class="wsv">${vl.length?tags+more:'<span class="wnone">配信なし</span>'}</span></div></div><a class="wchev" href="/work/${esc(r.work_id)}/" aria-label="${esc(w.title)}の作品ページ">›</a></li>`;
+}
 // この声優の今期の出演作を、いちばん多く見られる配信サービス
 // A8 で発行された ABEMA の広告コード。A8 の規約で、文言・属性を含めて改変しない（scripts/articles.mjs の RAW_AD_CODES と同じもの）
 const ABEMA_AD_CODE=`<a href="https://px.a8.net/svt/ejp?a8mat=4BEPPX+6IKT4I+4EKC+60OXE" rel="nofollow">オリジナルコンテンツ数No1！【ABEMAプレミアム】</a>
@@ -353,7 +382,7 @@ function bestVodHtml(a){
   const link=partner&&roles.map(r=>D.works[r.work_id].vod_links.find(v=>v.provider===partner[0])).find(Boolean);
   const pageType=location.pathname.startsWith('/va/')?'va_detail':'home';
   const rest=ranked.slice(1,4).map(([p,k])=>`${esc(serviceLabel(p))}（${k}作品）`).join('、');
-  return `<section class="best-vod" aria-label="出演作をまとめて見られる配信サービス"><p class="best-lead">今期の出演作${roles.length}作品のうち、<b>${esc(serviceLabel(top))}</b>なら<b>${n}作品</b>を見られます。</p>`+
+  return `<section class="best-vod" aria-label="出演作をまとめて見られる配信サービス"><p class="best-h">まとめて見るなら</p><p class="best-lead">今期の出演作${roles.length}作品のうち、<b>${esc(serviceLabel(top))}</b>なら<b>${n}作品</b>を見られます。</p>`+
     (rest?`<p class="best-rest">ほかに：${rest}</p>`:'')+
     // ABEMA で見られる作品があれば、発行コードをそのまま小さく出す（ボタンにはしない）
     (counts.get('ABEMA')?`<p class="best-abema raw-ad" data-ga-event="vod_click" data-ga-provider="ABEMA" data-ga-page-type="${pageType}_abema"><span class="pr-tag">PR</span>ABEMA（${counts.get('ABEMA')}作品）：${ABEMA_AD_CODE}</p>`:'')+
@@ -478,7 +507,8 @@ Promise.all([fetch('/data.json').then(r=>r.json()),nextData]).then(([d,n])=>{
   const availableServices=new Set(vodWorks.flatMap(([,w])=>w.vod_links.map(v=>v.provider)));
   SERVICES=[...SERVICE_ORDER.filter(s=>availableServices.has(s)),...Array.from(availableServices).filter(s=>!SERVICE_ORDER.includes(s))];
   SERVICE_WORK_COUNTS=Object.fromEntries(SERVICES.map(s=>[s,vodWorks.filter(([,w])=>w.vod_links.some(v=>v.provider===s)).length]));
-  A=d.voice_actors.map(a=>({...a,roles:a.roles.filter(r=>vodWorkIds.has(r.work_id))}))
+  // allRoles：配信のない作品（劇場版など）も含めた今期の出演。声優ページの一覧で使う
+  A=d.voice_actors.map(a=>({...a,allRoles:a.roles,roles:a.roles.filter(r=>vodWorkIds.has(r.work_id))}))
     .filter(a=>a.roles.length)
     .map(a=>({...a,k:norm(a.name+a.reading),services:[...new Set(a.roles.flatMap(r=>d.works[r.work_id].vod_links.map(v=>v.provider)))]}));
   CURRENT_COUNT=A.length;
@@ -572,13 +602,12 @@ function closeDetail(){
   else{history.replaceState(null,'',VIEW==='next'?'/?view=next':'/');route()}
 }
 function detail(a){
+  // 今期の出演作（同じ作品の複数の役はまとめる。配信のない作品も出す）
+  const works=[...new Map((a.allRoles||a.roles).map(r=>[r.work_id,r])).values()].filter(r=>D.works[r.work_id]);
   $('#s2').innerHTML=`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="detail-name" tabindex="-1">
-  <header class="detail-head"><div class="detail-bar"><button class="back" id="bk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>声優一覧へ戻る</span></button><img class="detail-brand" src="/assets/logo.svg" alt="ANIME CAST NOW" width="780" height="100"><span aria-hidden="true"></span></div>
-  <div class="profile"><div class="profile-copy"><h2 id="detail-name">${esc(a.name)}</h2><small>${esc(a.reading)}</small><em>${a.roles.length?`今期 ${a.roles.length}作品に出演中`:`来期 ${a.next.length}作品に出演予定`}${a.roles.length&&a.next?.length?`<span class="em-next">・来期 ${a.next.length}作品</span>`:''}</em><a class="share-x" id="share-x" data-ga-event="share_x_click" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(a.name)}さんの出演情報をXでシェア">Xでシェア</a><button type="button" class="share-native" id="share-native" hidden data-ga-event="share_native_click" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}">LINEなどで送る</button></div></div></header>
-  <div class="modal-scroll"><p class="pr-note">当ページのリンクには広告が含まれています。</p>${a.roles.length?bestVodHtml(a)+'<h3>今期の出演作品</h3>':''}<div class="work-grid">`+a.roles.filter(r=>D.works[r.work_id]?.vod_links?.length).map(r=>{const w=D.works[r.work_id];const p=plateOf(w.title);
-   return `<article class="work" style="--wc:${p.c}"><div class="work-main"><div class="work-intro"><div class="work-copy">${p.l?`<span class="wgen" style="color:${p.c}">${plateIcon(p.i,'')}${esc(p.l)}</span>`:''}<h4><a class="work-link" href="/work/${esc(r.work_id)}/">${esc(w.title)}</a></h4>${w.credit?`<div class="cr">${esc(w.credit)}</div>`:''}
-   <div class="castline"><b>${esc(r.character_name)}</b> ／ ${esc(a.name)}</div><div class="vods">`+vodLinksHtml(w,r,a)+`</div></div></div></div>`+
-   ((r.official_url||w.official_url)?`<a class="off" href="${esc(r.official_url||w.official_url)}" data-ga-event="official_site_click" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" target="_blank" rel="noopener">公式サイト</a>`:'')+'</article>'}).join('')+`</div>${a.roles.length?endCtaHtml(a):''}${nextHtml(a)}<section class="past" id="past-works" hidden></section><aside class="follow-x"><p><b>新しいキャスト情報は X でも発信しています</b><span>@animecastnow</span></p><a href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="va" aria-label="X（@animecastnow）をフォロー">＋ フォロー</a></aside></div>${a.roles.length?stickyBarHtml(a):''}</div>`;
+  <header class="detail-head"><div class="detail-bar"><button class="back" id="bk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>声優一覧</span></button><img class="detail-brand" src="/assets/logo.svg" alt="ANIME CAST NOW" width="780" height="100"><a class="share-x" id="share-x" data-ga-event="share_x_click" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(a.name)}さんの出演情報をXでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" fill="currentColor"/></svg></a></div>
+  <div class="profile"><h2 id="detail-name" data-va="${esc(a.actor_id)}">${esc(a.name)}<small>${esc(a.reading)}</small></h2><div class="pchips">${works.length?`<span class="pchip">今期 ${works.length}作品</span>`:''}${a.next?.length?`<a class="pchip nx" href="#next-h" id="to-next">来期 ${a.next.length}作品 ↓</a>`:''}</div><p class="fam" id="fam" hidden></p></div></header>
+  <div class="modal-scroll"><p class="pr-note">当ページのリンクには広告が含まれています。</p>${works.length?`<h3>今期の出演作品<span class="h3n">${works.length}作品</span></h3><ul class="wlist">`+works.map(r=>workRowHtml(a,r)).join('')+'</ul>'+bestVodHtml(a):''}${nextHtml(a)}<section class="past" id="past-works" hidden></section><aside class="follow-x"><p><b>新しいキャスト情報は X でも発信しています</b><span>@animecastnow</span></p><a href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="va" aria-label="X（@animecastnow）をフォロー">＋ フォロー</a></aside><button type="button" class="share-native" id="share-native" hidden data-ga-event="share_native_click" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}">このページを LINE などで送る</button></div>${works.length?stickyBarHtml(a):''}</div>`;
   $('#bk').onclick=closeDetail;
   const barClose=$('#cta-bar-close');
   if(barClose)barClose.onclick=()=>{try{localStorage.setItem(BAR_KEY,new Date().toDateString())}catch{}$('#cta-bar').remove()};
@@ -591,7 +620,11 @@ function detail(a){
   if(native&&navigator.share){native.hidden=false;native.onclick=()=>navigator.share({title:`${a.name}さんの出演作｜ANIME CAST NOW`,text:post.replace(/^#/,''),url:`https://animecastnow.com${actorPagePath(a.actor_id)}?ref=share_native`}).catch(()=>{})}
   // スクロールしたら上の名前の部分を細くして、出演作を広く見せる
   const sc=$('#s2').querySelector('.modal-scroll'),dlg=$('#s2').querySelector('.dialog');
-  if(sc&&dlg)sc.addEventListener('scroll',()=>dlg.classList.toggle('compact',sc.scrollTop>60),{passive:true});
+  // 下のバーは、出演作の一覧を読み終えたあたりから出す（開いた瞬間には出さない）。まとめの枠が見えているあいだは隠す
+  const bar=$('#cta-bar'),wl=sc&&sc.querySelector('.wlist'),bv=sc&&sc.querySelector('.best-vod');
+  const syncBar=()=>{if(!bar||!wl)return;const listEnd=wl.offsetTop+wl.offsetHeight-sc.clientHeight*0.6;const inBest=bv&&bv.offsetTop<sc.scrollTop+sc.clientHeight&&bv.offsetTop+bv.offsetHeight>sc.scrollTop;bar.classList.toggle('show',sc.scrollTop>Math.max(80,listEnd)&&!inBest)};
+  if(sc&&dlg)sc.addEventListener('scroll',()=>{dlg.classList.toggle('compact',sc.scrollTop>60);syncBar()},{passive:true});
+  const toNext=$('#to-next');if(toNext)toNext.onclick=e=>{e.preventDefault();const h=$('#next-h');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})};
   loadPast(a);
   $('#s2').querySelector('.dialog').focus();
 }
@@ -599,16 +632,20 @@ function detail(a){
 function loadPast(a){
   fetch(`/past/${encodeURIComponent(a.actor_id)}.json`).then(r=>r.ok?r.json():null).then(p=>{
     const box=document.getElementById('past-works');
-    if(!p?.works?.length||!box||box.closest('.dialog')!==$('#s2').querySelector('.dialog')||$('#detail-name')?.textContent!==a.name)return;
+    if(!p?.works?.length||!box||box.closest('.dialog')!==$('#s2').querySelector('.dialog')||$('#detail-name')?.dataset.va!==a.actor_id)return;
     box.innerHTML=`<h3>主な過去の出演作</h3><ul class="past-list">`+p.works.map(w=>`<li><span class="past-title">${esc(w.title)}</span>${w.year?`<span class="past-year">${esc(w.year)}</span>`:''}${w.character?`<span class="past-role">${esc(w.character)}</span>`:''}</li>`).join('')+`</ul><p class="past-note">AniList の人気順（主な役を優先）。今期・来期の作品は除いています。</p>`;
     box.hidden=false;
+    // 名前の下に代表作を2つ（「あの役の人だ」と気づけるように）
+    const fam=document.getElementById('fam');
+    const top=p.works.filter(w=>w.character).slice(0,2);
+    if(fam&&top.length){fam.innerHTML='<b>代表作</b>'+top.map(w=>`${esc(w.character.split('、')[0])}（${esc(w.title)}）`).join('、');fam.hidden=false}
   }).catch(()=>{});
 }
 // 来期の出演予定（data-next.json がある場合だけ）
 function nextHtml(a){
   if(!a.next?.length)return '';
   const items=[...a.next].sort((x,y)=>(N.works[x.work_id].start_date||'9999').localeCompare(N.works[y.work_id].start_date||'9999'));
-  return `<h3 class="next-h">来期の出演予定（${esc(NEXT_LABEL)}）</h3><div class="next-list">`+items.map(r=>{const w=N.works[r.work_id];
+  return `<h3 class="next-h" id="next-h">来期の出演予定（${esc(NEXT_LABEL)}）</h3><div class="next-list">`+items.map(r=>{const w=N.works[r.work_id];
     return `<article class="next-work"><p class="next-date${w.start_date?'':' tbd'}">${esc(startText(w.start_date))}</p><h4><a class="work-link" href="/work/${esc(r.work_id)}/">${esc(w.title)}</a></h4><div class="castline"><b>${esc(r.character_name)}</b> ／ ${esc(a.name)}</div>`+
     (w.official_url?`<a class="next-off" href="${esc(w.official_url)}" data-ga-event="official_site_click" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" target="_blank" rel="noopener">公式サイト</a>`:'')+'</article>'}).join('')+
     `</div><p class="next-note">配信サービスは発表待ちです。<a href="/next/">${esc(NEXT_LABEL)}の放送日一覧</a></p>`;
