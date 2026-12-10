@@ -172,7 +172,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .detail-bar .share-x{width:36px;height:36px;min-height:36px;margin:0;padding:0;border-radius:50%;background:var(--tx);border-color:var(--tx)}.detail-bar .share-x svg{width:16px;height:16px}
 .profile h2 small{display:inline;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:0;color:var(--sub)}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.pchip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:#eeeaf3;color:var(--ac);font-size:12px;font-weight:800;text-decoration:none}.pchip.nx{background:#fff;border:1px solid #d8d0e4}
-.fam{margin:7px 0 0;color:#4b5568;font-size:12px;line-height:1.5}.fam b{margin-right:8px;color:var(--tx)}
+.fam{display:flex;align-items:flex-start;gap:8px;margin:9px 0 0}.fam[hidden]{display:none}
+.fml{flex:none;margin-top:3px;padding:1px 6px;border-radius:4px;background:#e0457b;color:#fff;font-size:10px;font-weight:900;line-height:1.5}
+.fmr{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fmi{color:var(--tx);line-height:1.45}.fmi b{white-space:nowrap;font-size:15px;font-weight:900;background:linear-gradient(transparent 60%,#f9c5d6 0)}.fmw{color:#7a6f5d;font-size:11px;font-weight:700}
 .h3n{margin-left:6px;color:var(--sub);font-size:12px;font-weight:800}
 .wlist{list-style:none;margin:0;padding:0;border:1px solid #ebe6dc;border-radius:12px;background:var(--sf);overflow:hidden}
 .wrow{display:flex;align-items:center;gap:9px;min-height:56px;padding:7px 0 7px 0;border-top:1px solid #f0ebe2;border-left:4px solid var(--wc,#1d2a44)}.wrow:first-child{border-top:0}
@@ -372,7 +375,7 @@ function bestVodHtml(a){
   const link=partner&&roles.map(r=>D.works[r.work_id].vod_links.find(v=>v.provider===partner[0])).find(Boolean);
   const pageType=location.pathname.startsWith('/va/')?'va_detail':'home';
   const rest=ranked.slice(1,4).map(([p,k])=>`${esc(serviceLabel(p))}（${k}作品）`).join('、');
-  return `<section class="best-vod" aria-label="出演作をまとめて見られる配信サービス"><p class="best-h">まとめて見るなら</p><p class="best-lead">今期の出演作${roles.length}作品のうち、<b>${esc(serviceLabel(top))}</b>なら<b>${n}作品</b>を見られます。</p>`+
+  return `<section class="best-vod" aria-label="出演作をまとめて見られる配信サービス"><p class="best-h">まとめて見るなら</p><p class="best-lead">配信のある今期の出演作${roles.length}作品のうち、<b>${esc(serviceLabel(top))}</b>なら<b>${n}作品</b>を見られます。</p>`+
     (rest?`<p class="best-rest">ほかに：${rest}</p>`:'')+
     // ABEMA で見られる作品があれば、発行コードをそのまま小さく出す（ボタンにはしない）
     (counts.get('ABEMA')?`<p class="best-abema raw-ad" data-ga-event="vod_click" data-ga-provider="ABEMA" data-ga-page-type="${pageType}_abema"><span class="pr-tag">PR</span>ABEMA（${counts.get('ABEMA')}作品）：${ABEMA_AD_CODE}</p>`:'')+
@@ -628,7 +631,10 @@ function loadPast(a){
     // 名前の下に代表作を2つ（「あの役の人だ」と気づけるように）
     const fam=document.getElementById('fam');
     const top=p.works.filter(w=>w.character).slice(0,2);
-    if(fam&&top.length){fam.innerHTML='<b>代表作</b>'+top.map(w=>`${esc(w.character.split('、')[0])}（${esc(w.title)}）`).join('、');fam.hidden=false}
+    if(fam&&top.length){
+      fam.innerHTML='<span class="fml">代表作</span><span class="fmr">'+top.map(w=>`<span class="fmi"><b>${esc(w.character.split('、')[0])}</b><span class="fmw">（${esc(w.title)}）</span></span>`).join('')+'</span>';
+      fam.hidden=false;
+    }
   }).catch(()=>{});
 }
 // 来期の出演予定（data-next.json がある場合だけ）
