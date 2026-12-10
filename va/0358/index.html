@@ -222,11 +222,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta-bar-btn{flex:none;padding:9px 13px;border-radius:999px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;text-decoration:none}
 .cta-bar-close{flex:none;width:30px;height:30px;border:0;background:none;color:var(--sub);font-size:17px;cursor:pointer}}
 .next-h{margin:22px 2px 9px !important}
-.past{margin-top:22px}.past h3{margin:0 2px 9px}
+.past{margin-top:18px}.past h3{margin:0 2px 9px}
 .past-list{list-style:none;margin:0;padding:0;border:1px solid var(--ln);border-radius:13px;background:var(--sf);overflow:hidden}
-.past-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 13px;border-top:1px solid var(--ln)}.past-list li:first-child{border-top:0}
-.past-title{font-size:14px;font-weight:800;line-height:1.4}.past-year{color:var(--sub);font-size:12px;font-weight:700;align-self:center}
-.past-role{grid-column:1/-1;color:#5c5a55;font-size:12px}.past-note{margin:6px 2px 0;color:var(--sub);font-size:11px}
+.past-list li{display:flex;align-items:baseline;gap:8px;padding:7px 12px;border-top:1px solid var(--ln)}.past-list li:first-child{border-top:0}
+.past-title{flex:0 1 auto;min-width:0;overflow:hidden;font-size:13px;font-weight:800;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.past-year{flex:none;margin-left:auto;color:var(--sub);font-size:11px;font-weight:700}
+.past-role{flex:0 2 auto;min-width:3em;overflow:hidden;color:#5c5a55;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.past-more-li{justify-content:center}.past-more{border:0;background:none;color:var(--ac);font-size:12px;font-weight:800;cursor:pointer;padding:4px}.past-note{margin:6px 2px 0;color:var(--sub);font-size:11px}
 .next-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .next-work{min-width:0;padding:11px 13px;border:1px dashed #cfc6dc;border-radius:13px;background:#fbfaf7}
 .next-work h4{margin:0 0 3px;font-size:14px;line-height:1.35;font-weight:900}
@@ -643,7 +644,11 @@ function loadPast(a){
   fetch(`/past/${encodeURIComponent(a.actor_id)}.json`).then(r=>r.ok?r.json():null).then(p=>{
     const box=document.getElementById('past-works');
     if(!p?.works?.length||!box||box.closest('.dialog')!==$('#s2').querySelector('.dialog')||$('#detail-name')?.dataset.va!==a.actor_id)return;
-    box.innerHTML=`<h3>主な過去の出演作</h3><ul class="past-list">`+p.works.map(w=>`<li><span class="past-title">${esc(w.title)}</span>${w.year?`<span class="past-year">${esc(w.year)}</span>`:''}${w.character?`<span class="past-role">${esc(w.character)}</span>`:''}</li>`).join('')+`</ul><p class="past-note">AniList の人気順（主な役を優先）。今期・来期の作品は除いています。</p>`;
+    // 1行に「作品名・役名・年」。多い人は5件まで出して、残りは「すべて見る」で開く
+    const row=w=>`<li><span class="past-title">${esc(w.title)}</span>${w.character?`<span class="past-role">${esc(w.character)}</span>`:''}${w.year?`<span class="past-year">${esc(w.year)}</span>`:''}</li>`;
+    const MAX=5,rest=p.works.slice(MAX);
+    box.innerHTML=`<h3>主な過去の出演作</h3><ul class="past-list">`+p.works.slice(0,MAX).map(row).join('')+(rest.length?`<li class="past-more-li"><button type="button" class="past-more">すべて見る（ほか${rest.length}作品）</button></li>`:'')+`</ul><p class="past-note">AniList の人気順（主な役を優先）。今期・来期の作品は除いています。</p>`;
+    const more=box.querySelector('.past-more');if(more)more.onclick=()=>{more.parentElement.outerHTML=rest.map(row).join('')};
     box.hidden=false;
     // 名前の下に代表作を2つ（「あの役の人だ」と気づけるように）
     const fam=document.getElementById('fam');
