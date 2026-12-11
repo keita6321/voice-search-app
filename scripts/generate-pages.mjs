@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { xToolsPage } from './x-tools.mjs';
 import { plateClientData, plateFontHref, plateOf, splitTitle } from './plate.mjs';
@@ -508,7 +508,24 @@ const articleContext = { data, notes, past: pastWorksOf, prevSeasons, seasonLabe
 // X 運用ツール（オーナー専用。noindex、サイトマップにも入れない）
 await mkdir(path.join(root, 'tools', 'x'), { recursive: true });
 await writeFile(path.join(root, 'tools', 'x', 'index.html'), xToolsPage({ data, next, castLog, origin, past: pastWorksOf, ownerNoteOf, seasonLabel: label, nextLabel: next ? seasonLabel(next.season) : '' }));
-for (const [dir, html] of [['ranking', rankingPage(articleContext)], ['vod', vodPage(articleContext)], ['work', workIndexPage(articleContext)], ['next', nextIndexPage(articleContext, next, castLog)], ...(next ? [['next/ranking', rankingPage({ ...articleContext, data: next, seasonLabel: seasonLabel(next.season), upcoming: true })]] : []), ['costar', costarPairsPage(articleContext)], ['sequel', sequelGuidePage(articleContext, next)]]) {
+// 来期ランキングの週ごとの控え（data/next-ranking-history.json）。データの更新日が新しければ足し、先週分と比べて「↑○位から」「+○作品」を出す
+function nextRankingHistory(next) {
+  const file = path.join(root, 'data', 'next-ranking-history.json');
+  let h = { _about: '来期の出演本数ランキングの週ごとの控え（先週からの変化を出すため）。ページ生成のたびに、データの更新日が新しければ1件足す。直近8件だけ残す', season: next.season, snapshots: [] };
+  try { h = JSON.parse(readFileSync(file, 'utf8')); } catch {}
+  if (h.season !== next.season) h = { ...h, season: next.season, snapshots: [] };
+  const date = next.updated_at.slice(0, 10);
+  const snap = { date, roles: next.voice_actors.reduce((n, a) => n + a.roles.length, 0), counts: Object.fromEntries(next.voice_actors.map(a => [a.actor_id, new Set(a.roles.map(r => r.work_id)).size])) };
+  const i = h.snapshots.findIndex(x => x.date === date);
+  if (i >= 0) h.snapshots[i] = snap; else h.snapshots.push(snap);
+  h.snapshots = h.snapshots.sort((a, b) => a.date.localeCompare(b.date)).slice(-8);
+  writeFileSync(file, JSON.stringify(h));
+  // 比べる相手は、5日以上前のいちばん新しい控え（同じ週に何度生成しても先週と比べるように）
+  const prev = [...h.snapshots].reverse().find(x => (Date.parse(date) - Date.parse(x.date)) >= 5 * 864e5) ?? null;
+  return { date, current: snap, prev };
+}
+
+for (const [dir, html] of [['ranking', rankingPage(articleContext)], ['vod', vodPage(articleContext)], ['work', workIndexPage(articleContext)], ['next', nextIndexPage(articleContext, next, castLog)], ...(next ? [['next/ranking', rankingPage({ ...articleContext, data: next, seasonLabel: seasonLabel(next.season), upcoming: true, history: nextRankingHistory(next) })]] : []), ['costar', costarPairsPage(articleContext)], ['sequel', sequelGuidePage(articleContext, next)]]) {
   await mkdir(path.join(root, dir), { recursive: true });
   await writeFile(path.join(root, dir, 'index.html'), html);
 }

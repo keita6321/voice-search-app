@@ -70,6 +70,10 @@ table.compare tr.partner td{background:#f5f2fa}.pr{font-size:10px;color:#62517f}
 .rk-name{font-size:16px;font-weight:900;color:#1d2a44;line-height:1.35;text-decoration:none}.rk-name::after{content:"";position:absolute;inset:0;border-radius:14px}
 .rk-works{grid-column:2/4;margin-top:2px;color:#5d5a52;font-size:12px;line-height:1.7}.rk-works a{position:relative;z-index:1;color:#62517f;text-decoration:none;border-bottom:1px solid #d6cde6}
 .rk-n{grid-column:3;grid-row:1;justify-self:end;padding:4px 10px;border-radius:999px;background:#efebf5;color:#62517f;font-size:13px;font-weight:800;white-space:nowrap}
+.rk-no{grid-row:1/4}.rk-mv{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.mv{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#efece6;color:#6b6457;font-size:11px;font-weight:700;line-height:1.5}.mv.up{background:#fdebf1;color:#c8285f;font-weight:800}.mv-n{color:#c8285f;font-size:11px;font-weight:800}
+.upd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px}.upd-d{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#1d2a44;color:#fff;font-size:13px;font-weight:800}.upd-d svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.upd-s{color:#6b6457;font-size:12px;font-weight:700}
+.wk{margin:0 0 14px;padding:12px 14px;border:1px solid #ece7dd;border-radius:12px;background:#fff}.wk p{margin:0}.wk-h{color:#c8285f;font-size:12px;font-weight:900}.wk-n{margin-top:4px!important;font-size:14px;font-weight:800}.wk-t{margin-top:4px!important;color:#3d4659;font-size:13px;line-height:1.6}.wk-t b{color:#c8285f}
 .rk.top>li{padding:16px;border-width:2px}.rk.top .rk-no{font-size:30px}.rk.top .rk-name{font-size:20px}.rk.top .rk-n{background:#62517f;color:#fff;font-size:14px}
 .rk .r1{border-color:#F5C542;background:#fffaea}.rk .r1 .rk-no{color:#b8860b}
 .rk .r2{border-color:#c4c8d0;background:#f7f8fa}.rk .r2 .rk-no{color:#7d8592}
@@ -194,6 +198,24 @@ export function rankingPage(ctx) {
   const ranked = rankRows(actors.filter(a => a.count >= threshold), a => a.count);
   const top = ranked[0]?.item;
   const workTitle = id => data.works[id]?.title ?? '';
+  // 先週からの変化（来期のみ。ctx.history = { date, current, prev }）
+  const hist = upcoming ? ctx.history : null;
+  const prev = hist?.prev;
+  const prevRank = new Map();
+  if (prev) {
+    const rows = Object.entries(prev.counts).sort((a, b) => b[1] - a[1]);
+    let last = null, r = 0;
+    rows.forEach(([id, n], i) => { if (n !== last) r = i + 1; last = n; prevRank.set(id, r); });
+  }
+  const md = d => { const [y, m, dd] = d.split('-').map(Number); return `${m}月${dd}日（${'日月火水木金土'[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]}）`; };
+  const mdShort = d => { const [, m, dd] = d.split('-').map(Number); return `${m}/${dd}`; };
+  const moveHtml = actor => {
+    if (!prev) return '';
+    const id = actor.actor_id, now = new Set(actor.roles.map(r => r.work_id)).size, rank = ranked.find(r => r.item.actor === actor)?.rank;
+    const pr = prevRank.get(id), pn = prev.counts[id] ?? 0;
+    const rk = !pr ? '<span class="mv up">NEW</span>' : pr > rank ? `<span class="mv up">↑ ${pr}位から</span>` : pr < rank ? `<span class="mv">↓ ${pr}位から</span>` : '<span class="mv">→ 変わらず</span>';
+    return `<span class="rk-mv">${rk}${now > pn ? `<span class="mv-n">+${now - pn}作品</span>` : ''}</span>`;
+  };
 
   const card = ({ rank, item: { actor, count } }, index) => {
     // 1〜3位は4作品、4位以降は3作品まで出す（長い作品名でカードが伸びすぎないように）
@@ -202,7 +224,7 @@ export function rankingPage(ctx) {
     const ids = actor.roles.filter(role => !seen.has(role.work_id) && seen.add(role.work_id)).map(role => role.work_id);
     const links = ids.slice(0, SHOWN_WORKS).map(id => `<a href="/work/${esc(id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${index + 1}" data-ga-page-type="${upcoming ? 'next_ranking_work' : 'ranking_work'}">${esc(workTitle(id))}</a>`);
     // 名前のリンクはカード全体に広げる（作品名のリンクだけは作品ページへ）
-    return `<li class="r${rank}"><span class="rk-no">${rank}<small>位</small></span><a class="rk-name" href="/va/${toPageId(actor.actor_id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${index + 1}" data-ga-page-type="${upcoming ? 'next_ranking' : 'ranking'}">${esc(actor.name)}</a><span class="rk-works">${links.join('、')}${ids.length > SHOWN_WORKS ? ` ほか${ids.length - SHOWN_WORKS}作品` : ''}</span><span class="rk-n">${count}作品 ›</span></li>`;
+    return `<li class="r${rank}"><span class="rk-no">${rank}<small>位</small></span><a class="rk-name" href="/va/${toPageId(actor.actor_id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${index + 1}" data-ga-page-type="${upcoming ? 'next_ranking' : 'ranking'}">${esc(actor.name)}</a>${moveHtml(actor)}<span class="rk-works">${links.join('、')}${ids.length > SHOWN_WORKS ? ` ほか${ids.length - SHOWN_WORKS}作品` : ''}</span><span class="rk-n">${count}作品 ›</span></li>`;
   };
   const topRows = ranked.filter(r => r.rank <= 3);
   const restRows = ranked.filter(r => r.rank > 3);
@@ -211,8 +233,16 @@ export function rankingPage(ctx) {
   const description = upcoming
     ? `${seasonLabel}のテレビアニメに出演が決まっている声優${total}名を、出演作品数で集計したランキングです。${top ? `いま1位は${top.actor.name}さん（${top.count}作品）。` : ''}出演作と役名、放送日も確認できます。`
     : `${seasonLabel}のテレビアニメに出演している声優${total}名を、出演作品数で集計したランキングです。${top ? `1位は${top.actor.name}さん（${top.count}作品）。` : ''}出演作と役名、配信サービスも確認できます。`;
+  // 今週の動き：新しく発表されたキャストの数と、トップ10の中で3つ以上順位が上がった人を、上の順位から2人まで
+  let weekly = '';
+  if (hist) {
+    const risers = prev ? ranked.map(r => ({ r, pr: prevRank.get(r.item.actor.actor_id) })).filter(x => x.r.rank <= 10 && x.pr && x.pr - x.r.rank >= 3).sort((a, b) => a.r.rank - b.r.rank || (b.pr - b.r.rank) - (a.pr - a.r.rank)).slice(0, 2) : [];
+    const added = prev ? hist.current.roles - prev.roles : 0;
+    weekly = `<p class="upd"><span class="upd-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>${md(hist.date)}更新</span><span class="upd-s">毎週月曜に更新しています</span></p>`
+      + (prev && (added > 0 || risers.length) ? `<div class="wk"><p class="wk-h">今週の動き（${mdShort(prev.date)} → ${mdShort(hist.date)}）</p>${added > 0 ? `<p class="wk-n">新しく発表されたキャスト ${added}件</p>` : ''}${risers.length ? `<p class="wk-t">${risers.map(({ r, pr }) => `${esc(r.item.actor.name)}さん（<b>${pr}位→${r.rank}位</b>）`).join('と')}が上がりました。</p>` : ''}</div>` : '');
+  }
   const body = `<h1>${esc(title)}</h1>
-<p class="lead">${upcoming
+${weekly}<p class="lead">${upcoming
     ? `${esc(seasonLabel)}にいちばん多く出る声優は？ キャストが発表されている作品で、出演作品数を数えました。キャストの発表が続いているので、順位は変わることがあります。カードを押すと声優の出演作、作品名を押すと作品ページを見られます。`
     : `今期いちばん多くの作品に出ている声優は？ ${esc(seasonLabel)}の出演作品数で並べました。カードを押すと声優の出演作と配信先、作品名を押すと作品ページを見られます。`}</p>
 <ol class="rk top">
