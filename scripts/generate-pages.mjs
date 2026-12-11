@@ -344,12 +344,18 @@ const plateJson = JSON.stringify(plateClientData(plateTitles)).replace(/</g, '\\
 const featuredTitles = Object.values(data.works).filter(w => w.vod_links?.length).map(w => splitTitle(w.title).main);
 const fontHref = plateFontHref(featuredTitles);
 const plateFontHtml = `<!--plate-font-->${fontHref ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${escHtml(fontHref)}">` : ''}<!--/plate-font-->`;
+// トップの「続編19作品」タイル用：/sequel/ に載る作品数（今期・来期の作品で、提携サービスで見られると確かめたもの）
+const partnerSet = new Set(['Amazon Prime Video', 'DMM TV', 'Hulu']);
+const seqTitles = new Set([...Object.values(data.works), ...Object.values(nextForPlate?.works ?? {})].map(w => w.title));
+const seqCount = Object.entries(JSON.parse(await readFile(path.join(root, 'data', 'prev-seasons.json'), 'utf8').catch(() => '{}')).works ?? {})
+  .filter(([title, e]) => seqTitles.has(title) && partnerSet.has(e.provider)).length;
 const template = rawTemplate.replace(/\d{4}年( ?)[冬春夏秋]アニメ/g, (_, space) => (space ? label.replace('年', '年 ') : label))
   .replace(/<!--updates-->[\s\S]*?<!--\/updates-->/, `<!--updates-->${UPDATE_DATE_STYLE === 'sub' ? dateHtml : ''}<!--/updates-->`)
   .replace(/<!--h1date-->[\s\S]*?<!--\/h1date-->/, `<!--h1date-->${UPDATE_DATE_STYLE === 'h1' ? dateHtml : ''}<!--/h1date-->`)
   .replace(/<!--news-->[\s\S]*?<!--\/news-->/, newsHtml)
   .replace(/<!--plate-font-->[\s\S]*?<!--\/plate-font-->/, () => plateFontHtml)
-  .replace(/\/\*PLATE\*\/[\s\S]*?\/\*\/PLATE\*\//, () => `/*PLATE*/${plateJson}/*/PLATE*/`);
+  .replace(/\/\*PLATE\*\/[\s\S]*?\/\*\/PLATE\*\//, () => `/*PLATE*/${plateJson}/*/PLATE*/`)
+  .replace(/\/\*SEQN\*\/\d*\/\*\/SEQN\*\//, `/*SEQN*/${seqCount}/*/SEQN*/`);
 if (template !== rawTemplate) await writeFile(path.join(root, 'index.html'), template);
 // 来期の先行取得（data-next.json）。なければ来期のページは作らない
 let next = null;
