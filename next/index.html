@@ -44,7 +44,7 @@ main.slim{padding-top:18px}.slim [hidden]{display:none!important}.slim .rk.top>l
 .go-card.yellow{background:#F5C542;border-color:#F5C542}.go-card.yellow small,.go-card.yellow i{color:#1d2a44}
 .slim .wk{margin:4px 0 10px;padding:8px 12px}.slim .wk .upd{margin:0}.slim .wk .upd-d{padding:3px 9px;font-size:12px}.slim .wk-t{margin-top:5px!important;font-size:12.5px}.slim .wk-t .wk-h{margin-right:6px;font-size:12px}
 /* /next/：絞り込み・月へのジャンプ・横1列の声優 */
-.find{display:flex;align-items:center;gap:8px;height:44px;margin:0 0 10px;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
+.find{display:flex;align-items:center;gap:8px;height:44px;margin:8px 0 0;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
 .busy-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:18px}.busy-h h2{margin:0}.busy-h a{flex:none;font-size:13px;font-weight:800}.busy-h .note{margin:0;font-size:11.5px}
 .chips-va.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.chips-va.row::-webkit-scrollbar{display:none}.chips-va.row a{flex:none}
 .month-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.month-jump::-webkit-scrollbar{display:none}.month-jump a{flex:none;padding:4px 11px;border:1px solid #62517f;border-radius:999px;background:#fff;color:#62517f;font-size:12px;font-weight:800;text-decoration:none}
@@ -153,7 +153,6 @@ details.notes summary{margin-top:2px}
 <p class="note">当ページのリンクには広告が含まれています。</p>
 <h1>2027年冬アニメ 声優・キャスト一覧と放送日</h1>
 <p class="lead">73作品を初回放送日の順に。声優の名前を押すと、その声優の出演作を見られます。</p>
-<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="find" type="search" placeholder="作品名・声優名で絞り込み" autocomplete="off" enterkeyhint="search" aria-label="作品名・声優名で絞り込み"></label>
 <section class="newcast" aria-labelledby="newcast-h">
 <h2 id="newcast-h">新しく加わったキャスト<small>12/7更新・121人</small></h2>
 <ul class="newcast-top">
@@ -202,6 +201,7 @@ details.notes summary{margin-top:2px}
 <div class="busy-h"><h2>来期の出演が多い声優</h2><a href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="next">ランキング →</a></div>
 <div class="chips-va row"><a href="/va/0358/" data-ga-event="ranking_click" data-ga-actor-id="va0358" data-ga-position="1" data-ga-page-type="next_busy">日笠陽子<em>7作品</em></a><a href="/va/0202/" data-ga-event="ranking_click" data-ga-actor-id="va0202" data-ga-position="2" data-ga-page-type="next_busy">島﨑信長<em>6作品</em></a><a href="/va/0217/" data-ga-event="ranking_click" data-ga-actor-id="va0217" data-ga-position="3" data-ga-page-type="next_busy">杉田智和<em>6作品</em></a><a href="/va/0031/" data-ga-event="ranking_click" data-ga-actor-id="va0031" data-ga-position="4" data-ga-page-type="next_busy">石谷春貴<em>5作品</em></a><a href="/va/0062/" data-ga-event="ranking_click" data-ga-actor-id="va0062" data-ga-position="5" data-ga-page-type="next_busy">内山昂輝<em>5作品</em></a><a href="/va/0076/" data-ga-event="ranking_click" data-ga-actor-id="va0076" data-ga-position="6" data-ga-page-type="next_busy">大塚明夫<em>5作品</em></a><a href="/va/0163/" data-ga-event="ranking_click" data-ga-actor-id="va0163" data-ga-position="7" data-ga-page-type="next_busy">小林千晃<em>5作品</em></a><a href="/va/0280/" data-ga-event="ranking_click" data-ga-actor-id="va0280" data-ga-position="8" data-ga-page-type="next_busy">津田健次郎<em>5作品</em></a></div>
 <div class="busy-h" id="list-h"><h2>初回放送日の一覧</h2><span class="note">58作品の放送日が確定</span></div>
+<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="find" type="search" placeholder="作品名・声優名で絞り込み" autocomplete="off" enterkeyhint="search" aria-label="作品名・声優名で絞り込み"></label>
 <nav class="month-jump" aria-label="放送月へ移動"><a href="#m12">12月（2）</a><a href="#m1">1月（55）</a><a href="#m2">2月（1）</a><a href="#mtbd">未定（15）</a></nav>
 <p class="note" id="find-none" hidden>見つかりませんでした。ひらがなや、名前の一部でも探せます。</p>
 <h3 class="month" id="m12">12月から放送（2作品）</h3>
@@ -318,7 +318,7 @@ document.querySelectorAll('[data-start]').forEach(el => {
   const input = document.getElementById('find'); if (!input) return;
   const norm = t => t.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
   const items = [...document.querySelectorAll('.sched>li[data-q]')].map(li => [li, norm(li.dataset.q)]);
-  const hide = [...document.querySelectorAll('.newcast,.busy-h:not(#list-h),.chips-va.row,.month-jump')];
+  const hide = [...document.querySelectorAll('.month-jump')];
   let t;
   input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => {
     const q = norm(input.value); let hit = 0;

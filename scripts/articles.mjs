@@ -44,7 +44,7 @@ main.slim{padding-top:18px}.slim [hidden]{display:none!important}.slim .rk.top>l
 .go-card.yellow{background:#F5C542;border-color:#F5C542}.go-card.yellow small,.go-card.yellow i{color:#1d2a44}
 .slim .wk{margin:4px 0 10px;padding:8px 12px}.slim .wk .upd{margin:0}.slim .wk .upd-d{padding:3px 9px;font-size:12px}.slim .wk-t{margin-top:5px!important;font-size:12.5px}.slim .wk-t .wk-h{margin-right:6px;font-size:12px}
 /* /next/：絞り込み・月へのジャンプ・横1列の声優 */
-.find{display:flex;align-items:center;gap:8px;height:44px;margin:0 0 10px;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
+.find{display:flex;align-items:center;gap:8px;height:44px;margin:8px 0 0;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
 .busy-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:18px}.busy-h h2{margin:0}.busy-h a{flex:none;font-size:13px;font-weight:800}.busy-h .note{margin:0;font-size:11.5px}
 .chips-va.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.chips-va.row::-webkit-scrollbar{display:none}.chips-va.row a{flex:none}
 .month-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.month-jump::-webkit-scrollbar{display:none}.month-jump a{flex:none;padding:4px 11px;border:1px solid #62517f;border-radius:999px;background:#fff;color:#62517f;font-size:12px;font-weight:800;text-decoration:none}
@@ -747,13 +747,13 @@ document.querySelectorAll('[data-start]').forEach(el => {
 </script>
 `;
 const countdown = date => (startLabel(date) ? `<span class="countdown" data-start="${esc(date)}"></span>` : '');
-// /next/ の絞り込み（作品名・声優名・読み）。入力中は新キャストなどを隠して一覧だけにする
+// /next/ の絞り込み（作品名・声優名・読み）。検索窓は一覧の見出しの下。入力中は月へのジャンプだけ隠す
 const FIND_SCRIPT = `<script>
 (() => {
   const input = document.getElementById('find'); if (!input) return;
   const norm = t => t.normalize('NFKC').toLowerCase().replace(/[\\u30a1-\\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\\s+/g, '');
   const items = [...document.querySelectorAll('.sched>li[data-q]')].map(li => [li, norm(li.dataset.q)]);
-  const hide = [...document.querySelectorAll('.newcast,.busy-h:not(#list-h),.chips-va.row,.month-jump')];
+  const hide = [...document.querySelectorAll('.month-jump')];
   let t;
   input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => {
     const q = norm(input.value); let hit = 0;
@@ -915,10 +915,10 @@ ${list.map(item).join('\n')}
   const first = works.find(([, w]) => startLabel(w.start_date));
   const body = `<h1>${esc(title)}</h1>
 <p class="lead">${works.length}作品を初回放送日の順に。声優の名前を押すと、その声優の出演作を見られます。</p>
-<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="find" type="search" placeholder="作品名・声優名で絞り込み" autocomplete="off" enterkeyhint="search" aria-label="作品名・声優名で絞り込み"></label>
 ${newCastSection(next, castLog, ctx.data)}
 ${busyHtml}
 <div class="busy-h" id="list-h"><h2>初回放送日の一覧</h2><span class="note">${dated}作品の放送日が確定</span></div>
+<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="find" type="search" placeholder="作品名・声優名で絞り込み" autocomplete="off" enterkeyhint="search" aria-label="作品名・声優名で絞り込み"></label>
 ${jump}
 <p class="note" id="find-none" hidden>見つかりませんでした。ひらがなや、名前の一部でも探せます。</p>
 ${schedule}
