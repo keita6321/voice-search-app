@@ -27,6 +27,39 @@ a{color:#62517f;overflow-wrap:anywhere}
 .owner-note{margin:22px 0;padding:14px 16px;border:1px solid #e2dbef;border-left:5px solid #62517f;border-radius:12px;background:#fff}.owner-note h2{margin:0 0 6px;font-size:17px}.owner-meta{margin:0 0 8px;font-size:12px;color:#6f6b62}.owner-note p{margin:0 0 8px}.owner-rec{padding:8px 10px;border-radius:8px;background:#f3f0f8;font-size:14px}.owner-rec b{display:block;font-size:12px;color:#62517f}
 
 .site-logo img{display:block;height:28px;width:auto}
+/* ヘッダー：ロゴと X のフォロー（全ページ共通。最初の画面に入るように） */
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.site-head .site-logo{display:block;min-width:0}
+.head-follow{flex:none;padding:6px 12px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 0 0 3px rgba(17,17,17,.1);white-space:nowrap}
+@media(max-width:400px){.site-logo img{height:24px}}
+/* 特集ページ（slim）：見出しと説明文を小さく、本題を最初の画面に */
+.slim h1{margin:6px 0 6px;font-size:22px;line-height:1.4}.slim .h1-sub{margin:-2px 0 6px;color:#827f77;font-size:12px;font-weight:700}
+.slim .lead{margin:0 0 10px;color:#5d5a52;font-size:13px;line-height:1.65}.slim>.note{font-size:11.5px;line-height:1.6}
+.slim h2{margin-top:22px}
+main.slim{padding-top:18px}.slim [hidden]{display:none!important}.slim .rk.top>li{padding:11px 14px}.slim .rk.top .rk-no{font-size:26px}.slim .rk.top .rk-name{font-size:18px}.slim .rk.top{gap:7px}
+/* ランキング：上位の出演作は2行まで、4位以降は畳む、次に見るページへの大きめリンク */
+.rk.top .rk-works{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rk-more{grid-column:2/4;color:#827f77;font-size:11.5px}
+.rk-rest{margin:10px 0 0;border:1px solid #e3dcef;border-radius:13px;background:#fff}.rk-rest>summary{padding:11px 14px;font-weight:800}.rk-rest>.rk{margin:0;padding:0 8px 8px}
+.go-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;margin:10px 0 0;padding:10px 14px;border:1.5px solid #62517f;border-radius:13px;background:#fff;color:#1d2a44;text-decoration:none}
+.go-card small{grid-column:1;color:#62517f;font-size:11px;font-weight:800}.go-card b{grid-column:1;font-size:15px;line-height:1.4}.go-card i{grid-column:2;grid-row:1/3;font-style:normal;font-weight:900;color:#62517f}
+.go-card.yellow{background:#F5C542;border-color:#F5C542}.go-card.yellow small,.go-card.yellow i{color:#1d2a44}
+.slim .wk{margin:4px 0 10px;padding:8px 12px}.slim .wk .upd{margin:0}.slim .wk .upd-d{padding:3px 9px;font-size:12px}.slim .wk-t{margin-top:5px!important;font-size:12.5px}.slim .wk-t .wk-h{margin-right:6px;font-size:12px}
+/* /next/：絞り込み・月へのジャンプ・横1列の声優 */
+.find{display:flex;align-items:center;gap:8px;height:44px;margin:0 0 10px;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
+.busy-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:18px}.busy-h h2{margin:0}.busy-h a{flex:none;font-size:13px;font-weight:800}.busy-h .note{margin:0;font-size:11.5px}
+.chips-va.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.chips-va.row::-webkit-scrollbar{display:none}.chips-va.row a{flex:none}
+.month-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.month-jump::-webkit-scrollbar{display:none}.month-jump a{flex:none;padding:4px 11px;border:1px solid #62517f;border-radius:999px;background:#fff;color:#62517f;font-size:12px;font-weight:800;text-decoration:none}
+.slim .month{margin-top:16px;scroll-margin-top:12px}
+.slim .newcast{margin:6px 0 4px;padding:11px 14px}.slim .newcast h2{font-size:15px}.slim .newcast h2 small{margin-left:8px;font-size:11px;font-weight:700;opacity:.75}
+.slim .newcast-top{gap:4px}.slim .newcast-top li{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}.slim .newcast-top li a{flex:none}.slim .newcast-top li span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;opacity:.7}
+.slim .newcast details{margin-top:6px}.slim .newcast summary{color:#fff;font-size:11.5px;font-weight:700;opacity:.85}
+/* /sequel/：上段に続編、下段の緑の枠に「その前に見ておく」 */
+.slim .seq>li{padding:0;overflow:hidden}.slim .seq-head{padding:12px 14px;grid-template-columns:72px minmax(0,1fr)}.slim .seq-head .mini-plate{width:72px}
+.slim .seq-when{display:inline-flex;align-items:center;gap:4px;color:#62517f;font-size:11.5px;font-weight:800}.slim .seq-when .countdown{margin:0;background:#e0457b;color:#fff}
+.slim .seq-title{font-size:15px}.slim .seq-cast{margin:2px 0 0;color:#5d5a52;font-size:12px;line-height:1.55}.slim .seq-cast a{color:#62517f;font-weight:700;text-decoration:none}
+.slim .seq-prev{display:flex;flex-direction:column;gap:3px;margin:0;padding:11px 14px 13px;border-radius:0;background:#eef6f1;border-top:1px solid #d7e8de;font-size:12.5px;color:#3c5a4b}
+.slim .seq-prev small{color:#2e6b4f;font-size:11px;font-weight:800}.slim .seq-prev b{color:#1f4d38;font-size:17px;line-height:1.4}
+.slim .seq .seq-cta{align-self:flex-start;margin-top:6px;padding:7px 14px;border:0;background:#2e6b4f;color:#fff;font-size:13px;font-weight:800}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
 th,td{padding:8px 6px;border-bottom:1px solid #e3dfd2;text-align:left;vertical-align:top}
 th{color:#827f77;font-size:13px;font-weight:700}
@@ -117,7 +150,7 @@ details.notes summary{margin-top:2px}
 </head>
 <body>
 <main>
-<p class="site-logo"><a href="/"><img src="/assets/logo.svg" alt="ANIME CAST NOW トップへ" width="780" height="100"></a></p>
+<header class="site-head"><a class="site-logo" href="/"><img src="/assets/logo.svg" alt="ANIME CAST NOW トップへ" width="780" height="100"></a><a class="head-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="work_head" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></header>
 <p class="note">当ページのリンクには広告が含まれています。</p>
 <h1>「黒岩メダカに私の可愛いが通じない Season2」の声優・キャストと放送日（2027年冬アニメ）</h1>
 <p class="lead">「黒岩メダカに私の可愛いが通じない Season2」は、2027年1月6日（水）から放送開始予定です。<span class="countdown" data-start="2027-01-06"></span></p>
