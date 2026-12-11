@@ -480,13 +480,15 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
-// トップの「今期の注目作品」：配信先がある作品から20作品。運営者のひとことがある作品を先に、次に提携サービスで見られる作品、
+// トップの「今期の注目作品」：配信先がある作品（放送が終わったものは除く）から20作品。運営者のひとことがある作品を先に、次に提携サービスで見られる作品、
 // その次にキャストの人数が多い作品。AI の下書きの文（キャッチコピー・タグ）は使わない（2026-12-01 オーナー判断）。
 // 画像は使わず、作品ごとのタイトルプレート（scripts/plate.mjs、data/work_style.json）で見せる
 const castByWork = castOf(data);
 const FEATURED_MAX = 20;
+// 放送が終わった作品は注目作品から外す（data/ended.json。今期のデータには前のクールから続いていた作品も入るため）
+const endedTitles = new Set(Object.keys(JSON.parse(await readFile(path.join(root, 'data', 'ended.json'), 'utf8').catch(() => '{}')).works ?? {}));
 const featured = Object.entries(data.works)
-  .filter(([, work]) => work.vod_links?.length)
+  .filter(([, work]) => work.vod_links?.length && !endedTitles.has(work.title))
   .map(([id, work]) => {
     const title = work.title;
     const partner = partnerServices.find(p => work.vod_links.some(v => v.provider === p)) ?? null;
