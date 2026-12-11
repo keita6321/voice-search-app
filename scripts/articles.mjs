@@ -47,7 +47,7 @@ main.slim{padding-top:18px}.slim [hidden]{display:none!important}.slim .rk.top>l
 .find{display:flex;align-items:center;gap:8px;height:44px;margin:8px 0 0;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
 .busy-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:18px}.busy-h h2{margin:0}.busy-h a{flex:none;font-size:13px;font-weight:800}.busy-h .note{margin:0;font-size:11.5px}
 .chips-va.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.chips-va.row::-webkit-scrollbar{display:none}.chips-va.row a{flex:none}
-.month-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.month-jump::-webkit-scrollbar{display:none}.month-jump a{flex:none;padding:4px 11px;border:1px solid #62517f;border-radius:999px;background:#fff;color:#62517f;font-size:12px;font-weight:800;text-decoration:none}
+.month-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.month-jump::-webkit-scrollbar{display:none}.month-jump button{flex:none;padding:5px 12px;border:1px solid #62517f;border-radius:999px;background:#fff;color:#62517f;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.month-jump button[aria-pressed=true]{background:#62517f;color:#fff}.month-jump button[aria-pressed=true]::before{content:'✓ '}
 .slim .month{margin-top:16px;scroll-margin-top:12px}
 .slim .newcast{margin:6px 0 4px;padding:11px 14px}.slim .newcast h2{font-size:15px}.slim .newcast h2 small{margin-left:8px;font-size:11px;font-weight:700;opacity:.75}
 .slim .newcast-top{gap:4px}.slim .newcast-top li{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}.slim .newcast-top li a{flex:none}.slim .newcast-top li span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;opacity:.7}
@@ -747,21 +747,26 @@ document.querySelectorAll('[data-start]').forEach(el => {
 </script>
 `;
 const countdown = date => (startLabel(date) ? `<span class="countdown" data-start="${esc(date)}"></span>` : '');
-// /next/ の絞り込み（作品名・声優名・読み）。検索窓は一覧の見出しの下。入力中は月へのジャンプだけ隠す
+// /next/ の絞り込み。放送月のボタン（押した月だけ表示、選んだボタンは塗りつぶし）と、作品名・声優名・読みの検索を組み合わせる
 const FIND_SCRIPT = `<script>
 (() => {
   const input = document.getElementById('find'); if (!input) return;
   const norm = t => t.normalize('NFKC').toLowerCase().replace(/[\\u30a1-\\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\\s+/g, '');
-  const items = [...document.querySelectorAll('.sched>li[data-q]')].map(li => [li, norm(li.dataset.q)]);
-  const hide = [...document.querySelectorAll('.month-jump')];
-  let t;
-  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => {
+  const items = [...document.querySelectorAll('.sched>li[data-q]')].map(li => [li, norm(li.dataset.q), li.closest('.sched').dataset.m]);
+  const chips = [...document.querySelectorAll('.month-jump button')];
+  let month = '', t;
+  const apply = () => {
     const q = norm(input.value); let hit = 0;
-    for (const [li, text] of items) { const on = !q || text.includes(q); li.hidden = !on; if (on) hit++; }
+    for (const [li, text, m] of items) { const on = (!month || m === month) && (!q || text.includes(q)); li.hidden = !on; if (on) hit++; }
     document.querySelectorAll('.sched').forEach(ul => { const h = ul.previousElementSibling; const any = [...ul.children].some(li => !li.hidden); ul.hidden = !any; if (h?.classList.contains('month')) h.hidden = !any; });
-    hide.forEach(el => el.hidden = !!q);
-    document.getElementById('find-none').hidden = !q || hit > 0;
-  }, 150); });
+    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === month)));
+    document.getElementById('find-none').hidden = hit > 0;
+  };
+  const pick = m => { month = m; apply(); history.replaceState(null, '', m ? '#' + m : location.pathname); };
+  chips.forEach(b => b.addEventListener('click', () => pick(b.dataset.m === month ? '' : b.dataset.m)));
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 150); });
+  const h = location.hash.slice(1);
+  if (chips.some(b => b.dataset.m === h && h)) { month = h; apply(); }
 })();
 </script>
 `;
@@ -906,9 +911,9 @@ export function nextIndexPage(ctx, next, castLog = null) {
     groups.get(key).push(entry);
   }
   const monthId = key => (/^(\d+)月/.exec(key)?.[1] ? `m${/^(\d+)月/.exec(key)[1]}` : 'mtbd');
-  const jump = `<nav class="month-jump" aria-label="放送月へ移動">${[...groups.entries()].map(([key, list]) => `<a href="#${monthId(key)}">${esc(key.replace('から放送', '').replace('放送日', ''))}（${list.length}）</a>`).join('')}</nav>`;
+  const jump = `<div class="month-jump" role="group" aria-label="放送月で絞り込み"><button type="button" data-m="" aria-pressed="true">すべて（${works.length}）</button>${[...groups.entries()].map(([key, list]) => `<button type="button" data-m="${monthId(key)}" aria-pressed="false">${esc(key.replace('から放送', '').replace('放送日', ''))}（${list.length}）</button>`).join('')}</div>`;
   const schedule = [...groups.entries()].map(([key, list]) => `<h3 class="month" id="${monthId(key)}">${esc(key)}（${list.length}作品）</h3>
-<ul class="sched">
+<ul class="sched" data-m="${monthId(key)}">
 ${list.map(item).join('\n')}
 </ul>`).join('\n');
   const title = `${nextLabel} 声優・キャスト一覧と放送日`;
