@@ -1,6 +1,6 @@
-# アクセスのまとめ（2026-12-03〜2026-12-09）
+# アクセスのまとめ（2026-12-04〜2026-12-10）
 
-作成：2026-12-10T19:30+09:00（GA4 は昨日まで、Search Console は 2026-11-10〜2026-12-07）
+作成：2026-12-11T20:37+09:00（GA4 は昨日まで、Search Console は 2026-11-11〜2026-12-08）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
 - セッション 11（前週比 +120%）／エンゲージ 10
@@ -29,23 +29,23 @@
 | scroll | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 24（前週比 +100%）
-- ユーザー 23（前週比 +92%）／うち新規 22
-- ページの表示 51（前週比 +132%）
+- セッション 26（前週比 +117%）
+- ユーザー 25（前週比 +108%）／うち新規 24
+- ページの表示 53（前週比 +141%）
 - エンゲージのあったセッション 19（前週比 +90%）
-- 1セッションあたりの滞在 14秒
+- 1セッションあたりの滞在 13秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 14 | 9 |
+| (direct) / (none) | 16 | 9 |
 | x / social | 9 | 9 |
 | bing / organic | 1 | 1 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 5 | 80.0% | 5 |
+| / | 4 | 75.0% | 6 |
 | /va/0077 | 4 | 100.0% | 23 |
 | /next | 2 | 100.0% | 3 |
 | /va/0098 | 2 | 100.0% | 29 |
@@ -56,18 +56,19 @@
 | /va/0217 | 1 | 0.0% | 0 |
 | /va/0226 | 1 | 100.0% | 114 |
 | /va/0275 | 1 | 100.0% | 0 |
+| /va/0366 | 1 | 0.0% | 0 |
+| /va/0420 | 1 | 0.0% | 0 |
 | /va/0421 | 1 | 0.0% | 0 |
 | /va/0600 | 1 | 0.0% | 0 |
-| /work/w555a45d9 | 1 | 100.0% | 0 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 51 | 22 | 23 |
-| session_start | 24 | 12 | 23 |
-| first_visit | 22 | 12 | 22 |
-| user_engagement | 11 | 6 | 9 |
-| scroll | 8 | 3 | 8 |
+| page_view | 53 | 22 | 25 |
+| session_start | 26 | 12 | 25 |
+| first_visit | 24 | 12 | 24 |
+| scroll | 10 | 3 | 10 |
+| user_engagement | 10 | 6 | 8 |
 | feature_click | 1 | 0 | 1 |
 | season_view_change | 1 | 0 | 1 |
 
@@ -92,8 +93,6 @@
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
 | 20261208 | desktop | Chrome | Weihai | /vod | 2 | 0 |
-| 20261203 | desktop | Chrome | Mesa | / | 1 | 0 |
-| 20261203 | desktop | Chrome | New York | / | 1 | 1 |
 | 20261204 | desktop | Opera | Haguenau | / | 1 | 14 |
 | 20261204 | mobile | Safari | Ashburn | / | 1 | 0 |
 | 20261208 | desktop | Chrome | Kusadasi | /next | 1 | 1 |
@@ -104,22 +103,28 @@
 | 20261208 | desktop | Chrome | Weihai | /work/w555a45d9 | 1 | 0 |
 | 20261209 | desktop | Chrome | Wako | (not set) | 1 | 0 |
 | 20261209 | desktop | Chrome | Wako | / | 1 | 12 |
+| 20261210 | desktop | Chrome | Beijing | /va/0366 | 1 | 0 |
+| 20261210 | desktop | Chrome | Beijing | /va/0420 | 1 | 0 |
+| 20261210 | desktop | Chrome | Beijing | /work/w3f72ba4c | 1 | 0 |
+| 20261210 | desktop | Chrome | Xilingol League | /work/w3f72ba4c | 1 | 0 |
+| 20261210 | mobile | Chrome | (not set) | / | 1 | 0 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 9 | 14 |
+| Direct | desktop | Windows | 11 | 14 |
 | Organic Social | mobile | Android | 5 | 212 |
-| Direct | desktop | Linux | 2 | 2 |
 | Direct | desktop | Macintosh | 2 | 12 |
 | Organic Social | mobile | iOS | 2 | 0 |
+| Direct | desktop | Linux | 1 | 1 |
+| Direct | mobile | Android | 1 | 0 |
 | Direct | mobile | iOS | 1 | 0 |
 | Organic Search | desktop | Windows | 1 | 5 |
 | Organic Social | desktop | Windows | 1 | 12 |
 | Organic Social | tablet | iOS | 1 | 79 |
 
-## Google 検索（2026-11-10〜2026-12-07）
-- クリック 12／表示 691
+## Google 検索（2026-11-11〜2026-12-08）
+- クリック 12／表示 693
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
