@@ -26,6 +26,39 @@ function shellParts(aboutHtml) {
 
 const EXTRA_STYLE = `
 .site-logo img{display:block;height:28px;width:auto}
+/* ヘッダー：ロゴと X のフォロー（全ページ共通。最初の画面に入るように） */
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.site-head .site-logo{display:block;min-width:0}
+.head-follow{flex:none;padding:6px 12px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 0 0 3px rgba(17,17,17,.1);white-space:nowrap}
+@media(max-width:400px){.site-logo img{height:24px}}
+/* 特集ページ（slim）：見出しと説明文を小さく、本題を最初の画面に */
+.slim h1{margin:6px 0 6px;font-size:22px;line-height:1.4}.slim .h1-sub{margin:-2px 0 6px;color:#827f77;font-size:12px;font-weight:700}
+.slim .lead{margin:0 0 10px;color:#5d5a52;font-size:13px;line-height:1.65}.slim>.note{font-size:11.5px;line-height:1.6}
+.slim h2{margin-top:22px}
+main.slim{padding-top:18px}.slim [hidden]{display:none!important}.slim .rk.top>li{padding:11px 14px}.slim .rk.top .rk-no{font-size:26px}.slim .rk.top .rk-name{font-size:18px}.slim .rk.top{gap:7px}
+/* ランキング：上位の出演作は2行まで、4位以降は畳む、次に見るページへの大きめリンク */
+.rk.top .rk-works{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rk-more{grid-column:2/4;color:#827f77;font-size:11.5px}
+.rk-rest{margin:10px 0 0;border:1px solid #e3dcef;border-radius:13px;background:#fff}.rk-rest>summary{padding:11px 14px;font-weight:800}.rk-rest>.rk{margin:0;padding:0 8px 8px}
+.go-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;margin:10px 0 0;padding:10px 14px;border:1.5px solid #62517f;border-radius:13px;background:#fff;color:#1d2a44;text-decoration:none}
+.go-card small{grid-column:1;color:#62517f;font-size:11px;font-weight:800}.go-card b{grid-column:1;font-size:15px;line-height:1.4}.go-card i{grid-column:2;grid-row:1/3;font-style:normal;font-weight:900;color:#62517f}
+.go-card.yellow{background:#F5C542;border-color:#F5C542}.go-card.yellow small,.go-card.yellow i{color:#1d2a44}
+.slim .wk{margin:4px 0 10px;padding:8px 12px}.slim .wk .upd{margin:0}.slim .wk .upd-d{padding:3px 9px;font-size:12px}.slim .wk-t{margin-top:5px!important;font-size:12.5px}.slim .wk-t .wk-h{margin-right:6px;font-size:12px}
+/* /next/：絞り込み・月へのジャンプ・横1列の声優 */
+.find{display:flex;align-items:center;gap:8px;height:44px;margin:0 0 10px;padding:0 14px;border:1.5px solid #62517f;border-radius:999px;background:#fff}.find svg{width:17px;height:17px;flex:none;fill:none;stroke:#1d2a44;stroke-width:2.4;stroke-linecap:round}.find input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px}
+.busy-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:18px}.busy-h h2{margin:0}.busy-h a{flex:none;font-size:13px;font-weight:800}.busy-h .note{margin:0;font-size:11.5px}
+.chips-va.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.chips-va.row::-webkit-scrollbar{display:none}.chips-va.row a{flex:none}
+.month-jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0}.month-jump::-webkit-scrollbar{display:none}.month-jump a{flex:none;padding:4px 11px;border:1px solid #62517f;border-radius:999px;background:#fff;color:#62517f;font-size:12px;font-weight:800;text-decoration:none}
+.slim .month{margin-top:16px;scroll-margin-top:12px}
+.slim .newcast{margin:6px 0 4px;padding:11px 14px}.slim .newcast h2{font-size:15px}.slim .newcast h2 small{margin-left:8px;font-size:11px;font-weight:700;opacity:.75}
+.slim .newcast-top{gap:4px}.slim .newcast-top li{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}.slim .newcast-top li a{flex:none}.slim .newcast-top li span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;opacity:.7}
+.slim .newcast details{margin-top:6px}.slim .newcast summary{color:#fff;font-size:11.5px;font-weight:700;opacity:.85}
+/* /sequel/：上段に続編、下段の緑の枠に「その前に見ておく」 */
+.slim .seq>li{padding:0;overflow:hidden}.slim .seq-head{padding:12px 14px;grid-template-columns:72px minmax(0,1fr)}.slim .seq-head .mini-plate{width:72px}
+.slim .seq-when{display:inline-flex;align-items:center;gap:4px;color:#62517f;font-size:11.5px;font-weight:800}.slim .seq-when .countdown{margin:0;background:#e0457b;color:#fff}
+.slim .seq-title{font-size:15px}.slim .seq-cast{margin:2px 0 0;color:#5d5a52;font-size:12px;line-height:1.55}.slim .seq-cast a{color:#62517f;font-weight:700;text-decoration:none}
+.slim .seq-prev{display:flex;flex-direction:column;gap:3px;margin:0;padding:11px 14px 13px;border-radius:0;background:#eef6f1;border-top:1px solid #d7e8de;font-size:12.5px;color:#3c5a4b}
+.slim .seq-prev small{color:#2e6b4f;font-size:11px;font-weight:800}.slim .seq-prev b{color:#1f4d38;font-size:17px;line-height:1.4}
+.slim .seq .seq-cta{align-self:flex-start;margin-top:6px;padding:7px 14px;border:0;background:#2e6b4f;color:#fff;font-size:13px;font-weight:800}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
 th,td{padding:8px 6px;border-bottom:1px solid #e3dfd2;text-align:left;vertical-align:top}
 th{color:#827f77;font-size:13px;font-weight:700}
@@ -120,7 +153,7 @@ function followBox(path) {
   return `<aside class="follow-x"><p><b>新しいキャスト情報は X でも発信しています</b><span>@animecastnow</span></p><a href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="${esc(pageType)}" aria-label="X（@animecastnow）をフォロー">＋ フォロー</a></aside>`;
 }
 
-function page({ origin, ogImage, aboutHtml, path, title, description, body, noindex = false, extraScript = '', jsonLd = null, data = null, seasonLabel = '' }) {
+function page({ origin, ogImage, aboutHtml, path, title, description, body, slim = false, noindex = false, extraScript = '', jsonLd = null, data = null, seasonLabel = '' }) {
   const { style, scripts } = shellParts(aboutHtml);
   const url = `${origin}${path}`;
   return `<!DOCTYPE html>
@@ -145,8 +178,8 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="descript
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n` : ''}<style>${style}${EXTRA_STYLE}</style>
 </head>
 <body>
-<main>
-<p class="site-logo"><a href="/"><img src="/assets/logo.svg" alt="ANIME CAST NOW トップへ" width="780" height="100"></a></p>
+<main${slim ? ' class="slim"' : ''}>
+<header class="site-head"><a class="site-logo" href="/"><img src="/assets/logo.svg" alt="ANIME CAST NOW トップへ" width="780" height="100"></a><a class="head-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="${esc((path.split('/')[1] || 'home') + '_head')}" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></header>
 <p class="note">当ページのリンクには広告が含まれています。</p>
 ${body}
 ${followBox(path)}
@@ -224,7 +257,7 @@ export function rankingPage(ctx) {
     const ids = actor.roles.filter(role => !seen.has(role.work_id) && seen.add(role.work_id)).map(role => role.work_id);
     const links = ids.slice(0, SHOWN_WORKS).map(id => `<a href="/work/${esc(id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${index + 1}" data-ga-page-type="${upcoming ? 'next_ranking_work' : 'ranking_work'}">${esc(workTitle(id))}</a>`);
     // 名前のリンクはカード全体に広げる（作品名のリンクだけは作品ページへ）
-    return `<li class="r${rank}"><span class="rk-no">${rank}<small>位</small></span><a class="rk-name" href="/va/${toPageId(actor.actor_id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${index + 1}" data-ga-page-type="${upcoming ? 'next_ranking' : 'ranking'}">${esc(actor.name)}</a>${moveHtml(actor)}<span class="rk-works">${links.join('、')}${ids.length > SHOWN_WORKS ? ` ほか${ids.length - SHOWN_WORKS}作品` : ''}</span><span class="rk-n">${count}作品 ›</span></li>`;
+    return `<li class="r${rank}"><span class="rk-no">${rank}<small>位</small></span><a class="rk-name" href="/va/${toPageId(actor.actor_id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${index + 1}" data-ga-page-type="${upcoming ? 'next_ranking' : 'ranking'}">${esc(actor.name)}</a>${moveHtml(actor)}<span class="rk-works">${links.join('、')}</span>${ids.length > SHOWN_WORKS ? `<span class="rk-more">ほか${ids.length - SHOWN_WORKS}作品</span>` : ''}<span class="rk-n">${count}作品 ›</span></li>`;
   };
   const topRows = ranked.filter(r => r.rank <= 3);
   const restRows = ranked.filter(r => r.rank > 3);
@@ -238,26 +271,27 @@ export function rankingPage(ctx) {
   if (hist) {
     const risers = prev ? ranked.map(r => ({ r, pr: prevRank.get(r.item.actor.actor_id) })).filter(x => x.r.rank <= 10 && x.pr && x.pr - x.r.rank >= 3).sort((a, b) => a.r.rank - b.r.rank || (b.pr - b.r.rank) - (a.pr - a.r.rank)).slice(0, 2) : [];
     const added = prev ? hist.current.roles - prev.roles : 0;
-    weekly = `<p class="upd"><span class="upd-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>${md(hist.date)}更新</span><span class="upd-s">毎週月曜に更新しています</span></p>`
-      + (prev && (added > 0 || risers.length) ? `<div class="wk"><p class="wk-h">今週の動き（${mdShort(prev.date)} → ${mdShort(hist.date)}）</p>${added > 0 ? `<p class="wk-n">新しく発表されたキャスト ${added}件</p>` : ''}${risers.length ? `<p class="wk-t">${risers.map(({ r, pr }) => `${esc(r.item.actor.name)}さん（<b>${pr}位→${r.rank}位</b>）`).join('と')}が上がりました。</p>` : ''}</div>` : '');
+    // 更新日と今週の動きを1つの小さな枠にまとめる（ランキングを最初の画面に入れるため）
+    weekly = `<div class="wk"><p class="upd"><span class="upd-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>${md(hist.date)}更新</span><span class="upd-s">毎週月曜に更新</span></p>`
+      + (prev && (added > 0 || risers.length) ? `<p class="wk-t"><b class="wk-h">今週の動き（${mdShort(prev.date)}→${mdShort(hist.date)}）</b>${added > 0 ? `新キャスト${added}件。` : ''}${risers.length ? `${risers.map(({ r, pr }) => `${esc(r.item.actor.name)}さん（${pr}位→<b>${r.rank}位</b>）`).join('と')}が上がりました。` : ''}</p>` : '') + '</div>';
   }
   const body = `<h1>${esc(title)}</h1>
 ${weekly}<p class="lead">${upcoming
-    ? `${esc(seasonLabel)}にいちばん多く出る声優は？ キャストが発表されている作品で、出演作品数を数えました。キャストの発表が続いているので、順位は変わることがあります。カードを押すと声優の出演作、作品名を押すと作品ページを見られます。`
-    : `今期いちばん多くの作品に出ている声優は？ ${esc(seasonLabel)}の出演作品数で並べました。カードを押すと声優の出演作と配信先、作品名を押すと作品ページを見られます。`}</p>
+    ? 'キャストが発表されている作品で、出演作品数を数えました。発表が続くので、順位は変わることがあります。'
+    : `今期いちばん多くの作品に出ている声優は？ ${esc(seasonLabel)}の出演作品数で並べました。`}</p>
 <ol class="rk top">
 ${topRows.map((r, i) => card(r, i)).join('\n')}
 </ol>
-${restRows.length ? `<h2>${restRows[0].rank}位から（${threshold}作品以上）</h2>
+${restRows.length ? `<details class="rk-rest"><summary>${restRows[0].rank}位以降を見る（${restRows.length}人・${threshold}作品以上）</summary>
 <ol class="rk">
 ${restRows.map((r, i) => card(r, topRows.length + i)).join('\n')}
-</ol>` : ''}
-${!upcoming && ctx.nextLabel ? `<p><a class="cta" href="/next/ranking/">${esc(ctx.nextLabel)}の出演本数ランキングを見る ›</a></p>` : ''}${upcoming ? `<p><a class="cta" href="/next/">${esc(seasonLabel)}の放送日とキャスト一覧へ ›</a></p>` : ''}
+</ol></details>` : ''}
+${!upcoming && ctx.nextLabel ? `<a class="go-card yellow" href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="ranking"><small>次のクールは？</small><b>${esc(ctx.nextLabel)}のランキングを見る</b><i aria-hidden="true">→</i></a>` : ''}${upcoming ? `<a class="go-card" href="/next/" data-ga-event="special_click" data-ga-target="next" data-ga-page-type="next_ranking"><small>出演作の放送日は？</small><b>${esc(seasonLabel)}の初回放送日とキャスト一覧へ</b><i aria-hidden="true">→</i></a>` : ''}
 
 <h2>集計について</h2>
 <p class="note">掲載している${esc(seasonLabel)}のテレビアニメ${Object.keys(data.works).length}作品${upcoming ? '（キャスト発表前の作品を含む）' : ''}のキャストから、声優ごとの出演作品数を数えました。掲載している声優は${total}名で、2作品以上に出ているのは${multi}名（${Math.round((multi / total) * 100)}%）、3作品以上は${three}名、1人あたりの平均は${average}作品です。同じ作品で複数の役を演じている場合は1作品として数えています。</p>
 <p class="note">作品とキャストの情報は、アニメ作品データベース「Annict」のAPIをもとにしています（最終更新：${esc(data.updated_at.slice(0, 10))}）。放送開始後にキャストが追加される作品もあるため、数は変わることがあります。</p>`;
-  return page({ ...ctx, path: upcoming ? '/next/ranking/' : '/ranking/', title, description, body });
+  return page({ ...ctx, path: upcoming ? '/next/ranking/' : '/ranking/', title, description, body, slim: true });
 }
 
 // 少ないサービス数で、どれだけの作品をカバーできるか（貪欲法）
@@ -713,6 +747,24 @@ document.querySelectorAll('[data-start]').forEach(el => {
 </script>
 `;
 const countdown = date => (startLabel(date) ? `<span class="countdown" data-start="${esc(date)}"></span>` : '');
+// /next/ の絞り込み（作品名・声優名・読み）。入力中は新キャストなどを隠して一覧だけにする
+const FIND_SCRIPT = `<script>
+(() => {
+  const input = document.getElementById('find'); if (!input) return;
+  const norm = t => t.normalize('NFKC').toLowerCase().replace(/[\\u30a1-\\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\\s+/g, '');
+  const items = [...document.querySelectorAll('.sched>li[data-q]')].map(li => [li, norm(li.dataset.q)]);
+  const hide = [...document.querySelectorAll('.newcast,.busy-h:not(#list-h),.chips-va.row,.month-jump')];
+  let t;
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => {
+    const q = norm(input.value); let hit = 0;
+    for (const [li, text] of items) { const on = !q || text.includes(q); li.hidden = !on; if (on) hit++; }
+    document.querySelectorAll('.sched').forEach(ul => { const h = ul.previousElementSibling; const any = [...ul.children].some(li => !li.hidden); ul.hidden = !any; if (h?.classList.contains('month')) h.hidden = !any; });
+    hide.forEach(el => el.hidden = !!q);
+    document.getElementById('find-none').hidden = !q || hit > 0;
+  }, 150); });
+})();
+</script>
+`;
 
 // 放送日順（未定は最後、同日はタイトル順）
 function byStart([, a], [, b]) {
@@ -778,7 +830,7 @@ ${work.official_url ? `<p><a href="${esc(work.official_url)}" target="_blank" re
 }
 
 // 最近発表されたキャスト（data/next-cast-log.json。毎週の更新で増えた分）
-// 最近加わったキャスト。直近の更新分を目立つ枠で（有名な声優＝今期・来期の出演が多い順に5人）、残りと過去14日分は「すべて見る」で開く
+// 最近加わったキャスト。直近の更新分を目立つ枠で（有名な声優＝今期・来期の出演が多い順に3人）、残りと過去14日分は「すべて見る」で開く
 function newCastSection(next, castLog, data, days = 14) {
   if (!castLog?.entries?.length || castLog.season !== next.season) return '';
   const latest = castLog.entries.reduce((max, e) => (e.date > max ? e.date : max), '');
@@ -790,7 +842,7 @@ function newCastSection(next, castLog, data, days = 14) {
   const newest = recent.filter(e => e.date === latest);
   const seen = new Set();
   const picks = [...newest].sort((a, b) => (workCount.get(b.actor_id) ?? 0) - (workCount.get(a.actor_id) ?? 0))
-    .filter(e => !seen.has(e.actor_id) && seen.add(e.actor_id)).slice(0, 5);
+    .filter(e => !seen.has(e.actor_id) && seen.add(e.actor_id)).slice(0, 3);
   const [, lm, ld] = latest.split('-').map(Number);
   const byDate = new Map();
   for (const e of recent) {
@@ -806,8 +858,7 @@ function newCastSection(next, castLog, data, days = 14) {
     return `<h3>${m}月${d}日の更新で追加</h3>\n<ul>\n${items}\n</ul>`;
   }).join('\n');
   return `<section class="newcast" aria-labelledby="newcast-h">
-<h2 id="newcast-h">新しく加わったキャスト（${lm}/${ld}の更新・${newest.length}人）</h2>
-<p>毎週月曜の更新で、新しく確認できたキャストです。名前を押すと、その声優の出演作を見られます。</p>
+<h2 id="newcast-h">新しく加わったキャスト<small>${lm}/${ld}更新・${newest.length}人</small></h2>
 <ul class="newcast-top">
 ${picks.map((e, i) => `<li><a href="/va/${toPageId(e.actor_id)}/" data-ga-event="cast_click" data-ga-work-id="${esc(e.work_id)}" data-ga-actor-id="${esc(e.actor_id)}" data-ga-position="${i + 1}" data-ga-page-type="next_newcast"><b>${esc(e.name)}</b>　${esc(e.character)}${/ナレーション$/.test(e.character) ? '' : ' 役'}</a><span>${esc(next.works[e.work_id].title)}</span></li>`).join('\n')}
 </ul>
@@ -833,9 +884,8 @@ export function nextIndexPage(ctx, next, castLog = null) {
     .filter(x => x.n >= 2)
     .sort((x, y) => y.n - x.n || x.actor.reading.localeCompare(y.actor.reading, 'ja'))
     .slice(0, 8);
-  const busyHtml = busy.length ? `<h2>来期の出演が多い声優</h2>
-<p class="note"><a href="/next/ranking/">${esc(nextLabel)}の声優 出演本数ランキングを見る ›</a></p>
-<div class="chips-va">${busy.map(({ actor, n }, i) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${i + 1}" data-ga-page-type="next_busy">${esc(actor.name)}<em>${n}作品</em></a>`).join('')}</div>` : '';
+  const busyHtml = busy.length ? `<div class="busy-h"><h2>来期の出演が多い声優</h2><a href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="next">ランキング →</a></div>
+<div class="chips-va row">${busy.map(({ actor, n }, i) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="ranking_click" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${i + 1}" data-ga-page-type="next_busy">${esc(actor.name)}<em>${n}作品</em></a>`).join('')}</div>` : '';
   const item = ([id, work]) => {
     const cast = byWork.get(id) ?? [];
     const match = /^\d{4}-(\d{2})-(\d{2})$/.exec(work.start_date ?? '');
@@ -844,7 +894,9 @@ export function nextIndexPage(ctx, next, castLog = null) {
     const names = cast.slice(0, 4).map(({ actor }, i) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="cast_click" data-ga-work-id="${esc(id)}" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-position="${i + 1}" data-ga-page-type="next_index">${esc(actor.name)}</a>`);
     // タイトルプレート（ジャンルの色・柄と作品名）。AI の下書きのキャッチコピーは出さない（2026-12-01）
     const thumb = miniPlate(work.title, `/work/${id}/`);
-    return `<li>${thumb}<div><span class="sched-day">${date ? `${Number(match[1])}/${Number(match[2])}${esc(date.slice(-3))}${countdown(work.start_date)}` : '放送日未定'}</span>${genreChip(work.title)}<a class="sched-title" href="/work/${esc(id)}/">${esc(work.title)}</a><div class="sched-cast">${cast.length ? `${names.join('、')}${cast.length > 4 ? ` ほか${cast.length - 4}名` : ''}` : 'キャスト未発表'}</div>${prev ? `<a class="sched-chip" href="/work/${esc(id)}/#prev-h">前のシーズンはPrime Videoで</a>` : ''}</div></li>`;
+    // 絞り込み用：作品名と全キャストの名前・読み
+    const q = [work.title, ...cast.map(({ actor }) => `${actor.name} ${actor.reading ?? ''}`)].join(' ');
+    return `<li data-q="${esc(q)}">${thumb}<div><span class="sched-day">${date ? `${Number(match[1])}/${Number(match[2])}${esc(date.slice(-3))}${countdown(work.start_date)}` : '放送日未定'}</span>${genreChip(work.title)}<a class="sched-title" href="/work/${esc(id)}/">${esc(work.title)}</a><div class="sched-cast">${cast.length ? `${names.join('、')}${cast.length > 4 ? ` ほか${cast.length - 4}名` : ''}` : 'キャスト未発表'}</div>${prev ? `<a class="sched-chip" href="/work/${esc(id)}/#prev-h">前のシーズンはPrime Videoで</a>` : ''}</div></li>`;
   };
   const groups = new Map();
   for (const entry of works) {
@@ -853,21 +905,26 @@ export function nextIndexPage(ctx, next, castLog = null) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(entry);
   }
-  const schedule = [...groups.entries()].map(([key, list]) => `<h3 class="month">${esc(key)}（${list.length}作品）</h3>
+  const monthId = key => (/^(\d+)月/.exec(key)?.[1] ? `m${/^(\d+)月/.exec(key)[1]}` : 'mtbd');
+  const jump = `<nav class="month-jump" aria-label="放送月へ移動">${[...groups.entries()].map(([key, list]) => `<a href="#${monthId(key)}">${esc(key.replace('から放送', '').replace('放送日', ''))}（${list.length}）</a>`).join('')}</nav>`;
+  const schedule = [...groups.entries()].map(([key, list]) => `<h3 class="month" id="${monthId(key)}">${esc(key)}（${list.length}作品）</h3>
 <ul class="sched">
 ${list.map(item).join('\n')}
 </ul>`).join('\n');
   const title = `${nextLabel} 声優・キャスト一覧と放送日`;
   const first = works.find(([, w]) => startLabel(w.start_date));
   const body = `<h1>${esc(title)}</h1>
-<p class="lead">${esc(nextLabel)}の${works.length}作品を、放送開始日の順にまとめました。声優の名前を押すと、その声優の今期の出演作と来期の出演予定を見られます。</p>
+<p class="lead">${works.length}作品を初回放送日の順に。声優の名前を押すと、その声優の出演作を見られます。</p>
+<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="find" type="search" placeholder="作品名・声優名で絞り込み" autocomplete="off" enterkeyhint="search" aria-label="作品名・声優名で絞り込み"></label>
 ${newCastSection(next, castLog, ctx.data)}
 ${busyHtml}
-<h2>放送日の一覧</h2>
+<div class="busy-h" id="list-h"><h2>初回放送日の一覧</h2><span class="note">${dated}作品の放送日が確定</span></div>
+${jump}
+<p class="note" id="find-none" hidden>見つかりませんでした。ひらがなや、名前の一部でも探せます。</p>
 ${schedule}
 <p class="note">放送日が確認できているのは${dated}作品です。放送前の情報のため、変更されることがあります（最終更新：${esc(next.updated_at.slice(0, 10))}）。声優名での検索は<a href="/">トップ</a>から。</p>`;
   const description = `${nextLabel}の${works.length}作品を放送開始日の順にまとめた一覧。${first ? `最初の放送は${startLabel(first[1].start_date)}の「${first[1].title}」。` : ''}キャストと、声優ごとの来期の出演予定も確認できます。`;
-  return page({ ...ctx, path: '/next/', title, description, body, extraScript: COUNTDOWN_SCRIPT });
+  return page({ ...ctx, path: '/next/', title, description, body, slim: true, extraScript: COUNTDOWN_SCRIPT + FIND_SCRIPT });
 }
 
 // ---- 特集：今期よく共演している声優コンビ ----
@@ -905,7 +962,7 @@ export function costarPairsPage(ctx) {
   const title = `${seasonLabel} よく共演している声優コンビ`;
   const description = `${seasonLabel}のテレビアニメで、${MIN}作品以上で共演している声優の組み合わせ${list.length}組をまとめました。${most ? `最多は${most.a.name}さんと${most.b.name}さんの${most.works.length}作品。` : ''}共演作と役名も確認できます。`;
   const body = `<h1>${esc(title)}</h1>
-<p class="lead">今期、同じ作品で何度も顔を合わせている声優は？ ${esc(seasonLabel)}の作品で${MIN}作品以上共演している${list.length}組を、共演の多い順に並べました（上位5組を表示）。名前を押すとその声優の出演作と配信先、作品名を押すと作品ページを見られます。</p>
+<p class="lead">${MIN}作品以上で共演している${list.length}組を、共演の多い順に並べました。名前を押すとその声優の出演作へ。</p>
 ${list.length ? `<ol class="pair top">
 ${list.slice(0, SHOWN).map(card).join('\n')}
 </ol>
@@ -916,7 +973,7 @@ ${list.slice(SHOWN).map((p, i) => card(p, i + SHOWN)).join('\n')}
 </details>` : ''}` : '<p>今期はまだ、3作品以上で共演している組み合わせがありません。</p>'}
 <h2>集計について</h2>
 <p class="note">掲載している${esc(seasonLabel)}のテレビアニメ${Object.keys(data.works).length}作品のキャストから、同じ作品に出ている声優の組み合わせを数えました（劇場版などもデータにあれば含みます）。役名はアニメ作品データベース「Annict」の登録にもとづきます（最終更新：${esc(data.updated_at.slice(0, 10))}）。放送開始後にキャストが追加される作品もあるため、数は変わることがあります。</p>`;
-  return page({ ...ctx, path: '/costar/', title, description, body });
+  return page({ ...ctx, path: '/costar/', title, description, body, slim: true });
 }
 
 // ---- 特集：続編ガイド（前のシーズンを見られる場所）----
@@ -929,15 +986,19 @@ export function sequelGuidePage(ctx, next) {
   const items = Object.entries(ctx.prevSeasons ?? {})
     .map(([title, entry]) => ({ title, entry, ...(idOf.get(title) ?? {}) }))
     .filter(x => x.id && ctx.partnerLinks?.[x.entry.provider]);
+  // 出演している主な声優（「この人が出ているなら前の期も見てみよう」のきっかけに）
+  const castCur = castOf(data), castNext = next ? castOf(next) : new Map();
+  // カード：上段に「いつから・あと何日」と続編の作品名・主なキャスト、下段（緑の枠）に「その前に見ておく」シーズンと見られる場所
   const card = (x, index) => {
     const url = ctx.partnerLinks[x.entry.provider];
     const before = SHOW_AI_NOTES ? ctx.notes?.[x.title]?.before : null;
     const date = startLabel(x.work.start_date);
-    return `<li><div class="seq-head">${miniPlate(x.title, `/work/${x.id}/`, x.entry.series)}<div>${genreChip(x.title, ' seq-genre')}<div class="seq-title"><a href="/work/${esc(x.id)}/">${esc(x.title)}</a></div>
-${x.when === 'next' && date ? `<p class="note">${esc(date)}から放送開始予定 ${countdown(x.work.start_date)}</p>` : ''}</div></div>
-<div class="seq-prev">前に見ておく：<b>${esc(x.entry.series)}</b>の${esc(x.entry.label)}<br>${esc(label(x.entry.provider))}で、プライム会員なら追加料金なしで見られます（${esc(x.entry.checked)}時点）。</div>
-${before ? `<p class="note">${esc(before)}</p>` : ''}
-<a class="cta" href="${esc(url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(x.entry.provider)}" data-ga-work-id="${esc(x.id)}" data-ga-work-title="${esc(x.title)}" data-ga-page-type="sequel_guide" data-ga-position="${index + 1}">${esc(ctaText(x.entry.provider))} ↗</a></li>`;
+    const cast = ((x.when === 'next' ? castNext : castCur).get(x.id) ?? []).slice(0, 3);
+    const when = x.when === 'next' && date ? `<span class="seq-when">${esc(date)}から放送${countdown(x.work.start_date)}</span>` : '<span class="seq-when">放送中</span>';
+    return `<li><div class="seq-head">${miniPlate(x.title, `/work/${x.id}/`, x.entry.series)}<div>${when}<div class="seq-title"><a href="/work/${esc(x.id)}/">${esc(x.title)}</a></div>
+${cast.length ? `<p class="seq-cast">出演：${cast.map(({ actor, roles }) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="cast_click" data-ga-work-id="${esc(x.id)}" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-page-type="sequel_guide">${esc(actor.name)}</a>（${esc(roles[0])}）`).join('、')}</p>` : ''}</div></div>
+<div class="seq-prev"><small>その前に見ておく</small><b>${esc(x.entry.series)}の${esc(x.entry.label)}</b><span>${esc(label(x.entry.provider))}なら、プライム会員は追加料金なしで見られます（${esc(x.entry.checked)}時点）</span>
+${before ? `<span>${esc(before)}</span>` : ''}<a class="cta seq-cta" href="${esc(url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(x.entry.provider)}" data-ga-work-id="${esc(x.id)}" data-ga-work-title="${esc(x.title)}" data-ga-page-type="sequel_guide" data-ga-position="${index + 1}">${esc(ctaText(x.entry.provider))} ↗</a></div></li>`;
   };
   const current = items.filter(x => x.when === 'current').sort((a, b) => a.title.localeCompare(b.title, 'ja'));
   const upcoming = items.filter(x => x.when === 'next').sort((a, b) => (a.work.start_date ?? '9999').localeCompare(b.work.start_date ?? '9999') || a.title.localeCompare(b.title, 'ja'));
@@ -946,10 +1007,11 @@ ${before ? `<p class="note">${esc(before)}</p>` : ''}
   const title = `続編アニメの前に見ておきたい作品と見られる場所（${seasonLabel}${nextLabel ? `・${nextLabel}` : ''}）`;
   const description = `${seasonLabel}${nextLabel ? `と${nextLabel}` : ''}の続編アニメ${items.length}作品について、前に見ておきたいシーズンと、追加料金なしで見られる配信サービスをまとめました。`;
   let n = 0;
-  const body = `<h1>${esc(title)}</h1>
-<p class="lead">2期・3期から見始める前に、前のシーズンを見ておきたい人へ。続編${items.length}作品について、前に見ておくシーズンと、どこで見られるかをまとめました。</p>
+  const body = `<h1>続編アニメの前に見ておきたい作品</h1>
+<p class="h1-sub">${esc(seasonLabel)}${nextLabel ? `・${esc(nextLabel)}` : ''}</p>
+<p class="lead">2期・3期から見る前に。続編${items.length}作品の「前のシーズン」と、見られる場所をまとめました。</p>
 ${note.map(t => `<p class="note">${esc(t)}</p>`).join('\n')}
-${upcoming.length ? `<h2>${esc(nextLabel)}の続編（放送前に見ておく）</h2>
+${upcoming.length ? `<h2>${esc(nextLabel)}の続編</h2>
 <ol class="seq">
 ${upcoming.map(x => card(x, n++)).join('\n')}
 </ol>` : ''}
@@ -959,7 +1021,7 @@ ${current.map(x => card(x, n++)).join('\n')}
 </ol>` : ''}
 <h2>このページについて</h2>
 <p class="note">前のシーズンが、各サービスの作品ページで追加料金なしで見られる（第1話だけ・数話だけのお試しではない）ことを確かめた作品だけを載せています。確かめた日付は各作品に書いています。配信状況は変わることがあるので、最新の情報は各サービスで確認してください。</p>`;
-  return page({ ...ctx, path: '/sequel/', title, description, body, extraScript: COUNTDOWN_SCRIPT });
+  return page({ ...ctx, path: '/sequel/', title, description, body, slim: true, extraScript: COUNTDOWN_SCRIPT });
 }
 
 // ---- シーズンのまとめ（/season/<シーズン>/）----

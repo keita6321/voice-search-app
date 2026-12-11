@@ -31,6 +31,7 @@
 | 2026-12-11 | 声優ページを「出演作が最初の画面に並ぶ」形に作り直し（PR #126。1行リスト・配信サービス2つ＋ほか○社・代表作・配信まとめは一覧の後ろ・下のバーは一覧を読んだあと・スマホは全画面）。配信のない作品も一覧に出す | 声優ページのエンゲージ率・滞在、vod_click（va_detail）、作品ページへの移動 | 2026-12-25 | エンゲージと滞在が上がり、vod_click が大きく減っていなければ続ける |
 | 2026-12-11 | 来期ランキング（/next/ranking/）に更新日・「今週の動き」・先週からの変化（↑○位から／+○作品／NEW）を追加 | /next/ranking/ の表示回数・再訪、ranking_click（next_ranking）、X の週データポストの反応 | 2027-01-11 | 再訪や ranking_click が増えていれば続ける |
 | 2026-12-11 | トップの特集を白地の小さめタイル4枚に（来期カウントダウン・今期ランキング・続編の予習・共演コンビ）。カウントダウンの数字を大きく、注目の声優を1行に、ほかの特集は「ほかの特集を見る」に畳む | special_click（target 別：next / ranking / sequel / costar）、feature_click | 2027-01-11 | sequel・costar のクリックがつけば続ける。feature_click が減っていないかも見る |
+| 2026-12-11 | 記事ページ全体のヘッダーに「＋ Xでフォロー」。/next/ /ranking/ /next/ranking/ /costar/ /sequel/ の説明文を縮め、/next/ に絞り込み検索と月へのジャンプ、ランキングは4位以降を畳んで下に次のページへのリンク、/sequel/ のカードを「その前に見ておく」中心に（主なキャストつき） | x_follow_click（page_type が *_head のもの）、vod_click（sequel_guide）、special_click（next_ranking / next）、cast_click（sequel_guide） | 2027-01-11 | ヘッダーのフォローが押されていれば続ける。sequel_guide の vod_click が増えたか見る |
 
 ## 終わった実験
 
