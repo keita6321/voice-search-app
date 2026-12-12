@@ -1,76 +1,83 @@
-# アクセスのまとめ（2026-12-04〜2026-12-10）
+# アクセスのまとめ（2026-12-05〜2026-12-11）
 
-作成：2026-12-11T20:37+09:00（GA4 は昨日まで、Search Console は 2026-11-11〜2026-12-08）
+作成：2026-12-12T13:32+09:00（GA4 は昨日まで、Search Console は 2026-11-12〜2026-12-09）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 11（前週比 +120%）／エンゲージ 10
+- セッション 9（前週比 +29%）／エンゲージ 8
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| Organic Social | 8 | 8 | 189 |
+| Organic Social | 5 | 5 | 110 |
 | Direct | 2 | 1 | 12 |
-| Organic Search | 1 | 1 | 5 |
+| Organic Search | 2 | 2 | 465 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| /va/0077 | 4 | 4 | 91 |
+| /next | 2 | 2 | 465 |
 | /va/0098 | 2 | 2 | 58 |
 | (not set) | 1 | 0 | 0 |
 | / | 1 | 1 | 12 |
-| /next | 1 | 1 | 5 |
 | /va/0054 | 1 | 1 | 40 |
+| /va/0077 | 1 | 1 | 12 |
 | /va/0275 | 1 | 1 | 0 |
 
 イベント：
 | イベント | 回数 |
 |---|---|
+| scroll | 4 |
+| ranking_click | 3 |
+| cast_click | 1 |
 | feature_click | 1 |
-| scroll | 1 |
+| search | 1 |
+| va_open | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 26（前週比 +117%）
-- ユーザー 25（前週比 +108%）／うち新規 24
-- ページの表示 53（前週比 +141%）
-- エンゲージのあったセッション 19（前週比 +90%）
-- 1セッションあたりの滞在 13秒
+- セッション 29（前週比 +71%）
+- ユーザー 28（前週比 +65%）／うち新規 27
+- ページの表示 74（前週比 +90%）
+- エンゲージのあったセッション 20（前週比 +33%）
+- 1セッションあたりの滞在 20秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 16 | 9 |
-| x / social | 9 | 9 |
-| bing / organic | 1 | 1 |
+| (direct) / (none) | 22 | 13 |
+| x / social | 5 | 5 |
+| bing / organic | 2 | 2 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 4 | 75.0% | 6 |
-| /va/0077 | 4 | 100.0% | 23 |
-| /next | 2 | 100.0% | 3 |
+| / | 6 | 83.3% | 3 |
+| /next | 3 | 100.0% | 155 |
 | /va/0098 | 2 | 100.0% | 29 |
 | /vod | 2 | 100.0% | 0 |
 | (not set) | 1 | 0.0% | 0 |
 | /sequel | 1 | 100.0% | 0 |
+| /va/0036 | 1 | 0.0% | 0 |
 | /va/0054 | 1 | 100.0% | 40 |
+| /va/0077 | 1 | 100.0% | 12 |
 | /va/0217 | 1 | 0.0% | 0 |
-| /va/0226 | 1 | 100.0% | 114 |
 | /va/0275 | 1 | 100.0% | 0 |
 | /va/0366 | 1 | 0.0% | 0 |
 | /va/0420 | 1 | 0.0% | 0 |
 | /va/0421 | 1 | 0.0% | 0 |
-| /va/0600 | 1 | 0.0% | 0 |
+| /va/0557 | 1 | 0.0% | 0 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 53 | 22 | 25 |
-| session_start | 26 | 12 | 25 |
-| first_visit | 24 | 12 | 24 |
-| scroll | 10 | 3 | 10 |
-| user_engagement | 10 | 6 | 8 |
+| page_view | 74 | 39 | 28 |
+| session_start | 29 | 17 | 28 |
+| first_visit | 27 | 17 | 27 |
+| user_engagement | 20 | 8 | 8 |
+| scroll | 16 | 6 | 14 |
+| ranking_click | 3 | 0 | 1 |
+| cast_click | 1 | 0 | 1 |
 | feature_click | 1 | 0 | 1 |
-| season_view_change | 1 | 0 | 1 |
+| search | 1 | 0 | 1 |
+| va_open | 1 | 0 | 1 |
 
 ## 引用ポストから（直近28日、utm_campaign=quote）
 | utm_content | 着地 | セッション | エンゲージ |
@@ -93,8 +100,6 @@
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
 | 20261208 | desktop | Chrome | Weihai | /vod | 2 | 0 |
-| 20261204 | desktop | Opera | Haguenau | / | 1 | 14 |
-| 20261204 | mobile | Safari | Ashburn | / | 1 | 0 |
 | 20261208 | desktop | Chrome | Kusadasi | /next | 1 | 1 |
 | 20261208 | desktop | Chrome | Weihai | /sequel | 1 | 0 |
 | 20261208 | desktop | Chrome | Weihai | /va/0217 | 1 | 0 |
@@ -108,23 +113,30 @@
 | 20261210 | desktop | Chrome | Beijing | /work/w3f72ba4c | 1 | 0 |
 | 20261210 | desktop | Chrome | Xilingol League | /work/w3f72ba4c | 1 | 0 |
 | 20261210 | mobile | Chrome | (not set) | / | 1 | 0 |
+| 20261211 | desktop | Chrome | Ashburn | / | 1 | 0 |
+| 20261211 | desktop | Chrome | Beijing | /va/0036 | 1 | 0 |
+| 20261211 | desktop | Chrome | Beijing | /va/0557 | 1 | 0 |
+| 20261211 | desktop | Chrome | Beijing | /work/w1cc4b718 | 1 | 0 |
+| 20261211 | desktop | Chrome | Beijing | /work/wc021426f | 1 | 0 |
+| 20261211 | desktop | Chrome | Washington | / | 1 | 6 |
+| 20261211 | mobile | Chrome | Prague | / | 1 | 0 |
+| 20261211 | mobile | Safari | Amsterdam | / | 1 | 0 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 11 | 14 |
-| Organic Social | mobile | Android | 5 | 212 |
+| Direct | desktop | Windows | 15 | 0 |
+| Organic Social | mobile | Android | 3 | 98 |
+| Direct | desktop | Linux | 2 | 7 |
 | Direct | desktop | Macintosh | 2 | 12 |
-| Organic Social | mobile | iOS | 2 | 0 |
-| Direct | desktop | Linux | 1 | 1 |
-| Direct | mobile | Android | 1 | 0 |
+| Direct | mobile | Android | 2 | 0 |
+| Organic Search | desktop | Windows | 2 | 465 |
 | Direct | mobile | iOS | 1 | 0 |
-| Organic Search | desktop | Windows | 1 | 5 |
 | Organic Social | desktop | Windows | 1 | 12 |
-| Organic Social | tablet | iOS | 1 | 79 |
+| Organic Social | mobile | iOS | 1 | 0 |
 
-## Google 検索（2026-11-11〜2026-12-08）
-- クリック 12／表示 693
+## Google 検索（2026-11-12〜2026-12-09）
+- クリック 12／表示 696
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
@@ -133,9 +145,9 @@
 | とある暗部の少女共棲 prime | 1 | 1 | 11 |
 | 矢 鹿まや 生天目 | 0 | 29 | 8.1 |
 | 声優 出演数 ランキング 2026 | 0 | 9 | 7.3 |
+| 日差敦 | 0 | 9 | 5.8 |
 | 朱色の仮面 東京リベンジャーズ | 0 | 9 | 8.1 |
 | 北見六花 表 | 0 | 8 | 5.5 |
-| 日差敦 | 0 | 8 | 4.6 |
 | 新テニスの王子様 u17 world cup 決勝メンバー決定戦 配信 | 0 | 7 | 40.3 |
 | 目覚めたら最強装備と宇宙船持ちだったので一戸建て目指して傭兵として自由に生きたい 配信 | 0 | 7 | 41.7 |
 | ダークサモナーとデキている 配信 | 0 | 5 | 40.4 |
@@ -169,7 +181,7 @@
 | https://animecastnow.com/va/0617/ | 1 | 2 | 6.5 |
 | https://animecastnow.com/work/w1cb15f5c/ | 1 | 2 | 19.5 |
 | https://animecastnow.com/va/0696/ | 1 | 1 | 1 |
-| https://animecastnow.com/ | 0 | 63 | 11.7 |
+| https://animecastnow.com/ | 0 | 64 | 11.6 |
 | https://animecastnow.com/va/0050/ | 0 | 28 | 7.9 |
 | https://animecastnow.com/work/wf0774604/ | 0 | 24 | 12.6 |
 | https://animecastnow.com/work/wfafd71ff/ | 0 | 16 | 15.4 |
@@ -179,7 +191,7 @@
 | https://animecastnow.com/va/0491/ | 0 | 11 | 17.8 |
 | https://animecastnow.com/work/ | 0 | 11 | 11.8 |
 | https://animecastnow.com/work/w1bf13874/ | 0 | 11 | 10.9 |
+| https://animecastnow.com/va/0735/ | 0 | 9 | 5.8 |
 | https://animecastnow.com/work/w3dc47a36/ | 0 | 9 | 28 |
 | https://animecastnow.com/work/w633d0ada/ | 0 | 9 | 9.6 |
-| https://animecastnow.com/va/0735/ | 0 | 8 | 4.6 |
 | https://animecastnow.com/work/w595b9dbf/ | 0 | 8 | 43.5 |
