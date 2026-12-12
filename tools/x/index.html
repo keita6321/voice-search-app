@@ -122,6 +122,16 @@ details.more{margin-top:18px;border-top:1px solid var(--ln);padding-top:10px}det
 <section data-panel="guide" hidden>
 <p class="sub" style="margin-top:4px">データは毎週月曜に更新（最終更新：<span id="updated"></span>）。自分専用のページです。</p>
 <div class="box">
+<h3 style="margin-top:4px">リプ欄の URL に目印を付ける</h3>
+<p class="sub">自分で書いたポストのリプ欄に貼る URL 用。目印を付けると、アクセスのまとめの「X の投稿から」に、どのポストから来たかが出ます。</p>
+<label for="tagUrl">サイトの URL</label>
+<input id="tagUrl" type="url" placeholder="https://animecastnow.com/next/" autocomplete="off">
+<label for="tagName">ポストの名前（半角英数。空なら日付だけ）</label>
+<input id="tagName" type="text" placeholder="search" autocomplete="off">
+<textarea id="tagOut" readonly style="min-height:60px"></textarea>
+<div class="row"><button class="ghost" id="tagCopy" type="button">目印つき URL をコピー</button></div>
+</div>
+<div class="box">
 <h3 style="margin-top:4px">平日の夜（30分）</h3>
 <ol class="steps">
 <li>新キャスト速報を1件（10分）</li>
@@ -147,6 +157,19 @@ const $ = s => document.querySelector(s);
 const ymd = () => { const d = new Date(); return '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
 const utm = (path, campaign, content) => ORIGIN + path + '?utm_source=x&utm_medium=social&utm_campaign=' + campaign + (content ? '&utm_content=' + encodeURIComponent(content + '_' + ymd()) : '');
 $('#updated').textContent = P.updated || '';
+// リプ欄の URL に目印（utm_campaign=reply、utm_content=ポストの名前_日付）を付ける
+(() => {
+  const make = () => {
+    const raw = $('#tagUrl').value.trim(); if (!raw) { $('#tagOut').value = ''; return; }
+    let u; try { u = new URL(raw, ORIGIN); } catch { $('#tagOut').value = 'URL の形が正しくありません'; return; }
+    const name = $('#tagName').value.trim().replace(/[^\w-]+/g, '');
+    u.searchParams.set('utm_source', 'x'); u.searchParams.set('utm_medium', 'social'); u.searchParams.set('utm_campaign', 'reply');
+    u.searchParams.set('utm_content', (name ? name + '_' : '') + ymd());
+    $('#tagOut').value = u.toString();
+  };
+  $('#tagUrl').addEventListener('input', make); $('#tagName').addEventListener('input', make);
+  $('#tagCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#tagOut').value); } catch { $('#tagOut').select(); document.execCommand('copy'); } $('#tagCopy').textContent = 'コピーしました'; setTimeout(() => { $('#tagCopy').textContent = '目印つき URL をコピー'; }, 1500); };
+})();
 
 // ---- X の文字数（URL は 23、全角は 2 として数える。上限 280） ----
 function weight(text) {

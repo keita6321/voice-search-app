@@ -33,6 +33,7 @@
 | 2026-12-11 | トップの特集を白地の小さめタイル4枚に（来期カウントダウン・今期ランキング・続編の予習・共演コンビ）。カウントダウンの数字を大きく、注目の声優を1行に、ほかの特集は「ほかの特集を見る」に畳む | special_click（target 別：next / ranking / sequel / costar）、feature_click | 2027-01-11 | sequel・costar のクリックがつけば続ける。feature_click が減っていないかも見る |
 | 2026-12-11 | 記事ページ全体のヘッダーに「＋ Xでフォロー」。/next/ /ranking/ /next/ranking/ /costar/ /sequel/ の説明文を縮め、/next/ に絞り込み検索と月へのジャンプ、ランキングは4位以降を畳んで下に次のページへのリンク、/sequel/ のカードを「その前に見ておく」中心に（主なキャストつき） | x_follow_click（page_type が *_head のもの）、vod_click（sequel_guide）、special_click（next_ranking / next）、cast_click（sequel_guide） | 2027-01-11 | ヘッダーのフォローが押されていれば続ける。sequel_guide の vod_click が増えたか見る |
 | 2026-12-11 | トップの注目作品のカードから「ゆすら」のひとこと（一文）を外し、「運営者のひとことあり」のラベルだけ残す。並びは今見ている7作品→ひとことあり→それ以外 | feature_click | 2027-01-11 | feature_click が減っていなければこのまま |
+| 2026-12-12 | /tools/x/ に「リプ欄の URL に目印を付ける」を追加（utm_campaign=reply）。アクセスのまとめに「X の投稿から」（campaign 別）を追加 | X の投稿から（campaign=reply）のセッション | 2027-01-11 | 自分のポストのリプ欄からどれだけ来ているかを見て、投稿の型を決める |
 
 ## 終わった実験
 

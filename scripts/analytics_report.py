@@ -129,6 +129,9 @@ def main() -> int:
         "events_prev7": ga(tok, ["eventName"], ["eventCount"], f(pstart), f(pend), 50, "eventCount"),
         "quote_posts_last28": ga(tok, ["sessionManualAdContent", "landingPage"], ["sessions", "engagedSessions"], f(start28), f(end), 50, "sessions",
                                  {"filter": {"fieldName": "sessionCampaignName", "stringFilter": {"value": "quote"}}}),
+        # X の投稿から（引用・新キャスト速報・リプ欄の URL など、utm_source=x のもの全部）
+        "x_posts_last28": ga(tok, ["sessionCampaignName", "sessionManualAdContent", "landingPage"], ["sessions", "engagedSessions"], f(start28), f(end), 50, "sessions",
+                             {"filter": {"fieldName": "sessionSource", "stringFilter": {"value": "x"}}}),
         # 日本からだけ：海外のデータセンターからの自動アクセス（ボット）を除いた、実際の利用者に近い数字
         "japan_channel_last7": ga(tok, ["sessionDefaultChannelGroup"], ["sessions", "engagedSessions", "userEngagementDuration"], f(start7), f(end), 20, "sessions",
                                   {"filter": {"fieldName": "country", "stringFilter": {"value": "Japan"}}}),
@@ -186,6 +189,8 @@ def main() -> int:
 {table(data['events_last7'], [('eventName', 'イベント'), ('eventCount', '回数'), ('prev', '前の7日'), ('totalUsers', '人数')], 30)}
 ## 引用ポストから（直近28日、utm_campaign=quote）
 {table(data['quote_posts_last28'], [('sessionManualAdContent', 'utm_content'), ('landingPage', '着地'), ('sessions', 'セッション'), ('engagedSessions', 'エンゲージ')], 30)}
+## X の投稿から（直近28日、utm_source=x。campaign：quote＝引用、castnews＝新キャスト速報、reply＝自分のポストのリプ欄）
+{table(data['x_posts_last28'], [('sessionCampaignName', 'campaign'), ('sessionManualAdContent', 'utm_content'), ('landingPage', '着地'), ('sessions', 'セッション'), ('engagedSessions', 'エンゲージ')], 30)}
 ## 直接（Direct）で来た人の内訳（直近7日）
 {table(data['direct_detail_last7'], [('date', '日'), ('deviceCategory', '端末'), ('browser', 'ブラウザ'), ('city', '地域'), ('landingPage', '着地'), ('sessions', 'セッション'), ('userEngagementDuration', '滞在合計(秒)')], 40)}
 ## 流入元×端末（直近7日）
