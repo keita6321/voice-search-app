@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T13:32+09:00",
+ "generated_at": "2026-12-12T13:39+09:00",
  "range": {
   "last7": [
    "2026-12-05",
@@ -718,6 +718,134 @@
   {
    "sessionManualAdContent": "wa99c7a75_va0275_now_20261206",
    "landingPage": "/va/0275",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  }
+ ],
+ "x_posts_last28": [
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa147cdd6_va0077_now_20261204",
+   "landingPage": "/va/0077",
+   "sessions": 4.0,
+   "engagedSessions": 4.0
+  },
+  {
+   "sessionCampaignName": "2026autumn",
+   "sessionManualAdContent": "va0386",
+   "landingPage": "/va/0386",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w0c6a4395_va0098_now_20261209",
+   "landingPage": "/va/0098",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w7c918f6a_va0433_famous_20261125",
+   "landingPage": "/va/0433",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa9a48897_va0062_now_20261127",
+   "landingPage": "/va/0062",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionCampaignName": "2026autumn",
+   "sessionManualAdContent": "va0098",
+   "landingPage": "/va/0098",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "pinned",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/va/0062",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/va/0266",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/va/0275",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/work/wa147cdd6",
+   "sessions": 1.0,
+   "engagedSessions": 0.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w0c6a4395_va0226_next_20261204",
+   "landingPage": "/va/0226",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w1bf13874_va0234_icon_20261128",
+   "landingPage": "/va/0234",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w9d976cd6_va0177_now_20261201",
+   "landingPage": "/va/0177",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa99c7a75_va0054_now_20261209",
+   "landingPage": "/va/0054",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa99c7a75_va0275_now_20261206",
+   "landingPage": "/va/0275",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "reply",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/va/0217",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "reply",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/work/wd2821ffc",
    "sessions": 1.0,
    "engagedSessions": 1.0
   }
