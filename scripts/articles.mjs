@@ -696,8 +696,9 @@ ${notesFor.map(note => `<p class="note">${esc(note)}</p>`).join('\n')}</div>` : 
       : vods.length
         ? `${castLead(work.title, cast)}${names.slice(0, 3).join('、')}${names.length > 3 ? `など${names.length}サービス` : ''}で配信中。キャストが出ている${seasonLabel}のほかの作品もまとめています。`
         : `${castLead(work.title, cast)}キャストが出ている${seasonLabel}のほかの作品もまとめています。配信サービスは確認中です。`;
-    // 配信先が確認できていない作品は検索に出さない（中身の薄いページを増やさないため）
-    const indexed = vods.length > 0;
+    // 検索に出すのは運営者のひとことがある作品だけ（2026-12-13〜）。ほかの作品ページは大手の配信まとめに勝てず、
+    // 検索ではほぼ押されていなかった（直近4週間で表示346・クリック2）。ページ自体は残し、サイト内と X からは見られる
+    const indexed = vods.length > 0 && !!ownerNoteOf(work.title);
     const html = page({ ...ctx, path: `/work/${id}/`, title: archived ? `「${work.title}」声優・キャスト一覧（${seasonLabel}）` : `「${work.title}」声優・キャスト一覧と配信先`, description, body, noindex: !indexed, jsonLd: workJsonLd({ origin: ctx.origin, id, work, cast, listName: archived ? `${seasonLabel} 声優・キャストまとめ` : `${seasonLabel} 作品一覧`, listPath: archived ? `/season/${data.season}/` : '/work/' }) });
     return { id, html, indexed };
   });
@@ -827,8 +828,8 @@ ${work.official_url ? `<p><a href="${esc(work.official_url)}" target="_blank" re
 <h2>このページについて</h2>
 <p class="note">作品・キャスト・放送日はアニメ作品データベース「Annict」のAPIなどをもとにしています（最終更新：${esc(asOf)}）。放送前の情報のため、変更されることがあります。</p>`;
     const description = `${castLead(`${work.title}`, cast).replace('」の', `」（${nextLabel}）の`)}${date ? `${date}放送開始` : '放送日は未定'}です。同じ声優が来期に出るほかの作品もまとめています。`;
-    // キャストが発表済みの作品だけ検索に出す（配信先はまだなくてよい）
-    const indexed = cast.length > 0;
+    // 検索に出すのは、キャストが発表済みで運営者のひとことがある作品だけ（2026-12-13〜。今期の作品ページと同じ考え方）
+    const indexed = cast.length > 0 && !!ownerNoteOf(work.title);
     const html = page({ ...ctx, path: `/work/${id}/`, title: `「${work.title}」声優・キャスト一覧と放送日（${nextLabel}）`, description, body, noindex: !indexed, extraScript: COUNTDOWN_SCRIPT, jsonLd: workJsonLd({ origin: ctx.origin, id, work, cast, listName: `${nextLabel} 放送日とキャスト`, listPath: '/next/' }) });
     return { id, html, indexed };
   });
