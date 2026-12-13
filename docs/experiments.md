@@ -34,6 +34,7 @@
 | 2026-12-11 | 記事ページ全体のヘッダーに「＋ Xでフォロー」。/next/ /ranking/ /next/ranking/ /costar/ /sequel/ の説明文を縮め、/next/ に絞り込み検索と月へのジャンプ、ランキングは4位以降を畳んで下に次のページへのリンク、/sequel/ のカードを「その前に見ておく」中心に（主なキャストつき） | x_follow_click（page_type が *_head のもの）、vod_click（sequel_guide）、special_click（next_ranking / next）、cast_click（sequel_guide） | 2027-01-11 | ヘッダーのフォローが押されていれば続ける。sequel_guide の vod_click が増えたか見る |
 | 2026-12-11 | トップの注目作品のカードから「ゆすら」のひとこと（一文）を外し、「運営者のひとことあり」のラベルだけ残す。並びは今見ている7作品→ひとことあり→それ以外 | feature_click | 2027-01-11 | feature_click が減っていなければこのまま |
 | 2026-12-12 | /tools/x/ に「リプ欄の URL に目印を付ける」を追加（utm_campaign=reply）。アクセスのまとめに「X の投稿から」（campaign 別）を追加 | X の投稿から（campaign=reply）のセッション | 2027-01-11 | 自分のポストのリプ欄からどれだけ来ているかを見て、投稿の型を決める |
+| 2026-12-13 | 作品ページを、運営者のひとことがある17作品だけ検索に出す（ほか約180件は noindex・サイトマップから外す。ページは残す）。直近4週間で作品ページは表示346・クリック2だった | Search Console の表示・クリック（全体と /next/ /ranking/）、日本の Organic Search | 2027-02-28 | 表示が落ちたままでも、/next/ /ranking/ の順位が上がっていれば続ける。全体の表示が下がり続けるなら戻すか考える |
 
 ## 終わった実験
 
