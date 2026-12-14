@@ -2,7 +2,7 @@
  "actors": {
   "va0001": {
    "anilist_id": 129326,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "会沢紗弥",
    "works": [
     {
@@ -65,13 +65,13 @@
   },
   "va0002": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "相原嵩明",
    "works": []
   },
   "va0003": {
    "anilist_id": 109519,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "愛美",
    "works": [
     {
@@ -134,7 +134,7 @@
   },
   "va0004": {
    "anilist_id": 109879,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "蒼井翔太",
    "works": [
     {
@@ -197,12 +197,12 @@
   },
   "va0005": {
    "anilist_id": 119922,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "青木瑠璃子",
    "works": [
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Hee-Jin Park",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -236,13 +236,6 @@
      "year": 2018
     },
     {
-     "anilist_id": 20693,
-     "character": "多田李衣菜",
-     "format": "TV",
-     "title": "アイドルマスターシンデレラガールズ",
-     "year": 2015
-    },
-    {
      "anilist_id": 144092,
      "character": "フランリル・リル・アーリル",
      "format": "TV",
@@ -255,12 +248,19 @@
      "format": "TV",
      "title": "君は冥土様。",
      "year": 2024
+    },
+    {
+     "anilist_id": 106863,
+     "character": "海の家の妹",
+     "format": "TV",
+     "title": "ネコぱら",
+     "year": 2020
     }
    ]
   },
   "va0006": {
    "anilist_id": 350108,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "碧乃梨心",
    "works": [
     {
@@ -288,7 +288,7 @@
   },
   "va0007": {
    "anilist_id": 118475,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "青山吉能",
    "works": [
     {
@@ -351,7 +351,7 @@
   },
   "va0008": {
    "anilist_id": 107652,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "赤﨑千夏",
    "works": [
     {
@@ -414,7 +414,7 @@
   },
   "va0009": {
    "anilist_id": 102512,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "赤羽根健治",
    "works": [
     {
@@ -477,13 +477,13 @@
   },
   "va0010": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "秋奈",
    "works": []
   },
   "va0011": {
    "anilist_id": 343492,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "明智璃子",
    "works": [
     {
@@ -539,7 +539,7 @@
   },
   "va0012": {
    "anilist_id": 118939,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "朝井彩加",
    "works": [
     {
@@ -602,7 +602,7 @@
   },
   "va0013": {
    "anilist_id": 120412,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "亜咲花",
    "works": [
     {
@@ -616,7 +616,7 @@
   },
   "va0014": {
    "anilist_id": 118479,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "麻倉もも",
    "works": [
     {
@@ -679,7 +679,7 @@
   },
   "va0015": {
    "anilist_id": 119812,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "朝日奈丸佳",
    "works": [
     {
@@ -742,7 +742,7 @@
   },
   "va0016": {
    "anilist_id": 109155,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "阿座上洋平",
    "works": [
     {
@@ -760,18 +760,18 @@
      "year": 2017
     },
     {
-     "anilist_id": 99539,
-     "character": "デスピアス",
-     "format": "TV",
-     "title": "七つの大罪 戒めの復活",
-     "year": 2018
-    },
-    {
      "anilist_id": 190327,
      "character": "ユリウス・カエサル・ツェペリ",
      "format": "ONA",
      "title": "ジョジョの奇妙な冒険 スティール・ボール・ラン 1st STAGE",
      "year": 2026
+    },
+    {
+     "anilist_id": 99539,
+     "character": "デスピアス",
+     "format": "TV",
+     "title": "七つの大罪 戒めの復活",
+     "year": 2018
     },
     {
      "anilist_id": 101168,
@@ -805,7 +805,7 @@
   },
   "va0017": {
    "anilist_id": 127759,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "天城サリー",
    "works": [
     {
@@ -851,24 +851,24 @@
      "year": 2024
     },
     {
-     "anilist_id": 122441,
-     "character": "ベレット",
-     "format": "TV",
-     "title": "ピーチボーイリバーサイド",
-     "year": 2021
-    },
-    {
      "anilist_id": 180794,
      "character": "リリー・ベイカー",
      "format": "TV",
      "title": "ゲーセン少女と異文化交流",
      "year": 2025
+    },
+    {
+     "anilist_id": 122441,
+     "character": "ベレット",
+     "format": "TV",
+     "title": "ピーチボーイリバーサイド",
+     "year": 2021
     }
    ]
   },
   "va0018": {
    "anilist_id": 119871,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "天﨑滉平",
    "works": [
     {
@@ -931,7 +931,7 @@
   },
   "va0019": {
    "anilist_id": 137669,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "天野聡美",
    "works": [
     {
@@ -994,7 +994,7 @@
   },
   "va0020": {
    "anilist_id": 162030,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "天海由梨奈",
    "works": [
     {
@@ -1057,7 +1057,7 @@
   },
   "va0021": {
    "anilist_id": 116517,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "雨宮天",
    "works": [
     {
@@ -1120,7 +1120,7 @@
   },
   "va0022": {
    "anilist_id": 153049,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "新祐樹",
    "works": [
     {
@@ -1145,17 +1145,17 @@
      "year": 2017
     },
     {
-     "anilist_id": 142838,
-     "character": "キャロル・キャンベル",
-     "format": "TV",
-     "title": "SPY×FAMILY 第2クール",
-     "year": 2022
-    },
-    {
      "anilist_id": 137822,
      "character": "大川響鬼",
      "format": "TV",
      "title": "ブルーロック",
+     "year": 2022
+    },
+    {
+     "anilist_id": 142838,
+     "character": "キャロル・キャンベル",
+     "format": "TV",
+     "title": "SPY×FAMILY 第2クール",
      "year": 2022
     },
     {
@@ -1183,7 +1183,7 @@
   },
   "va0023": {
    "anilist_id": 106030,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "安済知佳",
    "works": [
     {
@@ -1246,7 +1246,7 @@
   },
   "va0024": {
    "anilist_id": 128650,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "安齋由香里",
    "works": [
     {
@@ -1285,18 +1285,18 @@
      "year": 2018
     },
     {
-     "anilist_id": 101014,
-     "character": "源モモ",
-     "format": "TV",
-     "title": "RELEASE THE SPYCE",
-     "year": 2018
-    },
-    {
      "anilist_id": 157397,
      "character": "稲富ゆゆ",
      "format": "TV",
      "title": "夢見る男子は現実主義者",
      "year": 2023
+    },
+    {
+     "anilist_id": 101014,
+     "character": "源モモ",
+     "format": "TV",
+     "title": "RELEASE THE SPYCE",
+     "year": 2018
     },
     {
      "anilist_id": 129192,
@@ -1309,7 +1309,7 @@
   },
   "va0025": {
    "anilist_id": 95885,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "井口裕香",
    "works": [
     {
@@ -1372,7 +1372,7 @@
   },
   "va0026": {
    "anilist_id": 111453,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "井澤詩織",
    "works": [
     {
@@ -1435,7 +1435,7 @@
   },
   "va0027": {
    "anilist_id": 303856,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石井瑞樹",
    "works": [
     {
@@ -1447,7 +1447,7 @@
     },
     {
      "anilist_id": 153406,
-     "character": "",
+     "character": "Traveller",
      "format": "TV",
      "title": "神之塔 -Tower of God- 第2期",
      "year": 2024
@@ -1463,7 +1463,7 @@
   },
   "va0028": {
    "anilist_id": 115156,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石川界人",
    "works": [
     {
@@ -1526,7 +1526,7 @@
   },
   "va0029": {
    "anilist_id": 118738,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石上静香",
    "works": [
     {
@@ -1589,7 +1589,7 @@
   },
   "va0030": {
    "anilist_id": 121940,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石毛翔弥",
    "works": [
     {
@@ -1601,7 +1601,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Seok-Jin Sin",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -1652,7 +1652,7 @@
   },
   "va0031": {
    "anilist_id": 119200,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石谷春貴",
    "works": [
     {
@@ -1691,6 +1691,13 @@
      "year": 2021
     },
     {
+     "anilist_id": 169580,
+     "character": "前原真樹",
+     "format": "TV",
+     "title": "クラスで２番目に可愛い女の子と友だちになった",
+     "year": 2026
+    },
+    {
      "anilist_id": 116589,
      "character": "ダイヤ・イルマ",
      "format": "TV",
@@ -1703,19 +1710,12 @@
      "format": "TV",
      "title": "BANANA FISH",
      "year": 2018
-    },
-    {
-     "anilist_id": 100182,
-     "character": "ジンク",
-     "format": "TV",
-     "title": "ソードアート・オンライン アリシゼーション",
-     "year": 2018
     }
    ]
   },
   "va0032": {
    "anilist_id": 95017,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石田彰",
    "works": [
     {
@@ -1841,7 +1841,7 @@
   },
   "va0034": {
    "anilist_id": 136188,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石橋陽彩",
    "works": [
     {
@@ -1904,7 +1904,7 @@
   },
   "va0035": {
    "anilist_id": 164145,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "和泉風花",
    "works": [
     {
@@ -1930,7 +1930,7 @@
     },
     {
      "anilist_id": 181443,
-     "character": "",
+     "character": "Su-Ha",
      "format": "TV",
      "title": "DARK MOON　-黒の月: 月の祭壇-",
      "year": 2026
@@ -1967,7 +1967,7 @@
   },
   "va0036": {
    "anilist_id": 95655,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "伊瀬茉莉也",
    "works": [
     {
@@ -2030,7 +2030,7 @@
   },
   "va0038": {
    "anilist_id": 124390,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "市ノ瀬加那",
    "works": [
     {
@@ -2093,7 +2093,7 @@
   },
   "va0039": {
    "anilist_id": 118799,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "伊藤彩沙",
    "works": [
     {
@@ -2156,7 +2156,7 @@
   },
   "va0040": {
    "anilist_id": 122874,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "伊東健人",
    "works": [
     {
@@ -2175,7 +2175,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Ippei Izawa",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -2219,7 +2219,7 @@
   },
   "va0041": {
    "anilist_id": 118581,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "伊藤美来",
    "works": [
     {
@@ -2282,7 +2282,7 @@
   },
   "va0042": {
    "anilist_id": 271036,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "稲垣好",
    "works": [
     {
@@ -2301,7 +2301,7 @@
     },
     {
      "anilist_id": 153406,
-     "character": "",
+     "character": "Xia Xia",
      "format": "TV",
      "title": "神之塔 -Tower of God- 第2期",
      "year": 2024
@@ -2345,7 +2345,7 @@
   },
   "va0043": {
    "anilist_id": 95395,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "稲田徹",
    "works": [
     {
@@ -2408,7 +2408,7 @@
   },
   "va0044": {
    "anilist_id": 95195,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "井上喜久子",
    "works": [
     {
@@ -2471,7 +2471,7 @@
   },
   "va0045": {
    "anilist_id": 129363,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "井上ほの花",
    "works": [
     {
@@ -2524,17 +2524,17 @@
      "year": 2016
     },
     {
-     "anilist_id": 166617,
-     "character": "カティア・カンバネリス",
+     "anilist_id": 207141,
+     "character": "井上",
      "format": "TV",
-     "title": "Fate/strange Fake",
+     "title": "ヤニねこ",
      "year": 2026
     }
    ]
   },
   "va0046": {
    "anilist_id": 95158,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "井上麻里奈",
    "works": [
     {
@@ -2597,7 +2597,7 @@
   },
   "va0047": {
    "anilist_id": 165186,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "猪股慧士",
    "works": [
     {
@@ -2660,7 +2660,7 @@
   },
   "va0048": {
    "anilist_id": 95088,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "入野自由",
    "works": [
     {
@@ -2723,7 +2723,7 @@
   },
   "va0049": {
    "anilist_id": 126658,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "岩田陽葵",
    "works": [
     {
@@ -2786,7 +2786,7 @@
   },
   "va0050": {
    "anilist_id": 121821,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "石見舞菜香",
    "works": [
     {
@@ -2849,7 +2849,7 @@
   },
   "va0051": {
    "anilist_id": 109441,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "上坂すみれ",
    "works": [
     {
@@ -2912,7 +2912,7 @@
   },
   "va0052": {
    "anilist_id": 95116,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "植田佳奈",
    "works": [
     {
@@ -2937,18 +2937,18 @@
      "year": 2011
     },
     {
-     "anilist_id": 20755,
-     "character": "不破優月",
-     "format": "TV",
-     "title": "暗殺教室",
-     "year": 2015
-    },
-    {
      "anilist_id": 21355,
      "character": "アナスタシア・ホーシン",
      "format": "TV",
      "title": "Re:ゼロから始める異世界生活",
      "year": 2016
+    },
+    {
+     "anilist_id": 20755,
+     "character": "不破優月",
+     "format": "TV",
+     "title": "暗殺教室",
+     "year": 2015
     },
     {
      "anilist_id": 97940,
@@ -2975,7 +2975,7 @@
   },
   "va0053": {
    "anilist_id": 125306,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "上田瞳",
    "works": [
     {
@@ -3038,7 +3038,7 @@
   },
   "va0054": {
    "anilist_id": 118602,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "上田麗奈",
    "works": [
     {
@@ -3101,7 +3101,7 @@
   },
   "va0055": {
    "anilist_id": 106660,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鵜澤正太郎",
    "works": [
     {
@@ -3164,7 +3164,7 @@
   },
   "va0056": {
    "anilist_id": 311366,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "薄井友里",
    "works": [
     {
@@ -3178,7 +3178,7 @@
   },
   "va0057": {
    "anilist_id": 103921,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内田彩",
    "works": [
     {
@@ -3241,7 +3241,7 @@
   },
   "va0058": {
    "anilist_id": 162833,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内田修一",
    "works": [
     {
@@ -3304,7 +3304,7 @@
   },
   "va0059": {
    "anilist_id": 95338,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内田直哉",
    "works": [
     {
@@ -3358,7 +3358,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Shigeo Matsumoto",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -3367,7 +3367,7 @@
   },
   "va0060": {
    "anilist_id": 108639,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内田真礼",
    "works": [
     {
@@ -3430,7 +3430,7 @@
   },
   "va0061": {
    "anilist_id": 119617,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内田雄馬",
    "works": [
     {
@@ -3493,7 +3493,7 @@
   },
   "va0062": {
    "anilist_id": 96764,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内山昂輝",
    "works": [
     {
@@ -3556,7 +3556,7 @@
   },
   "va0063": {
    "anilist_id": 106784,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "内山夕実",
    "works": [
     {
@@ -3619,13 +3619,13 @@
   },
   "va0064": {
    "anilist_id": 301513,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "海野水玉",
    "works": []
   },
   "va0065": {
    "anilist_id": 284069,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "梅澤めぐ",
    "works": [
     {
@@ -3674,7 +3674,7 @@
   },
   "va0066": {
    "anilist_id": 118908,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "梅原裕一郎",
    "works": [
     {
@@ -3737,7 +3737,7 @@
   },
   "va0067": {
    "anilist_id": 220465,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "浦和希",
    "works": [
     {
@@ -3800,7 +3800,7 @@
   },
   "va0068": {
    "anilist_id": 102695,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "江口拓也",
    "works": [
     {
@@ -3863,7 +3863,7 @@
   },
   "va0069": {
    "anilist_id": 154693,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "越後屋コースケ",
    "works": [
     {
@@ -3919,7 +3919,7 @@
   },
   "va0070": {
    "anilist_id": 119319,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "榎木淳弥",
    "works": [
     {
@@ -3966,7 +3966,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Byeong-Gu Min",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -3982,7 +3982,7 @@
   },
   "va0071": {
    "anilist_id": 95054,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "遠藤綾",
    "works": [
     {
@@ -4045,7 +4045,7 @@
   },
   "va0072": {
    "anilist_id": 110743,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "逢坂良太",
    "works": [
     {
@@ -4108,7 +4108,7 @@
   },
   "va0073": {
    "anilist_id": 107041,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大久保瑠美",
    "works": [
     {
@@ -4171,7 +4171,7 @@
   },
   "va0074": {
    "anilist_id": 253951,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大鈴功起",
    "works": [
     {
@@ -4220,7 +4220,7 @@
   },
   "va0075": {
    "anilist_id": 117329,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大空直美",
    "works": [
     {
@@ -4283,7 +4283,7 @@
   },
   "va0076": {
    "anilist_id": 95146,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大塚明夫",
    "works": [
     {
@@ -4346,7 +4346,7 @@
   },
   "va0077": {
    "anilist_id": 128426,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大塚剛央",
    "works": [
     {
@@ -4372,7 +4372,7 @@
     },
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Dede Kancho",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -4409,7 +4409,7 @@
   },
   "va0078": {
    "anilist_id": 95337,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大塚芳忠",
    "works": [
     {
@@ -4448,18 +4448,18 @@
      "year": 1995
     },
     {
-     "anilist_id": 1,
-     "character": "シャフト",
-     "format": "TV",
-     "title": "カウボーイビバップ",
-     "year": 1998
-    },
-    {
      "anilist_id": 101280,
      "character": "ハクロウ",
      "format": "TV",
      "title": "転生したらスライムだった件",
      "year": 2018
+    },
+    {
+     "anilist_id": 1,
+     "character": "シャフト",
+     "format": "TV",
+     "title": "カウボーイビバップ",
+     "year": 1998
     },
     {
      "anilist_id": 108465,
@@ -4535,7 +4535,7 @@
   },
   "va0080": {
    "anilist_id": 114884,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大西沙織",
    "works": [
     {
@@ -4598,7 +4598,7 @@
   },
   "va0081": {
    "anilist_id": 167563,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大野智敬",
    "works": [
     {
@@ -4617,7 +4617,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Yun-Tae Jeong",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -4661,12 +4661,12 @@
   },
   "va0082": {
    "anilist_id": 110903,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大橋彩香",
    "works": [
     {
      "anilist_id": 116006,
-     "character": "",
+     "character": "Mi-Ra Yu",
      "format": "TV",
      "title": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
      "year": 2020
@@ -4724,7 +4724,7 @@
   },
   "va0083": {
    "anilist_id": 328470,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大渕野々花",
    "works": [
     {
@@ -4752,7 +4752,7 @@
   },
   "va0084": {
    "anilist_id": 358248,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "大森こころ",
    "works": [
     {
@@ -4780,7 +4780,7 @@
   },
   "va0085": {
    "anilist_id": 127666,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "岡咲美保",
    "works": [
     {
@@ -4843,7 +4843,7 @@
   },
   "va0086": {
    "anilist_id": 206239,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "岡田夢以",
    "works": [
     {
@@ -4878,7 +4878,7 @@
   },
   "va0087": {
    "anilist_id": 95076,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "岡村明美",
    "works": [
     {
@@ -4941,7 +4941,7 @@
   },
   "va0088": {
    "anilist_id": 95270,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "岡本信彦",
    "works": [
     {
@@ -4974,7 +4974,7 @@
     },
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Aguero Agnis Khun",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -5004,7 +5004,7 @@
   },
   "va0089": {
    "anilist_id": 158184,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小笠原仁",
    "works": [
     {
@@ -5023,7 +5023,7 @@
     },
     {
      "anilist_id": 181443,
-     "character": "",
+     "character": "Solon",
      "format": "TV",
      "title": "DARK MOON　-黒の月: 月の祭壇-",
      "year": 2026
@@ -5067,7 +5067,7 @@
   },
   "va0090": {
    "anilist_id": 95177,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "置鮎龍太郎",
    "works": [
     {
@@ -5099,18 +5099,18 @@
      "year": 2014
     },
     {
-     "anilist_id": 20789,
-     "character": "ヘルブラム",
-     "format": "TV",
-     "title": "七つの大罪",
-     "year": 2014
-    },
-    {
      "anilist_id": 269,
      "character": "猿猴川流三郎",
      "format": "TV",
      "title": "BLEACH",
      "year": 2004
+    },
+    {
+     "anilist_id": 20789,
+     "character": "ヘルブラム",
+     "format": "TV",
+     "title": "七つの大罪",
+     "year": 2014
     },
     {
      "anilist_id": 9919,
@@ -5130,7 +5130,7 @@
   },
   "va0091": {
    "anilist_id": 102288,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "興津和幸",
    "works": [
     {
@@ -5256,7 +5256,7 @@
   },
   "va0093": {
    "anilist_id": 105981,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小倉唯",
    "works": [
     {
@@ -5319,7 +5319,7 @@
   },
   "va0094": {
    "anilist_id": 112007,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "尾崎真実",
    "works": [
     {
@@ -5354,7 +5354,7 @@
   },
   "va0095": {
    "anilist_id": 295047,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小鹿なお",
    "works": [
     {
@@ -5382,7 +5382,7 @@
   },
   "va0096": {
    "anilist_id": 119506,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "落合福嗣",
    "works": [
     {
@@ -5445,7 +5445,7 @@
   },
   "va0097": {
    "anilist_id": 95819,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小野賢章",
    "works": [
     {
@@ -5508,7 +5508,7 @@
   },
   "va0098": {
    "anilist_id": 95212,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小野大輔",
    "works": [
     {
@@ -5531,13 +5531,6 @@
      "format": "TV",
      "title": "ジョジョの奇妙な冒険 スターダストクルセイダース",
      "year": 2014
-    },
-    {
-     "anilist_id": 6746,
-     "character": "平和島静雄",
-     "format": "TV",
-     "title": "デュラララ!!",
-     "year": 2010
     },
     {
      "anilist_id": 97940,
@@ -5566,12 +5559,19 @@
      "format": "TV",
      "title": "BLEACH",
      "year": 2004
+    },
+    {
+     "anilist_id": 108465,
+     "character": "フィリップ・ボレアス・グレイラット",
+     "format": "TV",
+     "title": "無職転生 ～異世界行ったら本気だす～",
+     "year": 2021
     }
    ]
   },
   "va0099": {
    "anilist_id": 96154,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小野友樹",
    "works": [
     {
@@ -5634,7 +5634,7 @@
   },
   "va0100": {
    "anilist_id": 121961,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小原好美",
    "works": [
     {
@@ -5697,7 +5697,7 @@
   },
   "va0101": {
    "anilist_id": 95428,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "甲斐田裕子",
    "works": [
     {
@@ -5760,7 +5760,7 @@
   },
   "va0102": {
    "anilist_id": 236528,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "海渡翼",
    "works": [
     {
@@ -5795,7 +5795,7 @@
   },
   "va0103": {
    "anilist_id": 113511,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "加隈亜衣",
    "works": [
     {
@@ -5827,6 +5827,13 @@
      "year": 2007
     },
     {
+     "anilist_id": 178789,
+     "character": "エリス・ボレアス・グレイラット",
+     "format": "TV",
+     "title": "無職転生Ⅲ ～異世界行ったら本気だす～",
+     "year": 2026
+    },
+    {
      "anilist_id": 20464,
      "character": "平間あすか",
      "format": "TV",
@@ -5846,25 +5853,18 @@
      "format": "TV",
      "title": "ジョジョの奇妙な冒険 スターダストクルセイダース",
      "year": 2014
-    },
-    {
-     "anilist_id": 108511,
-     "character": "アルビス",
-     "format": "TV",
-     "title": "転生したらスライムだった件 第2期",
-     "year": 2021
     }
    ]
   },
   "va0104": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "景山梨彩",
    "works": []
   },
   "va0105": {
    "anilist_id": 110877,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "河西健吾",
    "works": [
     {
@@ -5927,12 +5927,12 @@
   },
   "va0106": {
    "anilist_id": 135537,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "笠間淳",
    "works": [
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Minoru Hoshino",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -5990,7 +5990,7 @@
   },
   "va0107": {
    "anilist_id": 175810,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "風間万裕子",
    "works": [
     {
@@ -6002,7 +6002,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Ji-U Seo",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -6053,7 +6053,7 @@
   },
   "va0108": {
    "anilist_id": 95672,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "梶裕貴",
    "works": [
     {
@@ -6116,7 +6116,7 @@
   },
   "va0109": {
    "anilist_id": 123286,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "梶原岳人",
    "works": [
     {
@@ -6179,7 +6179,7 @@
   },
   "va0110": {
    "anilist_id": 314073,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "春日さくら",
    "works": [
     {
@@ -6221,7 +6221,7 @@
   },
   "va0111": {
    "anilist_id": 95801,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "加瀬康之",
    "works": [
     {
@@ -6284,7 +6284,7 @@
   },
   "va0112": {
    "anilist_id": 95052,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "加藤英美里",
    "works": [
     {
@@ -6347,7 +6347,7 @@
   },
   "va0113": {
    "anilist_id": 145234,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "加藤渉",
    "works": [
     {
@@ -6410,7 +6410,7 @@
   },
   "va0114": {
    "anilist_id": 238290,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "角倉英里子",
    "works": [
     {
@@ -6452,7 +6452,7 @@
   },
   "va0115": {
    "anilist_id": 95029,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "かないみか",
    "works": [
     {
@@ -6515,7 +6515,7 @@
   },
   "va0116": {
    "anilist_id": 104816,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "金光宣明",
    "works": [
     {
@@ -6578,7 +6578,7 @@
   },
   "va0117": {
    "anilist_id": 103555,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "金元寿子",
    "works": [
     {
@@ -6631,17 +6631,17 @@
      "year": 2021
     },
     {
-     "anilist_id": 20789,
-     "character": "ベロニカ・リオネス",
+     "anilist_id": 269,
+     "character": "九条望実",
      "format": "TV",
-     "title": "七つの大罪",
-     "year": 2014
+     "title": "BLEACH",
+     "year": 2004
     }
    ]
   },
   "va0118": {
    "anilist_id": 137985,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "狩野翔",
    "works": [
     {
@@ -6690,7 +6690,7 @@
   },
   "va0119": {
    "anilist_id": 121486,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佳穂成美",
    "works": [
     {
@@ -6739,7 +6739,7 @@
   },
   "va0120": {
    "anilist_id": 118498,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "上村祐翔",
    "works": [
     {
@@ -6786,7 +6786,7 @@
     },
     {
      "anilist_id": 21827,
-     "character": "レオン・ステファノティス",
+     "character": "リオン・ステファノティス",
      "format": "TV",
      "title": "ヴァイオレット・エヴァーガーデン",
      "year": 2018
@@ -6802,7 +6802,7 @@
   },
   "va0121": {
    "anilist_id": 95118,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "神谷浩史",
    "works": [
     {
@@ -6865,7 +6865,7 @@
   },
   "va0122": {
    "anilist_id": 103163,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "上山竜治",
    "works": [
     {
@@ -6886,7 +6886,7 @@
   },
   "va0123": {
    "anilist_id": 105765,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "茅野愛衣",
    "works": [
     {
@@ -6949,7 +6949,7 @@
   },
   "va0124": {
    "anilist_id": 151445,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "川井田夏海",
    "works": [
     {
@@ -6974,18 +6974,18 @@
      "year": 2023
     },
     {
-     "anilist_id": 114232,
-     "character": "結城あさみ",
-     "format": "TV",
-     "title": "ひげを剃る。そして女子高生を拾う。",
-     "year": 2021
-    },
-    {
      "anilist_id": 180812,
      "character": "シルク",
      "format": "TV",
      "title": "Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。",
      "year": 2025
+    },
+    {
+     "anilist_id": 114232,
+     "character": "結城あさみ",
+     "format": "TV",
+     "title": "ひげを剃る。そして女子高生を拾う。",
+     "year": 2021
     },
     {
      "anilist_id": 177689,
@@ -7012,7 +7012,7 @@
   },
   "va0125": {
    "anilist_id": 227955,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "川口莉奈",
    "works": [
     {
@@ -7075,7 +7075,7 @@
   },
   "va0126": {
    "anilist_id": 180532,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "川島零士",
    "works": [
     {
@@ -7138,7 +7138,7 @@
   },
   "va0127": {
    "anilist_id": 95013,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "川澄綾子",
    "works": [
     {
@@ -7201,7 +7201,7 @@
   },
   "va0128": {
    "anilist_id": 127542,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "河瀬茉希",
    "works": [
     {
@@ -7247,24 +7247,24 @@
      "year": 2022
     },
     {
-     "anilist_id": 143270,
-     "character": "春川フキ",
-     "format": "TV",
-     "title": "リコリス・リコイル",
-     "year": 2022
-    },
-    {
      "anilist_id": 162804,
      "character": "更科茅咲",
      "format": "TV",
      "title": "時々ボソッとロシア語でデレる隣のアーリャさん",
      "year": 2024
+    },
+    {
+     "anilist_id": 143270,
+     "character": "春川フキ",
+     "format": "TV",
+     "title": "リコリス・リコイル",
+     "year": 2022
     }
    ]
   },
   "va0129": {
    "anilist_id": 133568,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木内太郎",
    "works": [
     {
@@ -7290,7 +7290,7 @@
     },
     {
      "anilist_id": 116006,
-     "character": "",
+     "character": "Gi-Ju Moon",
      "format": "TV",
      "title": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
      "year": 2020
@@ -7327,7 +7327,7 @@
   },
   "va0130": {
    "anilist_id": 95174,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木内秀信",
    "works": [
     {
@@ -7390,7 +7390,7 @@
   },
   "va0131": {
    "anilist_id": 96172,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "菊池こころ",
    "works": [
     {
@@ -7453,7 +7453,7 @@
   },
   "va0132": {
    "anilist_id": 95375,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "菊地美香",
    "works": [
     {
@@ -7516,7 +7516,7 @@
   },
   "va0133": {
    "anilist_id": 95413,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "喜多村英梨",
    "works": [
     {
@@ -7579,7 +7579,7 @@
   },
   "va0134": {
    "anilist_id": 119722,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鬼頭明里",
    "works": [
     {
@@ -7642,7 +7642,7 @@
   },
   "va0135": {
    "anilist_id": 119822,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木野日菜",
    "works": [
     {
@@ -7705,13 +7705,13 @@
   },
   "va0136": {
    "anilist_id": 410427,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木村颯",
    "works": []
   },
   "va0137": {
    "anilist_id": 335875,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木村太飛",
    "works": [
     {
@@ -7758,7 +7758,7 @@
     },
     {
      "anilist_id": 181443,
-     "character": "",
+     "character": "Khan",
      "format": "TV",
      "title": "DARK MOON　-黒の月: 月の祭壇-",
      "year": 2026
@@ -7767,7 +7767,7 @@
   },
   "va0138": {
    "anilist_id": 120160,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木村隼人",
    "works": [
     {
@@ -7788,7 +7788,7 @@
   },
   "va0139": {
    "anilist_id": 96762,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木村良平",
    "works": [
     {
@@ -7851,7 +7851,7 @@
   },
   "va0140": {
    "anilist_id": 95296,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "桐本拓哉",
    "works": [
     {
@@ -7914,7 +7914,7 @@
   },
   "va0141": {
    "anilist_id": 95330,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "銀河万丈",
    "works": [
     {
@@ -7940,7 +7940,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Geon-Hui Go",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -7977,7 +7977,7 @@
   },
   "va0142": {
    "anilist_id": 95008,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "釘宮理恵",
    "works": [
     {
@@ -8040,12 +8040,12 @@
   },
   "va0143": {
    "anilist_id": 168155,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "草野太一",
    "works": [
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Leo Clocker",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -8103,7 +8103,7 @@
   },
   "va0144": {
    "anilist_id": 95893,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "楠大典",
    "works": [
     {
@@ -8166,7 +8166,7 @@
   },
   "va0145": {
    "anilist_id": 106641,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "久野美咲",
    "works": [
     {
@@ -8229,7 +8229,7 @@
   },
   "va0146": {
    "anilist_id": 119204,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "久保田未夢",
    "works": [
     {
@@ -8292,7 +8292,7 @@
   },
   "va0147": {
    "anilist_id": 112209,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "久保ユリカ",
    "works": [
     {
@@ -8355,12 +8355,12 @@
   },
   "va0148": {
    "anilist_id": 124759,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "熊谷健太郎",
    "works": [
     {
      "anilist_id": 116006,
-     "character": "",
+     "character": "Dae-Wi Han",
      "format": "TV",
      "title": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
      "year": 2020
@@ -8418,7 +8418,7 @@
   },
   "va0149": {
    "anilist_id": 259670,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "熊谷俊輝",
    "works": [
     {
@@ -8481,13 +8481,13 @@
   },
   "va0150": {
    "anilist_id": 385765,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "熊崎愛",
    "works": []
   },
   "va0151": {
    "anilist_id": 224605,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "倉持若菜",
    "works": [
     {
@@ -8550,7 +8550,7 @@
   },
   "va0152": {
    "anilist_id": 106661,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "黒沢ともよ",
    "works": [
     {
@@ -8613,7 +8613,7 @@
   },
   "va0153": {
    "anilist_id": 95057,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "桑島法子",
    "works": [
     {
@@ -8676,7 +8676,7 @@
   },
   "va0154": {
    "anilist_id": 129325,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小市眞琴",
    "works": [
     {
@@ -8739,13 +8739,13 @@
   },
   "va0155": {
    "anilist_id": 406835,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "向坂淳",
    "works": []
   },
   "va0156": {
    "anilist_id": 128640,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "河野ひより",
    "works": [
     {
@@ -8808,7 +8808,7 @@
   },
   "va0157": {
    "anilist_id": 119383,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高野麻里佳",
    "works": [
     {
@@ -8871,7 +8871,7 @@
   },
   "va0158": {
    "anilist_id": 123268,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "古賀葵",
    "works": [
     {
@@ -8934,7 +8934,7 @@
   },
   "va0159": {
    "anilist_id": 95070,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小清水亜美",
    "works": [
     {
@@ -8997,13 +8997,13 @@
   },
   "va0160": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木立萌子",
    "works": []
   },
   "va0161": {
    "anilist_id": 101634,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "寿美菜子",
    "works": [
     {
@@ -9066,7 +9066,7 @@
   },
   "va0162": {
    "anilist_id": 95020,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小西克幸",
    "works": [
     {
@@ -9119,17 +9119,17 @@
      "year": 2014
     },
     {
-     "anilist_id": 20789,
-     "character": "ヘンドリクセン",
+     "anilist_id": 269,
+     "character": "檜佐木修兵",
      "format": "TV",
-     "title": "七つの大罪",
-     "year": 2014
+     "title": "BLEACH",
+     "year": 2004
     }
    ]
   },
   "va0163": {
    "anilist_id": 133507,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小林千晃",
    "works": [
     {
@@ -9192,7 +9192,7 @@
   },
   "va0164": {
    "anilist_id": 124703,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小林親弘",
    "works": [
     {
@@ -9239,7 +9239,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Iron",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -9255,7 +9255,7 @@
   },
   "va0165": {
    "anilist_id": 95034,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小林ゆう",
    "works": [
     {
@@ -9273,18 +9273,18 @@
      "year": 1999
     },
     {
-     "anilist_id": 9253,
-     "character": "漆原るか",
-     "format": "TV",
-     "title": "シュタインズ・ゲート",
-     "year": 2011
-    },
-    {
      "anilist_id": 97940,
      "character": "シャーロット・ローズレイ",
      "format": "TV",
      "title": "ブラッククローバー",
      "year": 2017
+    },
+    {
+     "anilist_id": 9253,
+     "character": "漆原るか",
+     "format": "TV",
+     "title": "シュタインズ・ゲート",
+     "year": 2011
     },
     {
      "anilist_id": 269,
@@ -9318,7 +9318,7 @@
   },
   "va0166": {
    "anilist_id": 118407,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小林裕介",
    "works": [
     {
@@ -9364,24 +9364,24 @@
      "year": 2015
     },
     {
+     "anilist_id": 163134,
+     "character": "ナツキ・スバル",
+     "format": "TV",
+     "title": "Re:ゼロから始める異世界生活 3rd season",
+     "year": 2024
+    },
+    {
      "anilist_id": 108465,
      "character": "ロイン・ミグルディア",
      "format": "TV",
      "title": "無職転生 ～異世界行ったら本気だす～",
      "year": 2021
-    },
-    {
-     "anilist_id": 101338,
-     "character": "峯岸棯樹",
-     "format": "TV",
-     "title": "モブサイコ100 II",
-     "year": 2019
     }
    ]
   },
   "va0167": {
    "anilist_id": 342762,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "木花藍",
    "works": [
     {
@@ -9402,7 +9402,7 @@
   },
   "va0168": {
    "anilist_id": 126934,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "駒田航",
    "works": [
     {
@@ -9465,7 +9465,7 @@
   },
   "va0169": {
    "anilist_id": 105071,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小松未可子",
    "works": [
     {
@@ -9528,13 +9528,13 @@
   },
   "va0170": {
    "anilist_id": 404432,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小宮山あかり",
    "works": []
   },
   "va0171": {
    "anilist_id": 95113,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "小山力也",
    "works": [
     {
@@ -9580,24 +9580,24 @@
      "year": 2017
     },
     {
-     "anilist_id": 20789,
-     "character": "ザラトラス",
-     "format": "TV",
-     "title": "七つの大罪",
-     "year": 2014
-    },
-    {
      "anilist_id": 269,
      "character": "コヨーテ・スターク",
      "format": "TV",
      "title": "BLEACH",
      "year": 2004
+    },
+    {
+     "anilist_id": 20789,
+     "character": "ザラトラス",
+     "format": "TV",
+     "title": "七つの大罪",
+     "year": 2014
     }
    ]
   },
   "va0172": {
    "anilist_id": 124747,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "近藤玲奈",
    "works": [
     {
@@ -9660,7 +9660,7 @@
   },
   "va0173": {
    "anilist_id": 106158,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "後藤ヒロキ",
    "works": [
     {
@@ -9723,7 +9723,7 @@
   },
   "va0174": {
    "anilist_id": 95197,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "斎賀みつき",
    "works": [
     {
@@ -9776,17 +9776,17 @@
      "year": 2021
     },
     {
-     "anilist_id": 121,
-     "character": "マリア・ロス",
+     "anilist_id": 178025,
+     "character": "タムジー・ケインズ",
      "format": "TV",
-     "title": "鋼の錬金術師",
-     "year": 2003
+     "title": "ガチアクタ",
+     "year": 2025
     }
    ]
   },
   "va0175": {
    "anilist_id": 298054,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "斉藤明日美",
    "works": [
     {
@@ -9807,7 +9807,7 @@
   },
   "va0176": {
    "anilist_id": 95294,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "斉藤貴美子",
    "works": [
     {
@@ -9870,7 +9870,7 @@
   },
   "va0177": {
    "anilist_id": 113227,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "斉藤壮馬",
    "works": [
     {
@@ -9933,7 +9933,7 @@
   },
   "va0178": {
    "anilist_id": 139844,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐伯伊織",
    "works": [
     {
@@ -9996,7 +9996,7 @@
   },
   "va0179": {
    "anilist_id": 388147,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "八乙女光",
    "works": [
     {
@@ -10010,12 +10010,12 @@
   },
   "va0180": {
    "anilist_id": 119832,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "酒井広大",
    "works": [
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Kon",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -10073,7 +10073,7 @@
   },
   "va0181": {
    "anilist_id": 216701,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "榊原優希",
    "works": [
     {
@@ -10136,7 +10136,7 @@
   },
   "va0182": {
    "anilist_id": 96145,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "坂口候一",
    "works": [
     {
@@ -10199,7 +10199,7 @@
   },
   "va0183": {
    "anilist_id": 158510,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "坂田将吾",
    "works": [
     {
@@ -10217,18 +10217,18 @@
      "year": 2019
     },
     {
-     "anilist_id": 131681,
-     "character": "スルマ",
-     "format": "TV",
-     "title": "進撃の巨人 The Final Season Part 2",
-     "year": 2022
-    },
-    {
      "anilist_id": 184951,
      "character": "谷悠介",
      "format": "TV",
      "title": "正反対な君と僕",
      "year": 2026
+    },
+    {
+     "anilist_id": 131681,
+     "character": "スルマ",
+     "format": "TV",
+     "title": "進撃の巨人 The Final Season Part 2",
+     "year": 2022
     },
     {
      "anilist_id": 137908,
@@ -10262,7 +10262,7 @@
   },
   "va0184": {
    "anilist_id": 105660,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "酒巻光宏",
    "works": [
     {
@@ -10325,12 +10325,12 @@
   },
   "va0185": {
    "anilist_id": 151336,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "坂泰斗",
    "works": [
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Jin-U Seong",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -10388,7 +10388,7 @@
   },
   "va0186": {
    "anilist_id": 344275,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "咲川ひなの",
    "works": [
     {
@@ -10402,7 +10402,7 @@
   },
   "va0187": {
    "anilist_id": 272715,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐久間大介",
    "works": [
     {
@@ -10451,7 +10451,7 @@
   },
   "va0188": {
    "anilist_id": 96111,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐久間レイ",
    "works": [
     {
@@ -10514,7 +10514,7 @@
   },
   "va0189": {
    "anilist_id": 106622,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐倉綾音",
    "works": [
     {
@@ -10577,7 +10577,7 @@
   },
   "va0190": {
    "anilist_id": 95079,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "櫻井孝宏",
    "works": [
     {
@@ -10640,13 +10640,13 @@
   },
   "va0191": {
    "anilist_id": 403895,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "櫻井尚輝",
    "works": []
   },
   "va0192": {
    "anilist_id": 121050,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "咲々木瞳",
    "works": [
     {
@@ -10709,7 +10709,7 @@
   },
   "va0193": {
    "anilist_id": 174720,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐々木祐介",
    "works": [
     {
@@ -10772,7 +10772,7 @@
   },
   "va0194": {
    "anilist_id": 122233,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐々木李子",
    "works": [
     {
@@ -10835,13 +10835,13 @@
   },
   "va0195": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "笹翼",
    "works": []
   },
   "va0196": {
    "anilist_id": 127725,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "篠原侑",
    "works": [
     {
@@ -10904,7 +10904,7 @@
   },
   "va0197": {
    "anilist_id": 141083,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐藤元",
    "works": [
     {
@@ -10936,18 +10936,18 @@
      "year": 2021
     },
     {
-     "anilist_id": 97668,
-     "character": "ゲンジ",
-     "format": "TV",
-     "title": "ワンパンマン 2",
-     "year": 2019
-    },
-    {
      "anilist_id": 101280,
      "character": "ゲイル・ギブスン",
      "format": "TV",
      "title": "転生したらスライムだった件",
      "year": 2018
+    },
+    {
+     "anilist_id": 97668,
+     "character": "ゲンジ",
+     "format": "TV",
+     "title": "ワンパンマン 2",
+     "year": 2019
     },
     {
      "anilist_id": 143653,
@@ -10958,7 +10958,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Min-Sung Lee",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -10967,7 +10967,7 @@
   },
   "va0198": {
    "anilist_id": 124688,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐藤日向",
    "works": [
     {
@@ -11014,7 +11014,7 @@
     },
     {
      "anilist_id": 152184,
-     "character": "",
+     "character": "Su-Jin Kang",
      "format": "ONA",
      "title": "여신강림",
      "year": 2024
@@ -11030,7 +11030,7 @@
   },
   "va0199": {
    "anilist_id": 108801,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "佐藤みゆ希",
    "works": [
     {
@@ -11093,7 +11093,7 @@
   },
   "va0200": {
    "anilist_id": 95099,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "沢城みゆき",
    "works": [
     {
@@ -11156,7 +11156,7 @@
   },
   "va0201": {
    "anilist_id": 288078,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "澤田姫",
    "works": [
     {
@@ -11168,7 +11168,7 @@
     },
     {
      "anilist_id": 170113,
-     "character": "ティナ ハワード",
+     "character": "ティナ・ハワード",
      "format": "ONA",
      "title": "公女殿下の家庭教師",
      "year": 2025
@@ -11184,7 +11184,7 @@
   },
   "va0202": {
    "anilist_id": 105989,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "島﨑信長",
    "works": [
     {
@@ -11247,7 +11247,7 @@
   },
   "va0203": {
    "anilist_id": 168957,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "島田愛野",
    "works": [
     {
@@ -11310,7 +11310,7 @@
   },
   "va0204": {
    "anilist_id": 126579,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "島袋美由利",
    "works": [
     {
@@ -11349,13 +11349,6 @@
      "year": 2021
     },
     {
-     "anilist_id": 100483,
-     "character": "湯ノ花幽奈",
-     "format": "TV",
-     "title": "ゆらぎ荘の幽奈さん",
-     "year": 2018
-    },
-    {
      "anilist_id": 130003,
      "character": "ひとりのファン2号",
      "format": "TV",
@@ -11368,12 +11361,19 @@
      "format": "TV",
      "title": "ヴァニタスの手記",
      "year": 2021
+    },
+    {
+     "anilist_id": 105228,
+     "character": "命を与える魔法使い",
+     "format": "TV",
+     "title": "ドロヘドロ",
+     "year": 2020
     }
    ]
   },
   "va0205": {
    "anilist_id": 95425,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "島本須美",
    "works": [
     {
@@ -11436,7 +11436,7 @@
   },
   "va0206": {
    "anilist_id": 95356,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "下野紘",
    "works": [
     {
@@ -11499,7 +11499,7 @@
   },
   "va0207": {
    "anilist_id": 153582,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "首藤志奈",
    "works": [
     {
@@ -11562,13 +11562,13 @@
   },
   "va0208": {
    "anilist_id": 362719,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "庄子真央",
    "works": []
   },
   "va0209": {
    "anilist_id": 203133,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "白石兼斗",
    "works": [
     {
@@ -11603,7 +11603,7 @@
   },
   "va0210": {
    "anilist_id": 112629,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "白石晴香",
    "works": [
     {
@@ -11621,13 +11621,6 @@
      "year": 2018
     },
     {
-     "anilist_id": 104464,
-     "character": "日向葵",
-     "format": "TV",
-     "title": "俺を好きなのはお前だけかよ",
-     "year": 2019
-    },
-    {
      "anilist_id": 99699,
      "character": "アシㇼパ",
      "format": "TV",
@@ -11635,8 +11628,15 @@
      "year": 2018
     },
     {
+     "anilist_id": 104464,
+     "character": "日向葵",
+     "format": "TV",
+     "title": "俺を好きなのはお前だけかよ",
+     "year": 2019
+    },
+    {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Laura Walker",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -11666,7 +11666,7 @@
   },
   "va0211": {
    "anilist_id": 114641,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "白井悠介",
    "works": [
     {
@@ -11729,7 +11729,7 @@
   },
   "va0212": {
    "anilist_id": 205010,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "白砂沙帆",
    "works": [
     {
@@ -11792,7 +11792,7 @@
   },
   "va0213": {
    "anilist_id": 357120,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "白浜灯奈乃",
    "works": [
     {
@@ -11813,7 +11813,7 @@
   },
   "va0214": {
    "anilist_id": 95594,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "真堂圭",
    "works": [
     {
@@ -11869,7 +11869,7 @@
   },
   "va0215": {
    "anilist_id": 294426,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "新福桜",
    "works": [
     {
@@ -11904,13 +11904,13 @@
   },
   "va0216": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "ジェーニャ",
    "works": []
   },
   "va0217": {
    "anilist_id": 95002,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "杉田智和",
    "works": [
     {
@@ -11973,7 +11973,7 @@
   },
   "va0218": {
    "anilist_id": 95016,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "杉山紀彰",
    "works": [
     {
@@ -12036,7 +12036,7 @@
   },
   "va0219": {
    "anilist_id": 125475,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "杉山里穂",
    "works": [
     {
@@ -12055,7 +12055,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Esil Radiru",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -12099,7 +12099,7 @@
   },
   "va0220": {
    "anilist_id": 114834,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "洲崎綾",
    "works": [
     {
@@ -12162,7 +12162,7 @@
   },
   "va0221": {
    "anilist_id": 119438,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴木愛奈",
    "works": [
     {
@@ -12225,7 +12225,7 @@
   },
   "va0222": {
    "anilist_id": 95735,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴木達央",
    "works": [
     {
@@ -12288,7 +12288,7 @@
   },
   "va0223": {
    "anilist_id": 120134,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴木みのり",
    "works": [
     {
@@ -12351,7 +12351,7 @@
   },
   "va0224": {
    "anilist_id": 123450,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴木崚汰",
    "works": [
     {
@@ -12414,7 +12414,7 @@
   },
   "va0225": {
    "anilist_id": 101504,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴木れい子",
    "works": [
     {
@@ -12477,7 +12477,7 @@
   },
   "va0226": {
    "anilist_id": 126963,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴代紗弓",
    "works": [
     {
@@ -12540,7 +12540,7 @@
   },
   "va0227": {
    "anilist_id": 95005,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鈴村健一",
    "works": [
     {
@@ -12603,7 +12603,7 @@
   },
   "va0228": {
    "anilist_id": 95095,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "諏訪部順一",
    "works": [
     {
@@ -12666,7 +12666,7 @@
   },
   "va0229": {
    "anilist_id": 380421,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "瀬川美沙",
    "works": [
     {
@@ -12680,7 +12680,7 @@
   },
   "va0230": {
    "anilist_id": 95129,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "関俊彦",
    "works": [
     {
@@ -12743,7 +12743,7 @@
   },
   "va0231": {
    "anilist_id": 95001,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "関智一",
    "works": [
     {
@@ -12806,7 +12806,7 @@
   },
   "va0232": {
    "anilist_id": 119155,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "関根明良",
    "works": [
     {
@@ -12825,7 +12825,7 @@
     },
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Anaak Jahad",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -12869,7 +12869,7 @@
   },
   "va0233": {
    "anilist_id": 191744,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "関根瞳",
    "works": [
     {
@@ -12932,7 +12932,7 @@
   },
   "va0234": {
    "anilist_id": 106787,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "瀬戸麻沙美",
    "works": [
     {
@@ -12995,7 +12995,7 @@
   },
   "va0235": {
    "anilist_id": 298582,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "瀬戸桃子",
    "works": [
     {
@@ -13051,7 +13051,7 @@
   },
   "va0236": {
    "anilist_id": 116515,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "芹澤優",
    "works": [
     {
@@ -13114,7 +13114,7 @@
   },
   "va0237": {
    "anilist_id": 119616,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "千本木彩花",
    "works": [
     {
@@ -13177,7 +13177,7 @@
   },
   "va0238": {
    "anilist_id": 95602,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "園崎未恵",
    "works": [
     {
@@ -13240,7 +13240,7 @@
   },
   "va0239": {
    "anilist_id": 132283,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高尾奏音",
    "works": [
     {
@@ -13303,7 +13303,7 @@
   },
   "va0240": {
    "anilist_id": 95823,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高垣彩陽",
    "works": [
     {
@@ -13342,18 +13342,18 @@
      "year": 2015
     },
     {
-     "anilist_id": 6746,
-     "character": "狩沢絵理華",
-     "format": "TV",
-     "title": "デュラララ!!",
-     "year": 2010
-    },
-    {
      "anilist_id": 20799,
      "character": "マライア",
      "format": "TV",
      "title": "ジョジョの奇妙な冒険 スターダストクルセイダース エジプト編",
      "year": 2015
+    },
+    {
+     "anilist_id": 6746,
+     "character": "狩沢絵理華",
+     "format": "TV",
+     "title": "デュラララ!!",
+     "year": 2010
     },
     {
      "anilist_id": 99539,
@@ -13366,7 +13366,7 @@
   },
   "va0241": {
    "anilist_id": 95133,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高木渉",
    "works": [
     {
@@ -13429,7 +13429,7 @@
   },
   "va0242": {
    "anilist_id": 110477,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高梨謙吾",
    "works": [
     {
@@ -13475,24 +13475,24 @@
      "year": 2013
     },
     {
-     "anilist_id": 100085,
-     "character": "天羽陽翔",
-     "format": "TV",
-     "title": "七星のスバル",
-     "year": 2018
-    },
-    {
      "anilist_id": 137908,
      "character": "龍泉一樹",
      "format": "TV",
      "title": "治癒魔法の間違った使い方",
      "year": 2024
+    },
+    {
+     "anilist_id": 100085,
+     "character": "天羽陽翔",
+     "format": "TV",
+     "title": "七星のスバル",
+     "year": 2018
     }
    ]
   },
   "va0243": {
    "anilist_id": 362375,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高野大河",
    "works": [
     {
@@ -13506,7 +13506,7 @@
   },
   "va0244": {
    "anilist_id": 95584,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "たかはし智秋",
    "works": [
     {
@@ -13569,7 +13569,7 @@
   },
   "va0245": {
    "anilist_id": 117003,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "髙橋ミナミ",
    "works": [
     {
@@ -13622,17 +13622,17 @@
      "year": 2015
     },
     {
-     "anilist_id": 21776,
-     "character": "ケツァルコアトル",
+     "anilist_id": 99578,
+     "character": "二藤尚哉",
      "format": "TV",
-     "title": "小林さんちのメイドラゴン",
-     "year": 2017
+     "title": "ヲタクに恋は難しい",
+     "year": 2018
     }
    ]
   },
   "va0246": {
    "anilist_id": 119331,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高橋李依",
    "works": [
     {
@@ -13695,7 +13695,7 @@
   },
   "va0247": {
    "anilist_id": 122320,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高柳知葉",
    "works": [
     {
@@ -13758,13 +13758,13 @@
   },
   "va0248": {
    "anilist_id": 403290,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高山俊太朗",
    "works": []
   },
   "va0249": {
    "anilist_id": 95024,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "高山みなみ",
    "works": [
     {
@@ -13827,7 +13827,7 @@
   },
   "va0250": {
    "anilist_id": 117419,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "竹内栄治",
    "works": [
     {
@@ -13890,7 +13890,7 @@
   },
   "va0251": {
    "anilist_id": 119185,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "武内駿輔",
    "works": [
     {
@@ -13953,7 +13953,7 @@
   },
   "va0252": {
    "anilist_id": 101996,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "竹達彩奈",
    "works": [
     {
@@ -14016,19 +14016,19 @@
   },
   "va0253": {
    "anilist_id": 410886,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "武部海玲",
    "works": []
   },
   "va0254": {
    "anilist_id": null,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田尻浩章",
    "works": []
   },
   "va0255": {
    "anilist_id": 113451,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "多田このみ",
    "works": [
     {
@@ -14091,7 +14091,7 @@
   },
   "va0256": {
    "anilist_id": 337852,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "橘杏咲",
    "works": [
     {
@@ -14154,7 +14154,7 @@
   },
   "va0257": {
    "anilist_id": 95792,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "立花慎之介",
    "works": [
     {
@@ -14217,12 +14217,12 @@
   },
   "va0258": {
    "anilist_id": 137436,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "橘龍丸",
    "works": [
     {
      "anilist_id": 116006,
-     "character": "",
+     "character": "Mo-Ri Jin",
      "format": "TV",
      "title": "THE GOD OF HIGH SCHOOL ゴッド・オブ・ハイスクール",
      "year": 2020
@@ -14249,17 +14249,17 @@
      "year": 2024
     },
     {
-     "anilist_id": 128705,
-     "character": "歌島",
-     "format": "ONA",
-     "title": "ブルーピリオド",
-     "year": 2021
-    },
-    {
      "anilist_id": 103632,
      "character": "ダラド",
      "format": "TV",
      "title": "蜘蛛ですが、なにか？",
+     "year": 2021
+    },
+    {
+     "anilist_id": 128705,
+     "character": "歌島",
+     "format": "ONA",
+     "title": "ブルーピリオド",
      "year": 2021
     },
     {
@@ -14280,7 +14280,7 @@
   },
   "va0259": {
    "anilist_id": 377812,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "橘めい",
    "works": [
     {
@@ -14322,7 +14322,7 @@
   },
   "va0260": {
    "anilist_id": 112297,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田所あずさ",
    "works": [
     {
@@ -14385,7 +14385,7 @@
   },
   "va0261": {
    "anilist_id": 128613,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田所陽向",
    "works": [
     {
@@ -14448,7 +14448,7 @@
   },
   "va0262": {
    "anilist_id": 118473,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田中美海",
    "works": [
     {
@@ -14574,13 +14574,13 @@
   },
   "va0264": {
    "anilist_id": 406136,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "谷川誠",
    "works": []
   },
   "va0265": {
    "anilist_id": 147723,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "谷口夢奈",
    "works": [
     {
@@ -14643,7 +14643,7 @@
   },
   "va0266": {
    "anilist_id": 95196,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "谷山紀章",
    "works": [
     {
@@ -14706,7 +14706,7 @@
   },
   "va0267": {
    "anilist_id": 112215,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "種﨑敦美",
    "works": [
     {
@@ -14769,7 +14769,7 @@
   },
   "va0268": {
    "anilist_id": 107666,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田野アサミ",
    "works": [
     {
@@ -14832,7 +14832,7 @@
   },
   "va0269": {
    "anilist_id": 153100,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "玉城仁菜",
    "works": [
     {
@@ -14888,7 +14888,7 @@
   },
   "va0270": {
    "anilist_id": 365458,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "玉木宏",
    "works": [
     {
@@ -14902,7 +14902,7 @@
   },
   "va0271": {
    "anilist_id": 103639,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田丸篤志",
    "works": [
     {
@@ -14965,7 +14965,7 @@
   },
   "va0272": {
    "anilist_id": 105013,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田村睦心",
    "works": [
     {
@@ -15028,7 +15028,7 @@
   },
   "va0273": {
    "anilist_id": 95027,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "田村ゆかり",
    "works": [
     {
@@ -15091,7 +15091,7 @@
   },
   "va0274": {
    "anilist_id": 302497,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "近貞月乃",
    "works": [
     {
@@ -15110,7 +15110,7 @@
     },
     {
      "anilist_id": 151847,
-     "character": "",
+     "character": "Rosemary McMillan",
      "format": "TV",
      "title": "彼女が公爵邸に行った理由",
      "year": 2023
@@ -15140,7 +15140,7 @@
   },
   "va0275": {
    "anilist_id": 119672,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "千葉翔也",
    "works": [
     {
@@ -15203,7 +15203,7 @@
   },
   "va0276": {
    "anilist_id": 95097,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "鳥海浩輔",
    "works": [
     {
@@ -15266,7 +15266,7 @@
   },
   "va0277": {
    "anilist_id": 95898,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "チョー",
    "works": [
     {
@@ -15298,18 +15298,18 @@
      "year": 2017
     },
     {
-     "anilist_id": 20789,
-     "character": "ゴルギウス",
-     "format": "TV",
-     "title": "七つの大罪",
-     "year": 2014
-    },
-    {
      "anilist_id": 269,
      "character": "荒巻真木造",
      "format": "TV",
      "title": "BLEACH",
      "year": 2004
+    },
+    {
+     "anilist_id": 20789,
+     "character": "ゴルギウス",
+     "format": "TV",
+     "title": "七つの大罪",
+     "year": 2014
     },
     {
      "anilist_id": 21202,
@@ -15329,7 +15329,7 @@
   },
   "va0278": {
    "anilist_id": 280420,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "月城日花",
    "works": [
     {
@@ -15371,7 +15371,7 @@
   },
   "va0279": {
    "anilist_id": 95800,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "辻親八",
    "works": [
     {
@@ -15434,7 +15434,7 @@
   },
   "va0280": {
    "anilist_id": 95591,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "津田健次郎",
    "works": [
     {
@@ -15497,7 +15497,7 @@
   },
   "va0281": {
    "anilist_id": 106492,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "津田美波",
    "works": [
     {
@@ -15515,18 +15515,18 @@
      "year": 2018
     },
     {
-     "anilist_id": 97907,
-     "character": "リザ",
-     "format": "TV",
-     "title": "デスマーチからはじまる異世界狂想曲",
-     "year": 2018
-    },
-    {
      "anilist_id": 177937,
      "character": "ロイド・フォージャー",
      "format": "TV",
      "title": "SPY×FAMILY Season 3",
      "year": 2025
+    },
+    {
+     "anilist_id": 97907,
+     "character": "リザ",
+     "format": "TV",
+     "title": "デスマーチからはじまる異世界狂想曲",
+     "year": 2018
     },
     {
      "anilist_id": 112649,
@@ -15560,7 +15560,7 @@
   },
   "va0282": {
    "anilist_id": 127804,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "土田玲央",
    "works": [
     {
@@ -15623,7 +15623,7 @@
   },
   "va0283": {
    "anilist_id": 121823,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "土屋神葉",
    "works": [
     {
@@ -15686,7 +15686,7 @@
   },
   "va0284": {
    "anilist_id": 137054,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "紡木吏佐",
    "works": [
     {
@@ -15749,7 +15749,7 @@
   },
   "va0285": {
    "anilist_id": 292760,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "寺澤百花",
    "works": [
     {
@@ -15812,7 +15812,7 @@
   },
   "va0286": {
    "anilist_id": 95494,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "寺島拓篤",
    "works": [
     {
@@ -15859,7 +15859,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Eun-Seok",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -15875,7 +15875,7 @@
   },
   "va0287": {
    "anilist_id": 206610,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "天麻ゆうき",
    "works": [
     {
@@ -15910,7 +15910,7 @@
   },
   "va0288": {
    "anilist_id": 118400,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "東城日沙子",
    "works": [
     {
@@ -15973,7 +15973,7 @@
   },
   "va0289": {
    "anilist_id": 95236,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "東地宏樹",
    "works": [
     {
@@ -15999,7 +15999,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Yun-Ho Baek",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -16036,7 +16036,7 @@
   },
   "va0290": {
    "anilist_id": 137842,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "遠野ひかる",
    "works": [
     {
@@ -16099,7 +16099,7 @@
   },
   "va0291": {
    "anilist_id": 123971,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "土岐隼一",
    "works": [
     {
@@ -16138,13 +16138,6 @@
      "year": 2020
     },
     {
-     "anilist_id": 137909,
-     "character": "ゼム",
-     "format": "ONA",
-     "title": "人間不信の冒険者たちが世界を救うようです",
-     "year": 2023
-    },
-    {
      "anilist_id": 21709,
      "character": "Leo de la Iglesia",
      "format": "TV",
@@ -16157,12 +16150,19 @@
      "format": "TV",
      "title": "ロクでなし魔術講師と禁忌教典(アカシックレコード)",
      "year": 2017
+    },
+    {
+     "anilist_id": 107693,
+     "character": "アロケル・シュナイダー",
+     "format": "TV",
+     "title": "魔入りました！入間くん",
+     "year": 2019
     }
    ]
   },
   "va0292": {
    "anilist_id": 106361,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "徳井青空",
    "works": [
     {
@@ -16225,7 +16225,7 @@
   },
   "va0293": {
    "anilist_id": 138019,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "徳留慎乃佑",
    "works": [
     {
@@ -16288,7 +16288,7 @@
   },
   "va0294": {
    "anilist_id": 105571,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "利根健太朗",
    "works": [
     {
@@ -16351,7 +16351,7 @@
   },
   "va0295": {
    "anilist_id": 95157,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "飛田展男",
    "works": [
     {
@@ -16414,7 +16414,7 @@
   },
   "va0296": {
    "anilist_id": 95890,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "戸松遥",
    "works": [
     {
@@ -16477,7 +16477,7 @@
   },
   "va0297": {
    "anilist_id": 129351,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "泊明日菜",
    "works": [
     {
@@ -16540,7 +16540,7 @@
   },
   "va0298": {
    "anilist_id": 119518,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "富田美憂",
    "works": [
     {
@@ -16573,7 +16573,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Song-I Han",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -16603,7 +16603,7 @@
   },
   "va0299": {
    "anilist_id": 284463,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "戸谷菊之介",
    "works": [
     {
@@ -16666,7 +16666,7 @@
   },
   "va0300": {
    "anilist_id": 95144,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "豊口めぐみ",
    "works": [
     {
@@ -16729,7 +16729,7 @@
   },
   "va0301": {
    "anilist_id": 95599,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "豊崎愛生",
    "works": [
     {
@@ -16792,7 +16792,7 @@
   },
   "va0302": {
    "anilist_id": 95600,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "豊永利行",
    "works": [
     {
@@ -16855,7 +16855,7 @@
   },
   "va0303": {
    "anilist_id": 112009,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中上育実",
    "works": [
     {
@@ -16918,13 +16918,13 @@
   },
   "va0304": {
    "anilist_id": 306408,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中島怜",
    "works": []
   },
   "va0305": {
    "anilist_id": 128152,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中島由貴",
    "works": [
     {
@@ -16987,7 +16987,7 @@
   },
   "va0306": {
    "anilist_id": 115096,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中島ヨシキ",
    "works": [
     {
@@ -17050,12 +17050,12 @@
   },
   "va0307": {
    "anilist_id": 175300,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中野泰佑",
    "works": [
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Michael Connor",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -17113,7 +17113,7 @@
   },
   "va0308": {
    "anilist_id": 261344,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中村カンナ",
    "works": [
     {
@@ -17176,12 +17176,12 @@
   },
   "va0309": {
    "anilist_id": 292075,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中村源太",
    "works": [
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Jin-Ho Yu",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -17218,7 +17218,7 @@
   },
   "va0310": {
    "anilist_id": 111323,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中村桜",
    "works": [
     {
@@ -17257,18 +17257,18 @@
      "year": 2026
     },
     {
-     "anilist_id": 14131,
-     "character": "佐々木あけび",
-     "format": "TV",
-     "title": "ガールズ&パンツァー",
-     "year": 2012
-    },
-    {
      "anilist_id": 153332,
      "character": "ライム",
      "format": "TV",
      "title": "転生貴族の異世界冒険録 〜自重を知らない神々の使徒〜",
      "year": 2023
+    },
+    {
+     "anilist_id": 14131,
+     "character": "佐々木あけび",
+     "format": "TV",
+     "title": "ガールズ&パンツァー",
+     "year": 2012
     },
     {
      "anilist_id": 115740,
@@ -17281,7 +17281,7 @@
   },
   "va0311": {
    "anilist_id": 95513,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "中村悠一",
    "works": [
     {
@@ -17344,7 +17344,7 @@
   },
   "va0312": {
    "anilist_id": 179356,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "長井新",
    "works": [
     {
@@ -17372,13 +17372,13 @@
   },
   "va0313": {
    "anilist_id": 400846,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "永池瑠雅",
    "works": []
   },
   "va0314": {
    "anilist_id": 121489,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "長江里加",
    "works": [
     {
@@ -17441,7 +17441,7 @@
   },
   "va0315": {
    "anilist_id": 297726,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "長岡龍歩",
    "works": [
     {
@@ -17459,18 +17459,18 @@
      "year": 2024
     },
     {
-     "anilist_id": 162803,
-     "character": "火吹き蟲",
-     "format": "TV",
-     "title": "デッドマウント・デスプレイ 第2クール",
-     "year": 2023
-    },
-    {
      "anilist_id": 178005,
      "character": "甲斐倫太郎",
      "format": "ONA",
      "title": "多聞くん今どっち！？",
      "year": 2026
+    },
+    {
+     "anilist_id": 162803,
+     "character": "火吹き蟲",
+     "format": "TV",
+     "title": "デッドマウント・デスプレイ 第2クール",
+     "year": 2023
     },
     {
      "anilist_id": 179694,
@@ -17483,7 +17483,7 @@
   },
   "va0316": {
    "anilist_id": 182100,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "永瀬アンナ",
    "works": [
     {
@@ -17546,7 +17546,7 @@
   },
   "va0317": {
    "anilist_id": 118923,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "長縄まりあ",
    "works": [
     {
@@ -17609,7 +17609,7 @@
   },
   "va0318": {
    "anilist_id": 307325,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "永牟田萌",
    "works": [
     {
@@ -17637,7 +17637,7 @@
   },
   "va0319": {
    "anilist_id": 136272,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "夏吉ゆうこ",
    "works": [
     {
@@ -17648,18 +17648,18 @@
      "year": 2020
     },
     {
+     "anilist_id": 176496,
+     "character": "Mari Ishida",
+     "format": "TV",
+     "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
+     "year": 2025
+    },
+    {
      "anilist_id": 114535,
      "character": "ミァ",
      "format": "TV",
      "title": "不滅のあなたへ",
      "year": 2021
-    },
-    {
-     "anilist_id": 176496,
-     "character": "",
-     "format": "TV",
-     "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
-     "year": 2025
     },
     {
      "anilist_id": 207141,
@@ -17700,7 +17700,7 @@
   },
   "va0320": {
    "anilist_id": 95078,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "名塚佳織",
    "works": [
     {
@@ -17763,7 +17763,7 @@
   },
   "va0321": {
    "anilist_id": 96501,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "七緒はるひ",
    "works": [
     {
@@ -17826,7 +17826,7 @@
   },
   "va0322": {
    "anilist_id": 151342,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "七海ひろき",
    "works": [
     {
@@ -17889,7 +17889,7 @@
   },
   "va0323": {
    "anilist_id": 95184,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "生天目仁美",
    "works": [
     {
@@ -17943,7 +17943,7 @@
     },
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Serena Rinnen",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -17952,7 +17952,7 @@
   },
   "va0324": {
    "anilist_id": 95087,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "浪川大輔",
    "works": [
     {
@@ -18015,7 +18015,7 @@
   },
   "va0325": {
    "anilist_id": 96592,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "南條愛乃",
    "works": [
     {
@@ -18078,7 +18078,7 @@
   },
   "va0326": {
    "anilist_id": 105707,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "西明日香",
    "works": [
     {
@@ -18141,7 +18141,7 @@
   },
   "va0327": {
    "anilist_id": 112075,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "西山宏太朗",
    "works": [
     {
@@ -18204,7 +18204,7 @@
   },
   "va0328": {
    "anilist_id": 109409,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "新田恵海",
    "works": [
     {
@@ -18267,7 +18267,7 @@
   },
   "va0329": {
    "anilist_id": 126865,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "貫井柚佳",
    "works": [
     {
@@ -18330,7 +18330,7 @@
   },
   "va0330": {
    "anilist_id": 238272,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "根本京里",
    "works": [
     {
@@ -18393,7 +18393,7 @@
   },
   "va0331": {
    "anilist_id": 243272,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "根本優奈",
    "works": [
     {
@@ -18428,7 +18428,7 @@
   },
   "va0332": {
    "anilist_id": 95074,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "野島健児",
    "works": [
     {
@@ -18491,7 +18491,7 @@
   },
   "va0333": {
    "anilist_id": 163689,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "野津山幸宏",
    "works": [
     {
@@ -18554,7 +18554,7 @@
   },
   "va0334": {
    "anilist_id": 95040,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "能登麻美子",
    "works": [
     {
@@ -18617,13 +18617,13 @@
   },
   "va0335": {
    "anilist_id": 354122,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "羽紫さや花",
    "works": []
   },
   "va0336": {
    "anilist_id": 132768,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "長谷川育美",
    "works": [
     {
@@ -18686,7 +18686,7 @@
   },
   "va0337": {
    "anilist_id": 105637,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "長谷美希",
    "works": [
     {
@@ -18742,7 +18742,7 @@
   },
   "va0338": {
    "anilist_id": 107018,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "畠中祐",
    "works": [
     {
@@ -18805,12 +18805,12 @@
   },
   "va0339": {
    "anilist_id": 316611,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "波多野翔",
    "works": [
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Seong-Chul Yun",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -18830,17 +18830,17 @@
      "year": 2024
     },
     {
-     "anilist_id": 185211,
-     "character": "阿比倉章人",
-     "format": "TV",
-     "title": "よわよわ先生",
-     "year": 2026
-    },
-    {
      "anilist_id": 186497,
      "character": "安曇優希",
      "format": "TV",
      "title": "氷の城壁",
+     "year": 2026
+    },
+    {
+     "anilist_id": 185211,
+     "character": "阿比倉章人",
+     "format": "TV",
+     "title": "よわよわ先生",
      "year": 2026
     },
     {
@@ -18861,7 +18861,7 @@
   },
   "va0340": {
    "anilist_id": 95098,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "羽多野渉",
    "works": [
     {
@@ -18924,7 +18924,7 @@
   },
   "va0341": {
    "anilist_id": 111635,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "花江夏樹",
    "works": [
     {
@@ -18987,7 +18987,7 @@
   },
   "va0342": {
    "anilist_id": 95185,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "花澤香菜",
    "works": [
     {
@@ -19050,7 +19050,7 @@
   },
   "va0343": {
    "anilist_id": 116543,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "花守ゆみり",
    "works": [
     {
@@ -19113,7 +19113,7 @@
   },
   "va0344": {
    "anilist_id": 120263,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "濱野大輝",
    "works": [
     {
@@ -19176,7 +19176,7 @@
   },
   "va0345": {
    "anilist_id": 116157,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "林勇",
    "works": [
     {
@@ -19239,7 +19239,7 @@
   },
   "va0346": {
    "anilist_id": 95014,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "林原めぐみ",
    "works": [
     {
@@ -19302,7 +19302,7 @@
   },
   "va0347": {
    "anilist_id": 105065,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "葉山いくみ",
    "works": [
     {
@@ -19365,7 +19365,7 @@
   },
   "va0348": {
    "anilist_id": 159684,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "葉山翔太",
    "works": [
     {
@@ -19377,7 +19377,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Jin-Seok",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -19428,7 +19428,7 @@
   },
   "va0349": {
    "anilist_id": 95869,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "早見沙織",
    "works": [
     {
@@ -19475,23 +19475,23 @@
     },
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Rachel",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
     },
     {
-     "anilist_id": 20829,
-     "character": "柊シノア",
+     "anilist_id": 101922,
+     "character": "胡蝶しのぶ",
      "format": "TV",
-     "title": "終わりのセラフ",
-     "year": 2015
+     "title": "鬼滅の刃",
+     "year": 2019
     }
    ]
   },
   "va0350": {
    "anilist_id": 95137,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "速水奨",
    "works": [
     {
@@ -19554,7 +19554,7 @@
   },
   "va0351": {
    "anilist_id": 95215,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "早水リサ",
    "works": [
     {
@@ -19617,7 +19617,7 @@
   },
   "va0352": {
    "anilist_id": 107013,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "原紗友里",
    "works": [
     {
@@ -19680,7 +19680,7 @@
   },
   "va0353": {
    "anilist_id": 374835,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "原俊太郎",
    "works": [
     {
@@ -19694,13 +19694,13 @@
   },
   "va0354": {
    "anilist_id": 386608,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "原涼歌",
    "works": []
   },
   "va0355": {
    "anilist_id": 129305,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "春瀬なつみ",
    "works": [
     {
@@ -19763,7 +19763,7 @@
   },
   "va0356": {
    "anilist_id": 107961,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "潘めぐみ",
    "works": [
     {
@@ -19826,7 +19826,7 @@
   },
   "va0357": {
    "anilist_id": 163903,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "稗田寧々",
    "works": [
     {
@@ -19852,7 +19852,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Akari Shimizu",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -19889,7 +19889,7 @@
   },
   "va0358": {
    "anilist_id": 102263,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "日笠陽子",
    "works": [
     {
@@ -19952,7 +19952,7 @@
   },
   "va0359": {
    "anilist_id": 106184,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "東山奈央",
    "works": [
     {
@@ -20015,7 +20015,7 @@
   },
   "va0360": {
    "anilist_id": 105189,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "久嶋志帆",
    "works": [
     {
@@ -20043,7 +20043,7 @@
   },
   "va0361": {
    "anilist_id": 260902,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "菱川花菜",
    "works": [
     {
@@ -20106,7 +20106,7 @@
   },
   "va0362": {
    "anilist_id": 95181,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "日髙のり子",
    "works": [
     {
@@ -20169,7 +20169,7 @@
   },
   "va0363": {
    "anilist_id": 100250,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "日高里菜",
    "works": [
     {
@@ -20185,13 +20185,6 @@
      "format": "TV",
      "title": "ソードアート・オンライン",
      "year": 2012
-    },
-    {
-     "anilist_id": 112124,
-     "character": "ウィーネ",
-     "format": "TV",
-     "title": "ダンジョンに出会いを求めるのは間違っているだろうかⅢ",
-     "year": 2020
     },
     {
      "anilist_id": 101280,
@@ -20227,12 +20220,19 @@
      "format": "TV",
      "title": "古見さんは、コミュ症です。",
      "year": 2021
+    },
+    {
+     "anilist_id": 130298,
+     "character": "クレア・カゲノー",
+     "format": "TV",
+     "title": "陰の実力者になりたくて！",
+     "year": 2022
     }
    ]
   },
   "va0364": {
    "anilist_id": 205892,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "羊宮妃那",
    "works": [
     {
@@ -20295,7 +20295,7 @@
   },
   "va0365": {
    "anilist_id": 330963,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "仁見紗綾",
    "works": [
     {
@@ -20351,7 +20351,7 @@
   },
   "va0366": {
    "anilist_id": 95245,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "日野聡",
    "works": [
     {
@@ -20414,7 +20414,7 @@
   },
   "va0367": {
    "anilist_id": 293315,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "日原あゆみ",
    "works": [
     {
@@ -20463,7 +20463,7 @@
   },
   "va0369": {
    "anilist_id": 95257,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "檜山修之",
    "works": [
     {
@@ -20495,18 +20495,18 @@
      "year": 2012
     },
     {
-     "anilist_id": 20789,
-     "character": "ジュド",
-     "format": "TV",
-     "title": "七つの大罪",
-     "year": 2014
-    },
-    {
      "anilist_id": 269,
      "character": "斑目一角",
      "format": "TV",
      "title": "BLEACH",
      "year": 2004
+    },
+    {
+     "anilist_id": 20789,
+     "character": "ジュド",
+     "format": "TV",
+     "title": "七つの大罪",
+     "year": 2014
     },
     {
      "anilist_id": 1,
@@ -20526,7 +20526,7 @@
   },
   "va0370": {
    "anilist_id": 95183,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "平川大輔",
    "works": [
     {
@@ -20566,7 +20566,7 @@
     },
     {
      "anilist_id": 151807,
-     "character": "",
+     "character": "Jong-In Choi",
      "format": "TV",
      "title": "俺だけレベルアップな件",
      "year": 2024
@@ -20589,7 +20589,7 @@
   },
   "va0371": {
    "anilist_id": 120129,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "広瀬裕也",
    "works": [
     {
@@ -20652,13 +20652,13 @@
   },
   "va0372": {
    "anilist_id": 293668,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "広瀬竜一",
    "works": []
   },
   "va0373": {
    "anilist_id": 183242,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "弘松芹香",
    "works": [
     {
@@ -20721,7 +20721,7 @@
   },
   "va0374": {
    "anilist_id": 133625,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "ファイルーズあい",
    "works": [
     {
@@ -20767,24 +20767,24 @@
      "year": 2022
     },
     {
-     "anilist_id": 107226,
-     "character": "紗倉ひびき",
-     "format": "TV",
-     "title": "ダンベル何キロ持てる？",
-     "year": 2019
-    },
-    {
      "anilist_id": 132474,
      "character": "アリアン・グレニス・メープル",
      "format": "TV",
      "title": "骸骨騎士様、只今異世界へお出掛け中",
      "year": 2022
+    },
+    {
+     "anilist_id": 107226,
+     "character": "紗倉ひびき",
+     "format": "TV",
+     "title": "ダンベル何キロ持てる？",
+     "year": 2019
     }
    ]
   },
   "va0375": {
    "anilist_id": 120290,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "深町寿成",
    "works": [
     {
@@ -20803,7 +20803,7 @@
     },
     {
      "anilist_id": 115230,
-     "character": "",
+     "character": "Hatz",
      "format": "TV",
      "title": "神之塔 -Tower of God-",
      "year": 2020
@@ -20817,7 +20817,7 @@
     },
     {
      "anilist_id": 153406,
-     "character": "",
+     "character": "Hatz",
      "format": "TV",
      "title": "神之塔 -Tower of God- 第2期",
      "year": 2024
@@ -20847,7 +20847,7 @@
   },
   "va0376": {
    "anilist_id": 95207,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福圓美里",
    "works": [
     {
@@ -20910,7 +20910,7 @@
   },
   "va0377": {
    "anilist_id": 259672,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福島香々",
    "works": [
     {
@@ -20924,7 +20924,7 @@
   },
   "va0378": {
    "anilist_id": 105094,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福島潤",
    "works": [
     {
@@ -20987,7 +20987,7 @@
   },
   "va0379": {
    "anilist_id": 327944,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福嶋晴菜",
    "works": [
     {
@@ -21008,7 +21008,7 @@
   },
   "va0380": {
    "anilist_id": 159548,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福積沙耶",
    "works": [
     {
@@ -21043,7 +21043,7 @@
   },
   "va0381": {
    "anilist_id": 175016,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福西勝也",
    "works": [
     {
@@ -21062,7 +21062,7 @@
     },
     {
      "anilist_id": 176496,
-     "character": "",
+     "character": "Myung-Cheol",
      "format": "TV",
      "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
      "year": 2025
@@ -21106,7 +21106,7 @@
   },
   "va0382": {
    "anilist_id": 95086,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "福山潤",
    "works": [
     {
@@ -21169,7 +21169,7 @@
   },
   "va0383": {
    "anilist_id": 206623,
-   "fetched": "2026-11-15",
+   "fetched": "2026-12-14",
    "name": "藤寺美徳",
    "works": [
     {
@@ -37462,6 +37462,20 @@
     }
    ]
   },
+  "va0752": {
+   "anilist_id": 397068,
+   "fetched": "2026-12-14",
+   "name": "松村柚芽",
+   "works": [
+    {
+     "anilist_id": 113555,
+     "character": "柚木八久万",
+     "format": "OVA",
+     "title": "機動警察パトレイバー EZY File 1",
+     "year": 2026
+    }
+   ]
+  },
   "va0754": {
    "anilist_id": 118511,
    "fetched": "2026-11-15",
@@ -42667,6 +42681,1074 @@
      "format": "TV",
      "title": "迷宮ブラックカンパニー",
      "year": 2021
+    }
+   ]
+  },
+  "va0859": {
+   "anilist_id": 104749,
+   "fetched": "2026-12-14",
+   "name": "かぬか光明",
+   "works": [
+    {
+     "anilist_id": 21,
+     "character": "浦島",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 145064,
+     "character": "バッタの呪い",
+     "format": "TV",
+     "title": "呪術廻戦 第2期",
+     "year": 2023
+    },
+    {
+     "anilist_id": 161645,
+     "character": "虞淵",
+     "format": "TV",
+     "title": "薬屋のひとりごと",
+     "year": 2023
+    },
+    {
+     "anilist_id": 20661,
+     "character": "六笠",
+     "format": "TV",
+     "title": "残響のテロル",
+     "year": 2014
+    },
+    {
+     "anilist_id": 131942,
+     "character": "ロッコバロッコ",
+     "format": "ONA",
+     "title": "ジョジョの奇妙な冒険 ストーンオーシャン",
+     "year": 2021
+    },
+    {
+     "anilist_id": 103871,
+     "character": "デスおじA",
+     "format": "TV",
+     "title": "ゾンビランドサガ",
+     "year": 2018
+    },
+    {
+     "anilist_id": 138565,
+     "character": "フェン",
+     "format": "TV",
+     "title": "不滅のあなたへ Season 2",
+     "year": 2022
+    },
+    {
+     "anilist_id": 178869,
+     "character": "マーク",
+     "format": "TV",
+     "title": "クレバテス-魔獣の王と赤子と屍の勇者-",
+     "year": 2025
+    }
+   ]
+  },
+  "va0860": {
+   "anilist_id": 119855,
+   "fetched": "2026-12-14",
+   "name": "長谷川芳明",
+   "works": [
+    {
+     "anilist_id": 21087,
+     "character": "ブルーファイア",
+     "format": "TV",
+     "title": "ワンパンマン",
+     "year": 2015
+    },
+    {
+     "anilist_id": 101348,
+     "character": "ハーコン",
+     "format": "TV",
+     "title": "ヴィンランド・サガ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 21362,
+     "character": "如月ハヤト",
+     "format": "TV",
+     "title": "ハンドレッド",
+     "year": 2016
+    },
+    {
+     "anilist_id": 98436,
+     "character": "ジャスパー",
+     "format": "TV",
+     "title": "魔法使いの嫁",
+     "year": 2017
+    },
+    {
+     "anilist_id": 108241,
+     "character": "虻川",
+     "format": "TV",
+     "title": "グレイプニル",
+     "year": 2020
+    },
+    {
+     "anilist_id": 99749,
+     "character": "ジェローム",
+     "format": "TV",
+     "title": "FAIRY TAIL (2018)",
+     "year": 2018
+    },
+    {
+     "anilist_id": 132126,
+     "character": "コウモリ",
+     "format": "TV",
+     "title": "Sonny Boy",
+     "year": 2021
+    },
+    {
+     "anilist_id": 180745,
+     "character": "小宮叶吾",
+     "format": "TV",
+     "title": "ようこそ実力至上主義の教室へ 4th Season 2年生編1学期",
+     "year": 2026
+    }
+   ]
+  },
+  "va0861": {
+   "anilist_id": 95436,
+   "fetched": "2026-12-14",
+   "name": "深見梨加",
+   "works": [
+    {
+     "anilist_id": 20,
+     "character": "ナツヒ",
+     "format": "TV",
+     "title": "NARUTO -ナルト-",
+     "year": 2002
+    },
+    {
+     "anilist_id": 530,
+     "character": "愛野美奈子",
+     "format": "TV",
+     "title": "美少女戦士セーラームーン",
+     "year": 1992
+    },
+    {
+     "anilist_id": 100388,
+     "character": "ジェシカ・ランディ",
+     "format": "TV",
+     "title": "BANANA FISH",
+     "year": 2018
+    },
+    {
+     "anilist_id": 918,
+     "character": "スペースウーマン",
+     "format": "TV",
+     "title": "銀魂",
+     "year": 2006
+    },
+    {
+     "anilist_id": 176301,
+     "character": "神美",
+     "format": "TV",
+     "title": "薬屋のひとりごと 第2期",
+     "year": 2025
+    },
+    {
+     "anilist_id": 14345,
+     "character": "村崎志紀",
+     "format": "TV",
+     "title": "BTOOOM！",
+     "year": 2012
+    },
+    {
+     "anilist_id": 173533,
+     "character": "デストピア・ヴィルトゥオーゾ・スーサイドマスター",
+     "format": "ONA",
+     "title": "〈物語〉シリーズ オフ&モンスターシーズン",
+     "year": 2024
+    },
+    {
+     "anilist_id": 1604,
+     "character": "沢田奈々",
+     "format": "TV",
+     "title": "家庭教師ヒットマンREBORN!",
+     "year": 2006
+    }
+   ]
+  },
+  "va0862": {
+   "anilist_id": 95477,
+   "fetched": "2026-12-14",
+   "name": "家中宏",
+   "works": [
+    {
+     "anilist_id": 11061,
+     "character": "ニッケス",
+     "format": "TV",
+     "title": "HUNTER×HUNTER (2011)",
+     "year": 2011
+    },
+    {
+     "anilist_id": 20,
+     "character": "奈良シカク",
+     "format": "TV",
+     "title": "NARUTO -ナルト-",
+     "year": 2002
+    },
+    {
+     "anilist_id": 140960,
+     "character": "ウォルター・エバンス",
+     "format": "TV",
+     "title": "SPY×FAMILY",
+     "year": 2022
+    },
+    {
+     "anilist_id": 20447,
+     "character": "ひよりのパパ",
+     "format": "TV",
+     "title": "ノラガミ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 120377,
+     "character": "ダグラス",
+     "format": "ONA",
+     "title": "サイバーパンク エッジランナーズ",
+     "year": 2022
+    },
+    {
+     "anilist_id": 20923,
+     "character": "港坂巻人",
+     "format": "TV",
+     "title": "食戟のソーマ",
+     "year": 2015
+    },
+    {
+     "anilist_id": 161645,
+     "character": "羅門",
+     "format": "TV",
+     "title": "薬屋のひとりごと",
+     "year": 2023
+    },
+    {
+     "anilist_id": 108511,
+     "character": "エドマリス・ファルムス",
+     "format": "TV",
+     "title": "転生したらスライムだった件 第2期",
+     "year": 2021
+    }
+   ]
+  },
+  "va0863": {
+   "anilist_id": 95817,
+   "fetched": "2026-12-14",
+   "name": "阿澄佳奈",
+   "works": [
+    {
+     "anilist_id": 100922,
+     "character": "吉原愛菜",
+     "format": "TV",
+     "title": "ぐらんぶる",
+     "year": 2018
+    },
+    {
+     "anilist_id": 4224,
+     "character": "狩野さくら",
+     "format": "TV",
+     "title": "とらドラ！",
+     "year": 2008
+    },
+    {
+     "anilist_id": 101280,
+     "character": "トライア",
+     "format": "TV",
+     "title": "転生したらスライムだった件",
+     "year": 2018
+    },
+    {
+     "anilist_id": 6547,
+     "character": "入江みゆき",
+     "format": "TV",
+     "title": "Angel Beats!",
+     "year": 2010
+    },
+    {
+     "anilist_id": 20593,
+     "character": "沼地蠟花",
+     "format": "TV",
+     "title": "花物語",
+     "year": 2014
+    },
+    {
+     "anilist_id": 11981,
+     "character": "百江なぎさ",
+     "format": "MOVIE",
+     "title": "劇場版 魔法少女まどか☆マギカ 叛逆の物語",
+     "year": 2013
+    },
+    {
+     "anilist_id": 17549,
+     "character": "越谷小鞠",
+     "format": "TV",
+     "title": "のんのんびより",
+     "year": 2013
+    },
+    {
+     "anilist_id": 2001,
+     "character": "キヤル・バチカ",
+     "format": "TV",
+     "title": "天元突破グレンラガン",
+     "year": 2007
+    }
+   ]
+  },
+  "va0864": {
+   "anilist_id": 342862,
+   "fetched": "2026-12-14",
+   "name": "岩田アンジ",
+   "works": [
+    {
+     "anilist_id": 210031,
+     "character": "山田健太郎",
+     "format": "TV",
+     "title": "正反対な君と僕 第2期",
+     "year": 2026
+    }
+   ]
+  },
+  "va0865": {
+   "anilist_id": 386822,
+   "fetched": "2026-12-14",
+   "name": "小澤愛実",
+   "works": [
+    {
+     "anilist_id": 195515,
+     "character": "ミサキ",
+     "format": "TV",
+     "title": "勇者パーティーにかわいい子がいたので、告白してみた。",
+     "year": 2026
+    }
+   ]
+  },
+  "va0866": {
+   "anilist_id": null,
+   "fetched": "2026-12-14",
+   "name": "髙橋孝治",
+   "works": []
+  },
+  "va0867": {
+   "anilist_id": 123613,
+   "fetched": "2026-12-14",
+   "name": "小松昌平",
+   "works": [
+    {
+     "anilist_id": 100112,
+     "character": "アウグスト＝フォン＝アールスハイド",
+     "format": "TV",
+     "title": "賢者の孫",
+     "year": 2019
+    },
+    {
+     "anilist_id": 154587,
+     "character": "ラント",
+     "format": "TV",
+     "title": "葬送のフリーレン",
+     "year": 2023
+    },
+    {
+     "anilist_id": 138056,
+     "character": "ヘーラクレース",
+     "format": "ONA",
+     "title": "終末のワルキューレⅡ",
+     "year": 2023
+    },
+    {
+     "anilist_id": 154768,
+     "character": "柏木四季",
+     "format": "TV",
+     "title": "その着せ替え人形は恋をする Season 2",
+     "year": 2025
+    },
+    {
+     "anilist_id": 137908,
+     "character": "アルク",
+     "format": "TV",
+     "title": "治癒魔法の間違った使い方",
+     "year": 2024
+    },
+    {
+     "anilist_id": 158028,
+     "character": "鳳春人",
+     "format": "TV",
+     "title": "即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 163142,
+     "character": "Percival Asengunitz",
+     "format": "TV",
+     "title": "帰還者の魔法は特別です",
+     "year": 2023
+    },
+    {
+     "anilist_id": 108628,
+     "character": "都留靖也",
+     "format": "TV",
+     "title": "number24",
+     "year": 2020
+    }
+   ]
+  },
+  "va0868": {
+   "anilist_id": 414235,
+   "fetched": "2026-12-14",
+   "name": "周央サンゴ",
+   "works": []
+  },
+  "va0869": {
+   "anilist_id": 162500,
+   "fetched": "2026-12-14",
+   "name": "左座翔丸",
+   "works": [
+    {
+     "anilist_id": 97940,
+     "character": "フローガ",
+     "format": "TV",
+     "title": "ブラッククローバー",
+     "year": 2017
+    },
+    {
+     "anilist_id": 158927,
+     "character": "ビーデス",
+     "format": "TV",
+     "title": "SPY×FAMILY Season 2",
+     "year": 2023
+    },
+    {
+     "anilist_id": 113717,
+     "character": "隊長",
+     "format": "TV",
+     "title": "王様ランキング",
+     "year": 2021
+    },
+    {
+     "anilist_id": 139518,
+     "character": "アガレス",
+     "format": "TV",
+     "title": "月が導く異世界道中 第二幕",
+     "year": 2024
+    },
+    {
+     "anilist_id": 141821,
+     "character": "鬼童丸",
+     "format": "TV",
+     "title": "魔都精兵のスレイブ",
+     "year": 2024
+    }
+   ]
+  },
+  "va0870": {
+   "anilist_id": 101372,
+   "fetched": "2026-12-14",
+   "name": "津田寛治",
+   "works": [
+    {
+     "anilist_id": 6675,
+     "character": "トラヴァ",
+     "format": "MOVIE",
+     "title": "REDLINE",
+     "year": 2009
+    },
+    {
+     "anilist_id": 4087,
+     "character": "ヒロシ・モレーノス",
+     "format": "TV",
+     "title": "ミチコとハッチン",
+     "year": 2008
+    },
+    {
+     "anilist_id": 1980,
+     "character": "トラヴァ",
+     "format": "OVA",
+     "title": "TRAVA FIST PLANET",
+     "year": 2002
+    }
+   ]
+  },
+  "va0871": {
+   "anilist_id": 412365,
+   "fetched": "2026-12-14",
+   "name": "内藤裕子",
+   "works": []
+  },
+  "va0872": {
+   "anilist_id": 95109,
+   "fetched": "2026-12-14",
+   "name": "成田剣",
+   "works": [
+    {
+     "anilist_id": 21,
+     "character": "スレイマン",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 20,
+     "character": "ナナフシ",
+     "format": "TV",
+     "title": "NARUTO -ナルト-",
+     "year": 2002
+    },
+    {
+     "anilist_id": 11757,
+     "character": "Grimlock",
+     "format": "TV",
+     "title": "ソードアート・オンライン",
+     "year": 2012
+    },
+    {
+     "anilist_id": 20613,
+     "character": "Dr.スタイリッシュ",
+     "format": "TV",
+     "title": "アカメが斬る！",
+     "year": 2014
+    },
+    {
+     "anilist_id": 269,
+     "character": "石田竜弦",
+     "format": "TV",
+     "title": "BLEACH",
+     "year": 2004
+    },
+    {
+     "anilist_id": 1575,
+     "character": "ジェレミア・ゴットバルト",
+     "format": "TV",
+     "title": "コードギアス 反逆のルルーシュ",
+     "year": 2006
+    },
+    {
+     "anilist_id": 101280,
+     "character": "フューズ",
+     "format": "TV",
+     "title": "転生したらスライムだった件",
+     "year": 2018
+    },
+    {
+     "anilist_id": 102883,
+     "character": "イルーゾォ",
+     "format": "TV",
+     "title": "ジョジョの奇妙な冒険 黄金の風",
+     "year": 2018
+    }
+   ]
+  },
+  "va0873": {
+   "anilist_id": 121455,
+   "fetched": "2026-12-14",
+   "name": "花井美春",
+   "works": [
+    {
+     "anilist_id": 175872,
+     "character": "リリ",
+     "format": "TV",
+     "title": "一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる",
+     "year": 2025
+    },
+    {
+     "anilist_id": 171031,
+     "character": "エレナ",
+     "format": "TV",
+     "title": "異世界ゆるり紀行 ～子育てしながら冒険者します～",
+     "year": 2024
+    },
+    {
+     "anilist_id": 21851,
+     "character": "倉崎佐々",
+     "format": "TV",
+     "title": "武装少女マキャヴェリズム",
+     "year": 2017
+    },
+    {
+     "anilist_id": 153332,
+     "character": "レイネ・フォン・シルフォード",
+     "format": "TV",
+     "title": "転生貴族の異世界冒険録 〜自重を知らない神々の使徒〜",
+     "year": 2023
+    },
+    {
+     "anilist_id": 129192,
+     "character": "ペケスラ",
+     "format": "TV",
+     "title": "転生賢者の異世界ライフ ～第二の職業を得て、世界最強になりました～",
+     "year": 2022
+    },
+    {
+     "anilist_id": 130591,
+     "character": "プラム",
+     "format": "TV",
+     "title": "錆喰いビスコ",
+     "year": 2022
+    },
+    {
+     "anilist_id": 178675,
+     "character": "瑠璃葉るら",
+     "format": "ONA",
+     "title": "ばっどがーる",
+     "year": 2025
+    },
+    {
+     "anilist_id": 147571,
+     "character": "フレドモニカ",
+     "format": "TV",
+     "title": "異世界はスマートフォンとともに。2",
+     "year": 2023
+    }
+   ]
+  },
+  "va0874": {
+   "anilist_id": 122595,
+   "fetched": "2026-12-14",
+   "name": "濱健人",
+   "works": [
+    {
+     "anilist_id": 21742,
+     "character": "陸奥守吉行",
+     "format": "TV",
+     "title": "活撃　刀剣乱舞",
+     "year": 2017
+    },
+    {
+     "anilist_id": 187264,
+     "character": "ウィルクス・セヴァリー",
+     "format": "ONA",
+     "title": "勇者パーティを追い出された器用貧乏",
+     "year": 2026
+    },
+    {
+     "anilist_id": 185542,
+     "character": "エイン",
+     "format": "TV",
+     "title": "骸骨騎士様、只今異世界へお出掛け中Ⅱ",
+     "year": 2026
+    },
+    {
+     "anilist_id": 111145,
+     "character": "七尾太一",
+     "format": "TV",
+     "title": "A3! SEASON AUTUMN & WINTER",
+     "year": 2020
+    },
+    {
+     "anilist_id": 140291,
+     "character": "アルチェーミ・アルチェーミエヴィチ・ピンカー",
+     "format": "ONA",
+     "title": "ディズニー ツイステッドワンダーランド ザ アニメーション シーズン1「エピソード オブ ハーツラビュル」",
+     "year": 2025
+    },
+    {
+     "anilist_id": 21741,
+     "character": "陸奥守吉行",
+     "format": "TV",
+     "title": "刀剣乱舞-花丸-",
+     "year": 2016
+    },
+    {
+     "anilist_id": 177634,
+     "character": "奈良晃司",
+     "format": "TV",
+     "title": "ダイヤのA actII -Second Season-",
+     "year": 2026
+    },
+    {
+     "anilist_id": 98520,
+     "character": "陸奥守吉行",
+     "format": "TV",
+     "title": "続刀剣乱舞-花丸-",
+     "year": 2018
+    }
+   ]
+  },
+  "va0875": {
+   "anilist_id": 95080,
+   "fetched": "2026-12-14",
+   "name": "久川綾",
+   "works": [
+    {
+     "anilist_id": 21,
+     "character": "ローラ",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 269,
+     "character": "卯ノ花烈",
+     "format": "TV",
+     "title": "BLEACH",
+     "year": 2004
+    },
+    {
+     "anilist_id": 20923,
+     "character": "中百舌鳥きぬ",
+     "format": "TV",
+     "title": "食戟のソーマ",
+     "year": 2015
+    },
+    {
+     "anilist_id": 20474,
+     "character": "ミドラー",
+     "format": "TV",
+     "title": "ジョジョの奇妙な冒険 スターダストクルセイダース",
+     "year": 2014
+    },
+    {
+     "anilist_id": 114236,
+     "character": "尾瀬まどか",
+     "format": "TV",
+     "title": "炎炎ノ消防隊 弐ノ章",
+     "year": 2020
+    },
+    {
+     "anilist_id": 813,
+     "character": "チコ",
+     "format": "TV",
+     "title": "ドラゴンボールZ",
+     "year": 1989
+    },
+    {
+     "anilist_id": 98436,
+     "character": "羽鳥晶子",
+     "format": "TV",
+     "title": "魔法使いの嫁",
+     "year": 2017
+    },
+    {
+     "anilist_id": 155783,
+     "character": "ミーナ",
+     "format": "TV",
+     "title": "天国大魔境",
+     "year": 2023
+    }
+   ]
+  },
+  "va0876": {
+   "anilist_id": 294238,
+   "fetched": "2026-12-14",
+   "name": "平塚紗依",
+   "works": [
+    {
+     "anilist_id": 182587,
+     "character": "吉住未実",
+     "format": "TV",
+     "title": "【推しの子】第3期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 175977,
+     "character": "クラスメイト女子A",
+     "format": "ONA",
+     "title": "しかのこのこのここしたんたん",
+     "year": 2024
+    },
+    {
+     "anilist_id": 189565,
+     "character": "月見るな",
+     "format": "TV",
+     "title": "幼馴染とはラブコメにならない",
+     "year": 2026
+    },
+    {
+     "anilist_id": 160900,
+     "character": "クリスタルマヤ",
+     "format": "TV",
+     "title": "はめつのおうこく",
+     "year": 2023
+    },
+    {
+     "anilist_id": 143866,
+     "character": "明奈",
+     "format": "TV",
+     "title": "弱キャラ友崎くん 2nd STAGE",
+     "year": 2024
+    },
+    {
+     "anilist_id": 176158,
+     "character": "ララ",
+     "format": "TV",
+     "title": "Ｓランクモンスターの《ベヒーモス》だけど、猫と間違われてエルフ娘の騎士（ペット）として暮らしてます",
+     "year": 2025
+    },
+    {
+     "anilist_id": 183270,
+     "character": "ブレンダ",
+     "format": "TV",
+     "title": "エリスの聖杯",
+     "year": 2026
+    },
+    {
+     "anilist_id": 165445,
+     "character": "鵜木ゆい",
+     "format": "TV",
+     "title": "ざつ旅-That's Journey-",
+     "year": 2025
+    }
+   ]
+  },
+  "va0877": {
+   "anilist_id": 327894,
+   "fetched": "2026-12-14",
+   "name": "平山ゆりか",
+   "works": [
+    {
+     "anilist_id": 139518,
+     "character": "ショナ",
+     "format": "TV",
+     "title": "月が導く異世界道中 第二幕",
+     "year": 2024
+    },
+    {
+     "anilist_id": 178005,
+     "character": "莉子",
+     "format": "ONA",
+     "title": "多聞くん今どっち！？",
+     "year": 2026
+    }
+   ]
+  },
+  "va0878": {
+   "anilist_id": 128082,
+   "fetched": "2026-12-14",
+   "name": "前田誠二",
+   "works": [
+    {
+     "anilist_id": 150672,
+     "character": "鳴嶋メルト",
+     "format": "TV",
+     "title": "【推しの子】",
+     "year": 2023
+    },
+    {
+     "anilist_id": 101165,
+     "character": "初心者戦士",
+     "format": "TV",
+     "title": "ゴブリンスレイヤー",
+     "year": 2018
+    },
+    {
+     "anilist_id": 154768,
+     "character": "菊池光",
+     "format": "TV",
+     "title": "その着せ替え人形は恋をする Season 2",
+     "year": 2025
+    },
+    {
+     "anilist_id": 129188,
+     "character": "初心者戦士",
+     "format": "TV",
+     "title": "ゴブリンスレイヤーⅡ",
+     "year": 2023
+    },
+    {
+     "anilist_id": 101316,
+     "character": "山吹将",
+     "format": "TV",
+     "title": "色づく世界の明日から",
+     "year": 2018
+    },
+    {
+     "anilist_id": 175019,
+     "character": "ギルベルト・ブッシュ",
+     "format": "TV",
+     "title": "嘆きの亡霊は引退したい",
+     "year": 2024
+    },
+    {
+     "anilist_id": 177104,
+     "character": "ウォルフ・レーマン",
+     "format": "ONA",
+     "title": "最凶の支援職【話術士】である俺は世界最強クランを従える",
+     "year": 2024
+    },
+    {
+     "anilist_id": 113051,
+     "character": "的場航海",
+     "format": "TV",
+     "title": "アルゴナビス from BanG Dream!",
+     "year": 2020
+    }
+   ]
+  },
+  "va0879": {
+   "anilist_id": 115835,
+   "fetched": "2026-12-14",
+   "name": "松井恵理子",
+   "works": [
+    {
+     "anilist_id": 20613,
+     "character": "スズカ",
+     "format": "TV",
+     "title": "アカメが斬る！",
+     "year": 2014
+    },
+    {
+     "anilist_id": 99263,
+     "character": "洋裁屋",
+     "format": "TV",
+     "title": "盾の勇者の成り上がり",
+     "year": 2019
+    },
+    {
+     "anilist_id": 101338,
+     "character": "エミ",
+     "format": "TV",
+     "title": "モブサイコ100 II",
+     "year": 2019
+    },
+    {
+     "anilist_id": 21851,
+     "character": "天羽斬々",
+     "format": "TV",
+     "title": "武装少女マキャヴェリズム",
+     "year": 2017
+    },
+    {
+     "anilist_id": 20483,
+     "character": "夜ノ森紅緒",
+     "format": "TV",
+     "title": "未確認で進行形",
+     "year": 2014
+    },
+    {
+     "anilist_id": 98437,
+     "character": "エドストレーム",
+     "format": "TV",
+     "title": "オーバーロードⅡ",
+     "year": 2018
+    },
+    {
+     "anilist_id": 17265,
+     "character": "五十鈴",
+     "format": "TV",
+     "title": "ログ・ホライズン",
+     "year": 2013
+    },
+    {
+     "anilist_id": 194393,
+     "character": "浅葱優希也",
+     "format": "TV",
+     "title": "愛してるゲームを終わらせたい",
+     "year": 2026
+    }
+   ]
+  },
+  "va0880": {
+   "anilist_id": 106743,
+   "fetched": "2026-12-14",
+   "name": "森嶋秀太",
+   "works": [
+    {
+     "anilist_id": 14713,
+     "character": "磯辺",
+     "format": "TV",
+     "title": "神様はじめました",
+     "year": 2012
+    },
+    {
+     "anilist_id": 112609,
+     "character": "イケメ",
+     "format": "TV",
+     "title": "魔女の旅々",
+     "year": 2020
+    },
+    {
+     "anilist_id": 20801,
+     "character": "磯辺",
+     "format": "TV",
+     "title": "神様はじめました◎",
+     "year": 2015
+    },
+    {
+     "anilist_id": 108388,
+     "character": "クラウス",
+     "format": "TV",
+     "title": "超人高校生たちは異世界でも余裕で生き抜くようです!",
+     "year": 2019
+    },
+    {
+     "anilist_id": 20462,
+     "character": "マテウス・キャラウェイ",
+     "format": "TV",
+     "title": "棺姫のチャイカ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 99698,
+     "character": "八尋翔太",
+     "format": "TV",
+     "title": "王様ゲーム The Animation",
+     "year": 2017
+    },
+    {
+     "anilist_id": 145140,
+     "character": "ゼルジオン",
+     "format": "TV",
+     "title": "Helck",
+     "year": 2023
+    },
+    {
+     "anilist_id": 16512,
+     "character": "ティコ〈男〉",
+     "format": "TV",
+     "title": "デビルサバイバー２ THE ANIMATION",
+     "year": 2013
+    }
+   ]
+  },
+  "va0881": {
+   "anilist_id": 114639,
+   "fetched": "2026-12-14",
+   "name": "柳田淳一",
+   "works": [
+    {
+     "anilist_id": 21507,
+     "character": "獄内",
+     "format": "TV",
+     "title": "モブサイコ100",
+     "year": 2016
+    },
+    {
+     "anilist_id": 105333,
+     "character": "モリト",
+     "format": "TV",
+     "title": "Dr.STONE",
+     "year": 2019
+    },
+    {
+     "anilist_id": 101280,
+     "character": "クロベエ",
+     "format": "TV",
+     "title": "転生したらスライムだった件",
+     "year": 2018
+    },
+    {
+     "anilist_id": 120120,
+     "character": "亜波根チョウジ",
+     "format": "TV",
+     "title": "東京リベンジャーズ",
+     "year": 2021
+    },
+    {
+     "anilist_id": 20923,
+     "character": "青木大吾",
+     "format": "TV",
+     "title": "食戟のソーマ",
+     "year": 2015
+    },
+    {
+     "anilist_id": 115230,
+     "character": "Le-Ara",
+     "format": "TV",
+     "title": "神之塔 -Tower of God-",
+     "year": 2020
     }
    ]
   }
