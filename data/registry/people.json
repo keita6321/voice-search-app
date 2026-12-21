@@ -5975,7 +5975,7 @@
     },
     "va0499": {
       "name": "外崎友亮",
-      "kana": "とのさきともあき",
+      "kana": "とのざきゆうすけ",
       "aliases": [],
       "annict_person_ids": [
         19641
@@ -6786,7 +6786,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0567": {
@@ -7242,7 +7242,7 @@
       ],
       "first_seen": "2026-autumn",
       "last_seen": "2026-autumn",
-      "status": "active",
+      "status": "inactive",
       "redirect_to": null
     },
     "va0605": {
@@ -10537,6 +10537,114 @@
       "aliases": [],
       "annict_person_ids": [
         5891
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0882": {
+      "name": "木村珠莉",
+      "kana": "きむらじゅり",
+      "aliases": [],
+      "annict_person_ids": [
+        16505
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0883": {
+      "name": "青木陽菜",
+      "kana": "あおきひな",
+      "aliases": [],
+      "annict_person_ids": [
+        25238
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0884": {
+      "name": "小日向美香",
+      "kana": "こひなたみか",
+      "aliases": [],
+      "annict_person_ids": [
+        25239
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0885": {
+      "name": "ソンド",
+      "kana": "そんど",
+      "aliases": [],
+      "annict_person_ids": [
+        21815
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0886": {
+      "name": "立石凛",
+      "kana": "たていしりん",
+      "aliases": [],
+      "annict_person_ids": [
+        25237
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0887": {
+      "name": "中林新夏",
+      "kana": "なかばやしにいな",
+      "aliases": [],
+      "annict_person_ids": [
+        29137
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0888": {
+      "name": "林鼓子",
+      "kana": "はやしここ",
+      "aliases": [],
+      "annict_person_ids": [
+        19627
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0889": {
+      "name": "藤上あやめ",
+      "kana": "ふじかみあやめ",
+      "aliases": [],
+      "annict_person_ids": [
+        31273
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0890": {
+      "name": "森田順平",
+      "kana": "もりたじゅんぺい",
+      "aliases": [],
+      "annict_person_ids": [
+        2372
       ],
       "first_seen": "2027-winter",
       "last_seen": "2027-winter",
