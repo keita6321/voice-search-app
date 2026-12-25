@@ -1,0 +1,1556 @@
+{
+ "generated_at": "2026-12-25T11:38+09:00",
+ "range": {
+  "last7": [
+   "2026-12-18",
+   "2026-12-24"
+  ],
+  "prev7": [
+   "2026-12-11",
+   "2026-12-17"
+  ],
+  "last28": [
+   "2026-11-27",
+   "2026-12-24"
+  ],
+  "search": [
+   "2026-11-25",
+   "2026-12-22"
+  ]
+ },
+ "daily": [
+  {
+   "date": "20261217",
+   "sessions": 23.0,
+   "activeUsers": 23.0,
+   "newUsers": 23.0,
+   "screenPageViews": 35.0,
+   "engagedSessions": 12.0,
+   "userEngagementDuration": 22.0
+  },
+  {
+   "date": "20261221",
+   "sessions": 11.0,
+   "activeUsers": 11.0,
+   "newUsers": 11.0,
+   "screenPageViews": 24.0,
+   "engagedSessions": 11.0,
+   "userEngagementDuration": 58.0
+  },
+  {
+   "date": "20261211",
+   "sessions": 9.0,
+   "activeUsers": 9.0,
+   "newUsers": 9.0,
+   "screenPageViews": 40.0,
+   "engagedSessions": 7.0,
+   "userEngagementDuration": 466.0
+  },
+  {
+   "date": "20261208",
+   "sessions": 8.0,
+   "activeUsers": 8.0,
+   "newUsers": 8.0,
+   "screenPageViews": 13.0,
+   "engagedSessions": 5.0,
+   "userEngagementDuration": 1.0
+  },
+  {
+   "date": "20261204",
+   "sessions": 6.0,
+   "activeUsers": 6.0,
+   "newUsers": 6.0,
+   "screenPageViews": 19.0,
+   "engagedSessions": 6.0,
+   "userEngagementDuration": 207.0
+  },
+  {
+   "date": "20261213",
+   "sessions": 6.0,
+   "activeUsers": 6.0,
+   "newUsers": 6.0,
+   "screenPageViews": 9.0,
+   "engagedSessions": 3.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "date": "20261214",
+   "sessions": 6.0,
+   "activeUsers": 6.0,
+   "newUsers": 6.0,
+   "screenPageViews": 9.0,
+   "engagedSessions": 3.0,
+   "userEngagementDuration": 57.0
+  },
+  {
+   "date": "20261223",
+   "sessions": 6.0,
+   "activeUsers": 6.0,
+   "newUsers": 6.0,
+   "screenPageViews": 12.0,
+   "engagedSessions": 6.0,
+   "userEngagementDuration": 12.0
+  },
+  {
+   "date": "20261209",
+   "sessions": 5.0,
+   "activeUsers": 4.0,
+   "newUsers": 4.0,
+   "screenPageViews": 10.0,
+   "engagedSessions": 4.0,
+   "userEngagementDuration": 110.0
+  },
+  {
+   "date": "20261224",
+   "sessions": 5.0,
+   "activeUsers": 5.0,
+   "newUsers": 3.0,
+   "screenPageViews": 18.0,
+   "engagedSessions": 3.0,
+   "userEngagementDuration": 168.0
+  },
+  {
+   "date": "20261202",
+   "sessions": 4.0,
+   "activeUsers": 4.0,
+   "newUsers": 4.0,
+   "screenPageViews": 7.0,
+   "engagedSessions": 3.0,
+   "userEngagementDuration": 24.0
+  },
+  {
+   "date": "20261210",
+   "sessions": 4.0,
+   "activeUsers": 4.0,
+   "newUsers": 4.0,
+   "screenPageViews": 5.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "date": "20261222",
+   "sessions": 4.0,
+   "activeUsers": 4.0,
+   "newUsers": 4.0,
+   "screenPageViews": 8.0,
+   "engagedSessions": 4.0,
+   "userEngagementDuration": 38.0
+  },
+  {
+   "date": "20261128",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 4.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 40.0
+  },
+  {
+   "date": "20261130",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 4.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 23.0
+  },
+  {
+   "date": "20261203",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 3.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 1.0
+  },
+  {
+   "date": "20261205",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 4.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 17.0
+  },
+  {
+   "date": "20261212",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 4.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 75.0
+  },
+  {
+   "date": "20261216",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 7.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 101.0
+  },
+  {
+   "date": "20261218",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 4.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 33.0
+  },
+  {
+   "date": "20261219",
+   "sessions": 2.0,
+   "activeUsers": 2.0,
+   "newUsers": 2.0,
+   "screenPageViews": 3.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 65.0
+  },
+  {
+   "date": "20261127",
+   "sessions": 1.0,
+   "activeUsers": 1.0,
+   "newUsers": 1.0,
+   "screenPageViews": 2.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 22.0
+  },
+  {
+   "date": "20261129",
+   "sessions": 1.0,
+   "activeUsers": 1.0,
+   "newUsers": 1.0,
+   "screenPageViews": 2.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "date": "20261206",
+   "sessions": 1.0,
+   "activeUsers": 1.0,
+   "newUsers": 0.0,
+   "screenPageViews": 2.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "date": "20261215",
+   "sessions": 1.0,
+   "activeUsers": 1.0,
+   "newUsers": 1.0,
+   "screenPageViews": 1.0,
+   "engagedSessions": 0.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "date": "20261220",
+   "sessions": 1.0,
+   "activeUsers": 1.0,
+   "newUsers": 0.0,
+   "screenPageViews": 1.0,
+   "engagedSessions": 0.0,
+   "userEngagementDuration": 4.0
+  }
+ ],
+ "channel_last7": [
+  {
+   "sessionSourceMedium": "(direct) / (none)",
+   "sessions": 22.0,
+   "engagedSessions": 20.0,
+   "userEngagementDuration": 76.0
+  },
+  {
+   "sessionSourceMedium": "bing / organic",
+   "sessions": 7.0,
+   "engagedSessions": 7.0,
+   "userEngagementDuration": 292.0
+  },
+  {
+   "sessionSourceMedium": "(not set)",
+   "sessions": 2.0,
+   "engagedSessions": 0.0,
+   "userEngagementDuration": 10.0
+  }
+ ],
+ "channel_prev7": [
+  {
+   "sessionSourceMedium": "(direct) / (none)",
+   "sessions": 45.0
+  },
+  {
+   "sessionSourceMedium": "bing / organic",
+   "sessions": 2.0
+  },
+  {
+   "sessionSourceMedium": "google / organic",
+   "sessions": 1.0
+  },
+  {
+   "sessionSourceMedium": "x / social",
+   "sessions": 1.0
+  }
+ ],
+ "landing_last7": [
+  {
+   "landingPage": "/",
+   "sessions": 14.0,
+   "engagementRate": 0.9285714285714286,
+   "userEngagementDuration": 68.0
+  },
+  {
+   "landingPage": "/next",
+   "sessions": 2.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 50.0
+  },
+  {
+   "landingPage": "/ranking",
+   "sessions": 2.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 121.0
+  },
+  {
+   "landingPage": "/about",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/next/ranking",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/privacy",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 2.0
+  },
+  {
+   "landingPage": "/va/0062",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 65.0
+  },
+  {
+   "landingPage": "/va/0070",
+   "sessions": 1.0,
+   "engagementRate": 0.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/va/0124",
+   "sessions": 1.0,
+   "engagementRate": 0.0,
+   "userEngagementDuration": 6.0
+  },
+  {
+   "landingPage": "/va/0163",
+   "sessions": 1.0,
+   "engagementRate": 0.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/work",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 10.0
+  },
+  {
+   "landingPage": "/work/w0f7d3bf6",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/work/w33e2ace5",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/work/w3dc47a36",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 15.0
+  },
+  {
+   "landingPage": "/work/w4aef8908",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 41.0
+  },
+  {
+   "landingPage": "/work/wd23b2710",
+   "sessions": 1.0,
+   "engagementRate": 1.0,
+   "userEngagementDuration": 0.0
+  }
+ ],
+ "pages_last7": [
+  {
+   "pagePath": "/",
+   "screenPageViews": 27.0,
+   "activeUsers": 14.0,
+   "userEngagementDuration": 68.0
+  },
+  {
+   "pagePath": "/next/",
+   "screenPageViews": 4.0,
+   "activeUsers": 2.0,
+   "userEngagementDuration": 34.0
+  },
+  {
+   "pagePath": "/ranking/",
+   "screenPageViews": 4.0,
+   "activeUsers": 2.0,
+   "userEngagementDuration": 42.0
+  },
+  {
+   "pagePath": "/va/0062/",
+   "screenPageViews": 4.0,
+   "activeUsers": 2.0,
+   "userEngagementDuration": 85.0
+  },
+  {
+   "pagePath": "/about/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "pagePath": "/next/ranking/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "pagePath": "/privacy/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 2.0
+  },
+  {
+   "pagePath": "/va/0077/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 25.0
+  },
+  {
+   "pagePath": "/va/0461/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 18.0
+  },
+  {
+   "pagePath": "/work/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 10.0
+  },
+  {
+   "pagePath": "/work/w05812114/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 7.0
+  },
+  {
+   "pagePath": "/work/w0f7d3bf6/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "pagePath": "/work/w33e2ace5/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "pagePath": "/work/w3dc47a36/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 15.0
+  },
+  {
+   "pagePath": "/work/w4aef8908/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 41.0
+  },
+  {
+   "pagePath": "/work/wa9cab2ef/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 16.0
+  },
+  {
+   "pagePath": "/work/wc4798f29/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 9.0
+  },
+  {
+   "pagePath": "/work/wd23b2710/",
+   "screenPageViews": 2.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "pagePath": "/va/0070/",
+   "screenPageViews": 1.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "pagePath": "/va/0124/",
+   "screenPageViews": 1.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 6.0
+  },
+  {
+   "pagePath": "/va/0163/",
+   "screenPageViews": 1.0,
+   "activeUsers": 1.0,
+   "userEngagementDuration": 0.0
+  }
+ ],
+ "events_last7": [
+  {
+   "eventName": "page_view",
+   "eventCount": 70.0,
+   "totalUsers": 31.0
+  },
+  {
+   "eventName": "session_start",
+   "eventCount": 29.0,
+   "totalUsers": 29.0
+  },
+  {
+   "eventName": "first_visit",
+   "eventCount": 28.0,
+   "totalUsers": 28.0
+  },
+  {
+   "eventName": "user_engagement",
+   "eventCount": 19.0,
+   "totalUsers": 14.0
+  },
+  {
+   "eventName": "scroll",
+   "eventCount": 14.0,
+   "totalUsers": 14.0
+  },
+  {
+   "eventName": "ranking_click",
+   "eventCount": 4.0,
+   "totalUsers": 1.0
+  },
+  {
+   "eventName": "cast_click",
+   "eventCount": 1.0,
+   "totalUsers": 1.0
+  },
+  {
+   "eventName": "click",
+   "eventCount": 1.0,
+   "totalUsers": 1.0
+  },
+  {
+   "eventName": "share_x_click",
+   "eventCount": 1.0,
+   "totalUsers": 1.0
+  }
+ ],
+ "events_prev7": [
+  {
+   "eventName": "page_view",
+   "eventCount": 105.0
+  },
+  {
+   "eventName": "first_visit",
+   "eventCount": 49.0
+  },
+  {
+   "eventName": "session_start",
+   "eventCount": 49.0
+  },
+  {
+   "eventName": "scroll",
+   "eventCount": 30.0
+  },
+  {
+   "eventName": "user_engagement",
+   "eventCount": 21.0
+  },
+  {
+   "eventName": "ranking_click",
+   "eventCount": 4.0
+  },
+  {
+   "eventName": "cast_click",
+   "eventCount": 1.0
+  },
+  {
+   "eventName": "click",
+   "eventCount": 1.0
+  },
+  {
+   "eventName": "search",
+   "eventCount": 1.0
+  },
+  {
+   "eventName": "share_x_click",
+   "eventCount": 1.0
+  },
+  {
+   "eventName": "va_open",
+   "eventCount": 1.0
+  }
+ ],
+ "quote_posts_last28": [
+  {
+   "sessionManualAdContent": "wa147cdd6_va0077_now_20261204",
+   "landingPage": "/va/0077",
+   "sessions": 4.0,
+   "engagedSessions": 4.0
+  },
+  {
+   "sessionManualAdContent": "w0c6a4395_va0098_now_20261209",
+   "landingPage": "/va/0098",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionManualAdContent": "wa9a48897_va0062_now_20261127",
+   "landingPage": "/va/0062",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/va/0062",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionManualAdContent": "w0c6a4395_va0226_next_20261204",
+   "landingPage": "/va/0226",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionManualAdContent": "w1bf13874_va0234_icon_20261128",
+   "landingPage": "/va/0234",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionManualAdContent": "w9d976cd6_va0177_now_20261201",
+   "landingPage": "/va/0177",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionManualAdContent": "wa99c7a75_va0054_now_20261209",
+   "landingPage": "/va/0054",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionManualAdContent": "wa99c7a75_va0275_now_20261206",
+   "landingPage": "/va/0275",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  }
+ ],
+ "x_posts_last28": [
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa147cdd6_va0077_now_20261204",
+   "landingPage": "/va/0077",
+   "sessions": 4.0,
+   "engagedSessions": 4.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w0c6a4395_va0098_now_20261209",
+   "landingPage": "/va/0098",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa9a48897_va0062_now_20261127",
+   "landingPage": "/va/0062",
+   "sessions": 2.0,
+   "engagedSessions": 2.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "(not set)",
+   "landingPage": "/va/0062",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w0c6a4395_va0226_next_20261204",
+   "landingPage": "/va/0226",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w1bf13874_va0234_icon_20261128",
+   "landingPage": "/va/0234",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "w9d976cd6_va0177_now_20261201",
+   "landingPage": "/va/0177",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa99c7a75_va0054_now_20261209",
+   "landingPage": "/va/0054",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  },
+  {
+   "sessionCampaignName": "quote",
+   "sessionManualAdContent": "wa99c7a75_va0275_now_20261206",
+   "landingPage": "/va/0275",
+   "sessions": 1.0,
+   "engagedSessions": 1.0
+  }
+ ],
+ "japan_channel_last7": [
+  {
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 6.0,
+   "engagedSessions": 6.0,
+   "userEngagementDuration": 292.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 2.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 10.0
+  }
+ ],
+ "japan_channel_prev7": [
+  {
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 3.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "sessions": 1.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Organic Social",
+   "sessions": 1.0
+  }
+ ],
+ "japan_landing_last7": [
+  {
+   "landingPage": "/next",
+   "sessions": 2.0,
+   "engagedSessions": 2.0,
+   "userEngagementDuration": 50.0
+  },
+  {
+   "landingPage": "/ranking",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 121.0
+  },
+  {
+   "landingPage": "/va/0062",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 65.0
+  },
+  {
+   "landingPage": "/work",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 10.0
+  },
+  {
+   "landingPage": "/work/w0f7d3bf6",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "landingPage": "/work/w3dc47a36",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 15.0
+  },
+  {
+   "landingPage": "/work/w4aef8908",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 41.0
+  }
+ ],
+ "japan_events_last7": [
+  {
+   "eventName": "page_view",
+   "eventCount": 28.0
+  },
+  {
+   "eventName": "user_engagement",
+   "eventCount": 12.0
+  },
+  {
+   "eventName": "session_start",
+   "eventCount": 8.0
+  },
+  {
+   "eventName": "first_visit",
+   "eventCount": 7.0
+  },
+  {
+   "eventName": "ranking_click",
+   "eventCount": 4.0
+  },
+  {
+   "eventName": "scroll",
+   "eventCount": 2.0
+  },
+  {
+   "eventName": "cast_click",
+   "eventCount": 1.0
+  },
+  {
+   "eventName": "click",
+   "eventCount": 1.0
+  },
+  {
+   "eventName": "share_x_click",
+   "eventCount": 1.0
+  }
+ ],
+ "direct_detail_last7": [
+  {
+   "date": "20261218",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Glenview",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261218",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Las Rozas de Madrid",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 33.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261219",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Beijing",
+   "landingPage": "/va/0070",
+   "sessions": 1.0,
+   "engagedSessions": 0.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "(not set)",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 4.0,
+   "newUsers": 0.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Birmingham",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Glenview",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Wickliffe",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Edge",
+   "city": "Council Bluffs",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Firefox",
+   "city": "(not set)",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "desktop",
+   "browser": "Firefox",
+   "city": "Boardman",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 4.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "mobile",
+   "browser": "Chrome",
+   "city": "Glenview",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261221",
+   "deviceCategory": "mobile",
+   "browser": "Safari",
+   "city": "Glenview",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261222",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "(not set)",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 21.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261222",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Beijing",
+   "landingPage": "/ranking",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261222",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "New York",
+   "landingPage": "/",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 2.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261223",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "(not set)",
+   "landingPage": "/about",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261223",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "(not set)",
+   "landingPage": "/next/ranking",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261223",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "(not set)",
+   "landingPage": "/privacy",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 2.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261223",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Beijing",
+   "landingPage": "/work/wd23b2710",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261223",
+   "deviceCategory": "mobile",
+   "browser": "Safari",
+   "city": "(not set)",
+   "landingPage": "/work",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 10.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261223",
+   "deviceCategory": "mobile",
+   "browser": "Safari",
+   "city": "(not set)",
+   "landingPage": "/work/w0f7d3bf6",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261224",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Beijing",
+   "landingPage": "/va/0163",
+   "sessions": 1.0,
+   "engagedSessions": 0.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  },
+  {
+   "date": "20261224",
+   "deviceCategory": "desktop",
+   "browser": "Chrome",
+   "city": "Beijing",
+   "landingPage": "/work/w33e2ace5",
+   "sessions": 1.0,
+   "engagedSessions": 1.0,
+   "userEngagementDuration": 0.0,
+   "newUsers": 1.0
+  }
+ ],
+ "device_last7": [
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "deviceCategory": "desktop",
+   "operatingSystem": "Windows",
+   "sessions": 16.0,
+   "userEngagementDuration": 39.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Organic Search",
+   "deviceCategory": "desktop",
+   "operatingSystem": "Windows",
+   "sessions": 7.0,
+   "userEngagementDuration": 292.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "deviceCategory": "desktop",
+   "operatingSystem": "Linux",
+   "sessions": 3.0,
+   "userEngagementDuration": 27.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "deviceCategory": "mobile",
+   "operatingSystem": "iOS",
+   "sessions": 3.0,
+   "userEngagementDuration": 10.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "deviceCategory": "mobile",
+   "operatingSystem": "Android",
+   "sessions": 1.0,
+   "userEngagementDuration": 0.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Unassigned",
+   "deviceCategory": "desktop",
+   "operatingSystem": "Macintosh",
+   "sessions": 1.0,
+   "userEngagementDuration": 4.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Unassigned",
+   "deviceCategory": "desktop",
+   "operatingSystem": "Windows",
+   "sessions": 1.0,
+   "userEngagementDuration": 6.0
+  }
+ ],
+ "search_queries": [
+  {
+   "query": "2027年冬アニメ",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "query": "anime voice actors",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 90
+  },
+  {
+   "query": "この恋に気づいて アニメ 声優",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 50
+  },
+  {
+   "query": "アニメキャスト",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 83
+  },
+  {
+   "query": "アニメキャラ 声優",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 97
+  },
+  {
+   "query": "アニメキャラクター 声優",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 95
+  },
+  {
+   "query": "アニメキャラクター声優",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 98
+  },
+  {
+   "query": "アニメキャラ声優",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 92
+  },
+  {
+   "query": "声優共演検索",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 66
+  },
+  {
+   "query": "日差敦",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  }
+ ],
+ "search_pages": [
+  {
+   "page": "https://animecastnow.com/va/0044/",
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 3.5
+  },
+  {
+   "page": "https://animecastnow.com/",
+   "clicks": 0,
+   "impressions": 38,
+   "ctr": 0,
+   "position": 27.605263157894736
+  },
+  {
+   "page": "https://animecastnow.com/va/0050/",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://animecastnow.com/va/0190/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 87
+  },
+  {
+   "page": "https://animecastnow.com/va/0548/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "page": "https://animecastnow.com/next/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "page": "https://animecastnow.com/va/0089/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://animecastnow.com/va/0188/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "page": "https://animecastnow.com/va/0196/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "page": "https://animecastnow.com/va/0219/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "page": "https://animecastnow.com/va/0231/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "page": "https://animecastnow.com/va/0292/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "page": "https://animecastnow.com/va/0328/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "page": "https://animecastnow.com/va/0343/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "page": "https://animecastnow.com/va/0391/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "page": "https://animecastnow.com/va/0471/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "page": "https://animecastnow.com/va/0580/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "page": "https://animecastnow.com/va/0657/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "page": "https://animecastnow.com/va/0735/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  }
+ ],
+ "search_daily": [
+  {
+   "date": "2026-11-25",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 11.25
+  },
+  {
+   "date": "2026-11-26",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-11-27",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-11-28",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-11-29",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "date": "2026-11-30",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-01",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "date": "2026-12-02",
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 6.857142857142857
+  },
+  {
+   "date": "2026-12-03",
+   "clicks": 0,
+   "impressions": 17,
+   "ctr": 0,
+   "position": 7.705882352941177
+  },
+  {
+   "date": "2026-12-04",
+   "clicks": 0,
+   "impressions": 5,
+   "ctr": 0,
+   "position": 24
+  },
+  {
+   "date": "2026-12-05",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 83
+  },
+  {
+   "date": "2026-12-06",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-07",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-08",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 87.5
+  },
+  {
+   "date": "2026-12-09",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "date": "2026-12-10",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "date": "2026-12-11",
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 1
+  },
+  {
+   "date": "2026-12-12",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 66
+  },
+  {
+   "date": "2026-12-13",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-14",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 83
+  },
+  {
+   "date": "2026-12-15",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "date": "2026-12-16",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-17",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-18",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-19",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-20",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-21",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-22",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 87
+  }
+ ]
+}

@@ -1,72 +1,78 @@
-# アクセスのまとめ（2026-12-17〜2026-12-23）
+# アクセスのまとめ（2026-12-18〜2026-12-24）
 
-作成：2026-12-24T11:45+09:00（GA4 は昨日まで、Search Console は 2026-11-24〜2026-12-21）
+作成：2026-12-25T11:38+09:00（GA4 は昨日まで、Search Console は 2026-11-25〜2026-12-22）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 6（前週比 +20%）／エンゲージ 6
+- セッション 8（前週比 +60%）／エンゲージ 8
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| Organic Search | 4 | 4 | 130 |
+| Organic Search | 6 | 6 | 292 |
 | Direct | 2 | 2 | 10 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
 | /next | 2 | 2 | 50 |
+| /ranking | 1 | 1 | 121 |
 | /va/0062 | 1 | 1 | 65 |
 | /work | 1 | 1 | 10 |
 | /work/w0f7d3bf6 | 1 | 1 | 0 |
 | /work/w3dc47a36 | 1 | 1 | 15 |
+| /work/w4aef8908 | 1 | 1 | 41 |
 
 イベント：
 | イベント | 回数 |
 |---|---|
+| ranking_click | 4 |
 | scroll | 2 |
+| cast_click | 1 |
 | click | 1 |
 | share_x_click | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 49（前週比 +63%）
-- ユーザー 49（前週比 +63%）／うち新規 48
-- ページの表示 87（前週比 +16%）
-- エンゲージのあったセッション 36（前週比 +112%）
-- 1セッションあたりの滞在 5秒
+- セッション 31（前週比 -37%）
+- ユーザー 31（前週比 -37%）／うち新規 28
+- ページの表示 70（前週比 -33%）
+- エンゲージのあったセッション 27（前週比 -4%）
+- 1セッションあたりの滞在 12秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 43 | 31 |
-| bing / organic | 5 | 5 |
-| (not set) | 1 | 0 |
+| (direct) / (none) | 22 | 20 |
+| bing / organic | 7 | 7 |
+| (not set) | 2 | 0 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 17 | 88.2% | 4 |
+| / | 14 | 92.9% | 5 |
 | /next | 2 | 100.0% | 25 |
+| /ranking | 2 | 100.0% | 60 |
 | /about | 1 | 100.0% | 0 |
 | /next/ranking | 1 | 100.0% | 0 |
 | /privacy | 1 | 100.0% | 2 |
-| /ranking | 1 | 100.0% | 0 |
-| /va/0038 | 1 | 100.0% | 9 |
 | /va/0062 | 1 | 100.0% | 65 |
 | /va/0070 | 1 | 0.0% | 0 |
-| /va/0159 | 1 | 100.0% | 7 |
-| /va/0251 | 1 | 0.0% | 0 |
-| /va/0258 | 1 | 0.0% | 0 |
-| /va/0285 | 1 | 0.0% | 0 |
-| /va/0311 | 1 | 0.0% | 0 |
-| /va/0338 | 1 | 100.0% | 6 |
+| /va/0124 | 1 | 0.0% | 6 |
+| /va/0163 | 1 | 0.0% | 0 |
+| /work | 1 | 100.0% | 10 |
+| /work/w0f7d3bf6 | 1 | 100.0% | 0 |
+| /work/w33e2ace5 | 1 | 100.0% | 0 |
+| /work/w3dc47a36 | 1 | 100.0% | 15 |
+| /work/w4aef8908 | 1 | 100.0% | 41 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 87 | 75 | 49 |
-| first_visit | 48 | 30 | 48 |
-| session_start | 48 | 30 | 48 |
-| scroll | 27 | 18 | 27 |
-| user_engagement | 15 | 19 | 14 |
+| page_view | 70 | 105 | 31 |
+| session_start | 29 | 49 | 29 |
+| first_visit | 28 | 49 | 28 |
+| user_engagement | 19 | 21 | 14 |
+| scroll | 14 | 30 | 14 |
+| ranking_click | 4 | 4 | 1 |
+| cast_click | 1 | 1 | 1 |
 | click | 1 | 1 | 1 |
 | share_x_click | 1 | 1 | 1 |
 
@@ -99,31 +105,6 @@
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
-| 20261217 | desktop | Edge | Council Bluffs | / | 2 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0038 | 1 | 2 |
-| 20261217 | desktop | Chrome | Beijing | /va/0159 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0251 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0258 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0285 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0311 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0338 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0359 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0366 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0398 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0450 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0565 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /va/0602 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/w3169ff49 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/w5efee14c | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/w6503b0fc | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/wa147cdd6 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/wa1c52218 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/wb8306cf8 | 1 | 0 |
-| 20261217 | desktop | Chrome | Beijing | /work/wec2855ab | 1 | 0 |
-| 20261217 | desktop | Chrome | Buffalo | / | 1 | 0 |
-| 20261217 | desktop | Chrome | Haikou | /va/0159 | 1 | 7 |
-| 20261217 | desktop | Chrome | Wuhan | /va/0038 | 1 | 7 |
-| 20261217 | desktop | Chrome | Wuhan | /va/0338 | 1 | 6 |
 | 20261218 | desktop | Chrome | Glenview | / | 1 | 0 |
 | 20261218 | desktop | Chrome | Las Rozas de Madrid | / | 1 | 33 |
 | 20261219 | desktop | Chrome | Beijing | /va/0070 | 1 | 0 |
@@ -139,54 +120,62 @@
 | 20261222 | desktop | Chrome | (not set) | / | 1 | 21 |
 | 20261222 | desktop | Chrome | Beijing | /ranking | 1 | 0 |
 | 20261222 | desktop | Chrome | New York | / | 1 | 2 |
+| 20261223 | desktop | Chrome | (not set) | /about | 1 | 0 |
+| 20261223 | desktop | Chrome | (not set) | /next/ranking | 1 | 0 |
+| 20261223 | desktop | Chrome | (not set) | /privacy | 1 | 2 |
+| 20261223 | desktop | Chrome | Beijing | /work/wd23b2710 | 1 | 0 |
+| 20261223 | mobile | Safari | (not set) | /work | 1 | 10 |
+| 20261223 | mobile | Safari | (not set) | /work/w0f7d3bf6 | 1 | 0 |
+| 20261224 | desktop | Chrome | Beijing | /va/0163 | 1 | 0 |
+| 20261224 | desktop | Chrome | Beijing | /work/w33e2ace5 | 1 | 0 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 37 | 61 |
-| Organic Search | desktop | Windows | 5 | 130 |
+| Direct | desktop | Windows | 16 | 39 |
+| Organic Search | desktop | Windows | 7 | 292 |
 | Direct | desktop | Linux | 3 | 27 |
 | Direct | mobile | iOS | 3 | 10 |
 | Direct | mobile | Android | 1 | 0 |
 | Unassigned | desktop | Macintosh | 1 | 4 |
+| Unassigned | desktop | Windows | 1 | 6 |
 
-## Google 検索（2026-11-24〜2026-12-21）
-- クリック 1／表示 66
+## Google 検索（2026-11-25〜2026-12-22）
+- クリック 1／表示 52
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
 |---|---|---|---|
-| 日差敦 | 0 | 2 | 10 |
 | 2027年冬アニメ | 0 | 1 | 15 |
-| fx戦士くるみちゃん プライム | 0 | 1 | 11 |
+| anime voice actors | 0 | 1 | 90 |
+| この恋に気づいて アニメ 声優 | 0 | 1 | 50 |
 | アニメキャスト | 0 | 1 | 83 |
+| アニメキャラ 声優 | 0 | 1 | 97 |
+| アニメキャラクター 声優 | 0 | 1 | 95 |
+| アニメキャラクター声優 | 0 | 1 | 98 |
+| アニメキャラ声優 | 0 | 1 | 92 |
 | 声優共演検索 | 0 | 1 | 66 |
-| 柚木玲奈 転生 | 0 | 1 | 37 |
-| 生徒会にも穴はある 声優 | 0 | 1 | 10 |
-| 矢 鹿まや 生天目 | 0 | 1 | 9 |
-| 超条先輩 アマプラ | 0 | 1 | 10 |
-| 風を継ぐもの アニメ いつから | 0 | 1 | 9 |
+| 日差敦 | 0 | 1 | 15 |
 
 ### ページ
 | ページ | クリック | 表示 | 平均順位 |
 |---|---|---|---|
 | https://animecastnow.com/va/0044/ | 1 | 2 | 3.5 |
-| https://animecastnow.com/ | 0 | 35 | 16.5 |
-| https://animecastnow.com/va/0050/ | 0 | 5 | 9 |
+| https://animecastnow.com/ | 0 | 38 | 27.6 |
+| https://animecastnow.com/va/0050/ | 0 | 3 | 10 |
 | https://animecastnow.com/va/0190/ | 0 | 2 | 87 |
 | https://animecastnow.com/va/0548/ | 0 | 2 | 2 |
-| https://animecastnow.com/va/0735/ | 0 | 2 | 10 |
-| https://animecastnow.com/work/w1bf13874/ | 0 | 2 | 9 |
-| https://animecastnow.com/work/wf0774604/ | 0 | 2 | 10 |
 | https://animecastnow.com/next/ | 0 | 1 | 15 |
-| https://animecastnow.com/ranking/ | 0 | 1 | 4 |
 | https://animecastnow.com/va/0089/ | 0 | 1 | 3 |
-| https://animecastnow.com/va/0100/ | 0 | 1 | 2 |
 | https://animecastnow.com/va/0188/ | 0 | 1 | 5 |
 | https://animecastnow.com/va/0196/ | 0 | 1 | 7 |
 | https://animecastnow.com/va/0219/ | 0 | 1 | 8 |
 | https://animecastnow.com/va/0231/ | 0 | 1 | 6 |
-| https://animecastnow.com/va/0236/ | 0 | 1 | 6 |
 | https://animecastnow.com/va/0292/ | 0 | 1 | 3 |
 | https://animecastnow.com/va/0328/ | 0 | 1 | 10 |
 | https://animecastnow.com/va/0343/ | 0 | 1 | 4 |
+| https://animecastnow.com/va/0391/ | 0 | 1 | 2 |
+| https://animecastnow.com/va/0471/ | 0 | 1 | 2 |
+| https://animecastnow.com/va/0580/ | 0 | 1 | 11 |
+| https://animecastnow.com/va/0657/ | 0 | 1 | 9 |
+| https://animecastnow.com/va/0735/ | 0 | 1 | 15 |
