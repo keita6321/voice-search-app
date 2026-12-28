@@ -7821,8 +7821,8 @@
         480
       ],
       "first_seen": "2027-winter",
-      "last_seen": "2027-winter",
-      "status": "upcoming",
+      "last_seen": "2026-autumn",
+      "status": "active",
       "redirect_to": null
     },
     "va0655": {
@@ -10645,6 +10645,54 @@
       "aliases": [],
       "annict_person_ids": [
         2372
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0891": {
+      "name": "堀籠沙耶",
+      "kana": "ほりごめさや",
+      "aliases": [],
+      "annict_person_ids": [
+        24249
+      ],
+      "first_seen": "2026-autumn",
+      "last_seen": "2026-autumn",
+      "status": "active",
+      "redirect_to": null
+    },
+    "va0892": {
+      "name": "神奈延年",
+      "kana": "かんなのぶとし",
+      "aliases": [],
+      "annict_person_ids": [
+        1357
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0893": {
+      "name": "小島幸子",
+      "kana": "こじまさちこ",
+      "aliases": [],
+      "annict_person_ids": [
+        642
+      ],
+      "first_seen": "2027-winter",
+      "last_seen": "2027-winter",
+      "status": "upcoming",
+      "redirect_to": null
+    },
+    "va0894": {
+      "name": "千葉進歩",
+      "kana": "ちばすすむ",
+      "aliases": [],
+      "annict_person_ids": [
+        1197
       ],
       "first_seen": "2027-winter",
       "last_seen": "2027-winter",
