@@ -58,7 +58,7 @@ function characterLength(value) {
 
 function makeDescription(actor, roles, works, label) {
   const prefix = `${actor.name}さんが${label}で出演する${roles.length}作品`;
-  const suffix = 'と、配信中のVODをまとめて確認。';
+  const suffix = 'と、見られるVODをまとめて確認。';
   const listStart = `${prefix}（`;
   const titleNames = [...new Set(roles.map(role => works[role.work_id].title))];
   const available = Math.max(0, 110 - characterLength(`${listStart}）${suffix}`));
@@ -323,6 +323,8 @@ try {
 }
 const md = date => { const [, m, d] = String(date).split('-').map(Number); return `${m}/${d}`; };
 const escHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// season を書いたお知らせは、そのシーズンが今期のあいだだけ出す
+news = news.filter(n => !n.season || n.season === data.season);
 const latestNews = news[0];
 // 「最終更新」の置き場所。'sub'：シーズン表記の行の続き／'h1'：見出しのすぐ下に1行／'search'：検索窓の下に小さく
 const UPDATE_DATE_STYLE = process.env.UPDATE_DATE_STYLE || 'sub';
@@ -503,7 +505,7 @@ const featured = Object.entries(data.works)
     // 運営者のひとことの最初の一文（カードに引用として出す）
     const ownerNote = ownerNoteOf(title);
     const quote = ownerNote ? String(ownerNote.comment).split('。')[0] + '。' : '';
-    return { id, title, t1: main, t2: sub, partner, owner: Boolean(ownerNote), quote, genre: plate.key, label: plate.label, cast, castCount: castAll.length };
+    return { id, title, t1: main, t2: sub, start: work.start_date ?? null, partner, owner: Boolean(ownerNote), quote, genre: plate.key, label: plate.label, cast, castCount: castAll.length };
   })
   .sort((a, b) => (pickRank(a.title) - pickRank(b.title) || 0) || Number(b.owner) - Number(a.owner) || Number(Boolean(b.partner)) - Number(Boolean(a.partner)) || b.castCount - a.castCount)
   .slice(0, FEATURED_MAX)
@@ -515,7 +517,7 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
-const articleContext = { data, notes, past: pastWorksOf, prevSeasons, seasonLabel: label, seasonLabelOf: seasonLabel, nextLabel: next ? seasonLabel(next.season) : '', origin, ogImage, aboutHtml, partnerLinks, partnerServices };
+const articleContext = { data, notes, past: pastWorksOf, prevSeasons, seasonLabel: label, seasonLabelOf: seasonLabel, nextLabel: next ? seasonLabel(next.season) : '', nextHasCast: Boolean(next?.voice_actors.length), origin, ogImage, aboutHtml, partnerLinks, partnerServices };
 // X 運用ツール（オーナー専用。noindex、サイトマップにも入れない）
 await mkdir(path.join(root, 'tools', 'x'), { recursive: true });
 await writeFile(path.join(root, 'tools', 'x', 'index.html'), xToolsPage({ data, next, castLog, origin, past: pastWorksOf, ownerNoteOf, seasonLabel: label, nextLabel: next ? seasonLabel(next.season) : '' }));
@@ -557,7 +559,8 @@ for (const file of (await readdir(archiveDir)).filter(name => name.endsWith('.js
   const seasonCtx = { ...articleContext, data: archivedData, seasonLabel: seasonLabel(season), archived };
   await mkdir(path.join(root, 'season', season), { recursive: true });
   await writeFile(path.join(root, 'season', season, 'index.html'), seasonPage(seasonCtx));
-  seasonUrls.push(`${origin}/season/${season}/`);
+  // 終わったシーズンは noindex なので、サイトマップにも入れない
+  if (!archived) seasonUrls.push(`${origin}/season/${season}/`);
   if (archived) works.push(...workPages({ ...seasonCtx, skip: liveWorkIds }));
 }
 for (const { id, html } of works) {

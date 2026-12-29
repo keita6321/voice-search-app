@@ -142,7 +142,7 @@ def main() -> int:
         items = roles_by_work(actor, current["works"], True)
         if items:
             kicker = season_label(current["season"])
-            count_label = f"今期 {len(items)}作品に出演中"
+            count_label = f"今期 {len(items)}作品に出演"
         elif actor_id in next_by_id and upcoming:
             actor = next_by_id[actor_id]
             items = roles_by_work(actor, upcoming["works"], False)

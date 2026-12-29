@@ -324,7 +324,9 @@ const PARTNER_OFFERS={'Amazon Prime Video':{cta:'30日間無料で試す',note:'
 const PARTNER_NOTES=Object.fromEntries(Object.entries(PARTNER_OFFERS).map(([k,v])=>[k,v.note]));
 // 作品ごとのボタン：「この作品は○○で配信中」＋「30日間無料で試す」（見放題かレンタルかはわからないので、無料で見られるとは書かない）
 // 無料体験のないサービス（Hulu）は cta を null にして「○○で見る」にする
-const workCtaHtml=p=>PARTNER_OFFERS[p]?`<b>この作品は${esc(serviceLabel(p))}で配信中</b><small>${esc(PARTNER_OFFERS[p].cta||`${serviceLabel(p)}で見る`)}</small>`:esc(ctaText(p));
+// 放送が始まっていない作品は「配信予定」と書く
+const notStarted=date=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')&&Date.parse(date+'T00:00:00+09:00')>Date.now();
+const workCtaHtml=(p,date)=>PARTNER_OFFERS[p]?`<b>この作品は${esc(serviceLabel(p))}で配信${notStarted(date)?'予定':'中'}</b><small>${esc(PARTNER_OFFERS[p].cta||`${serviceLabel(p)}で見る`)}</small>`:esc(ctaText(p));
 const ctaText=p=>PARTNER_OFFERS[p]?.cta?`${serviceLabel(p)}を${PARTNER_OFFERS[p].cta}`:`${serviceLabel(p)}で見る`;
 // この声優の今期の出演作を、提携サービスで何作品見られるか（いちばん多い提携サービス）
 function partnerFor(a){
@@ -361,7 +363,7 @@ function workRowHtml(a,r){
     ?`<a class="wtag p" href="${esc(v.url)}" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" data-ga-position="${i+1}" data-ga-page-type="${pageType}" target="_blank" rel="sponsored noopener">${esc(SHORT_LABEL[v.provider]||serviceLabel(v.provider))}</a>`
     :`<span class="wtag">${esc(SHORT_LABEL[v.provider]||serviceLabel(v.provider))}</span>`).join('');
   const more=vl.length>2?`<a class="wmore" href="/work/${esc(r.work_id)}/">ほか${vl.length-2}社</a>`:'';
-  return `<li class="wrow" style="--wc:${p.c}"><span class="wic" style="color:${p.c}">${plateIcon(p.i,'')}</span><div class="wtx"><a class="wtitle" href="/work/${esc(r.work_id)}/">${esc(w.title)}</a><div class="wl2"><span class="wrole"><b>${esc(roleNames)}</b> 役</span><span class="wsv">${vl.length?tags+more:'<span class="wnone">配信なし</span>'}</span></div></div><a class="wchev" href="/work/${esc(r.work_id)}/" aria-label="${esc(w.title)}の作品ページ">›</a></li>`;
+  return `<li class="wrow" style="--wc:${p.c}"><span class="wic" style="color:${p.c}">${plateIcon(p.i,'')}</span><div class="wtx"><a class="wtitle" href="/work/${esc(r.work_id)}/">${esc(w.title)}</a><div class="wl2"><span class="wrole"><b>${esc(roleNames)}</b> 役</span><span class="wsv">${notStarted(w.start_date)?`<span class="wnone">${+w.start_date.slice(5,7)}/${+w.start_date.slice(8)}〜</span>`:''}${vl.length?tags+more:'<span class="wnone">配信なし</span>'}</span></div></div><a class="wchev" href="/work/${esc(r.work_id)}/" aria-label="${esc(w.title)}の作品ページ">›</a></li>`;
 }
 // この声優の今期の出演作を、いちばん多く見られる配信サービス
 // A8 で発行された ABEMA の広告コード。A8 の規約で、文言・属性を含めて改変しない（scripts/articles.mjs の RAW_AD_CODES と同じもの）
@@ -393,7 +395,7 @@ const serviceLabel=name=>SERVICE_LABEL[name]||name;
 function vodLinksHtml(w,r,a){
   const partners=w.vod_links.filter(v=>PARTNER_SERVICES.has(v.provider)).sort((a,b)=>partnerRank(a.provider)-partnerRank(b.provider)),others=w.vod_links.filter(v=>!PARTNER_SERVICES.has(v.provider));
   const pageType=location.pathname.startsWith('/va/')?'va_detail':'home';
-  return partners.map((v,index)=>`<a class="vod" href="${esc(v.url)}" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" data-ga-position="${index+1}" data-ga-page-type="${pageType}" target="_blank" rel="sponsored noopener"><span class="vod-txt">${workCtaHtml(v.provider)}</span><i class="vod-go" aria-hidden="true">↗</i></a>`).join('')
+  return partners.map((v,index)=>`<a class="vod" href="${esc(v.url)}" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(r.work_id)}" data-ga-work-title="${esc(w.title)}" data-ga-va-id="${esc(a.actor_id)}" data-ga-va-name="${esc(a.name)}" data-ga-position="${index+1}" data-ga-page-type="${pageType}" target="_blank" rel="sponsored noopener"><span class="vod-txt">${workCtaHtml(v.provider,w.start_date)}</span><i class="vod-go" aria-hidden="true">↗</i></a>`).join('')
     +(others.length?`<p class="vod-others"><span>${partners.length?'ほかの配信':'配信'}</span>${esc(others.map(v=>serviceLabel(v.provider)).join('・'))}</p>`:'');
 }
 let VIEW='current',D,A=[],N=null,NEXT_LABEL='',CURRENT_COUNT=0,WORK_COUNT=0,SERVICES=[],selectedService='',SERVICE_WORK_COUNTS={};
@@ -479,13 +481,13 @@ function renderFeature(f){
   }
   // 特集：リンク先のページと同じ数え方で、中身がひと目でわかる数字を出す
   if((D.voice_actors||[]).length){tiles.push(['ranking','/ranking/','出演本数ランキング','今期の1位は誰？','ランキングを見る','c2'])}
-  if(SEQ_N>0)tiles.push(['sequel','/sequel/',`続編${SEQ_N}作品`,'冬までに予習','前のシーズンを見る','c3']);
+  if(SEQ_N>0)tiles.push(['sequel','/sequel/',`続編${SEQ_N}作品`,'見る前に予習','前のシーズンを見る','c3']);
   if((D.voice_actors||[]).length)tiles.push(['costar','/costar/','今期の共演コンビ','名コンビは誰？','共演の多い2人を見る','c4']);
   // 来期のカウントダウンは数字を大きく（数字だけ em。ほかは esc 済みの固定文言）
   if(tiles.length){h+=`<nav class="specials" aria-label="特集">`+tiles.map(([k,href,sm,b,sp,c],i)=>{const go=`<span>${esc(sp)}<i aria-hidden="true">→</i></span>`;const big=k==='next'?`<b>${b}</b>`:`<b>${esc(b)}</b>`;return `<a class="sp ${c}" href="${href}" data-ga-event="special_click" data-ga-target="${k}" data-ga-position="${i+1}" data-ga-page-type="home">${SP_DECO[k]||''}<small>${esc(sm)}</small>${k==='next'?`<span class="sp-row">${big}${go}</span>`:big+go}</a>`}).join('')+`</nav>`;
     h+=`<details class="more-sp"><summary>ほかの特集を見る</summary><div>${N?`<a href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="home">${esc(NEXT_LABEL)}の出演本数ランキング</a>`:''}<a href="/vod/" data-ga-event="special_click" data-ga-target="vod" data-ga-page-type="home">配信サービス別の作品数</a><a href="/work/" data-ga-event="special_click" data-ga-target="work" data-ga-page-type="home">作品一覧（配信はどこ？）</a></div></details>`;}
   if(f?.works?.length){
-    h+=`<div class="feature-h">今期の注目作品<a href="/work/">作品一覧 →</a></div><div class="feature-wrap"><button type="button" class="feature-nav prev" data-dir="-1" aria-label="前の作品">‹</button><button type="button" class="feature-nav next" data-dir="1" aria-label="次の作品">›</button><div class="feature-car" id="feature-car">`+f.works.map((w,i)=>`<a class="feature-card" href="/work/${esc(w.id)}/" data-ga-event="feature_click" data-ga-work-id="${esc(w.id)}" data-ga-work-title="${esc(w.title)}" data-ga-position="${i+1}" data-ga-page-type="home_feature">${plateHtml(w)}<span class="feature-body"><strong>${esc(w.title)}</strong>${w.owner?`<span class="feature-owner">運営者のひとことあり</span>`:''}${w.partner?`<span class="feature-chip">${esc(serviceLabel(w.partner))}で配信中</span>`:''}</span></a>`).join('')+`</div></div>`;
+    h+=`<div class="feature-h">今期の注目作品<a href="/work/">作品一覧 →</a></div><div class="feature-wrap"><button type="button" class="feature-nav prev" data-dir="-1" aria-label="前の作品">‹</button><button type="button" class="feature-nav next" data-dir="1" aria-label="次の作品">›</button><div class="feature-car" id="feature-car">`+f.works.map((w,i)=>`<a class="feature-card" href="/work/${esc(w.id)}/" data-ga-event="feature_click" data-ga-work-id="${esc(w.id)}" data-ga-work-title="${esc(w.title)}" data-ga-position="${i+1}" data-ga-page-type="home_feature">${plateHtml(w)}<span class="feature-body"><strong>${esc(w.title)}</strong>${w.owner?`<span class="feature-owner">運営者のひとことあり</span>`:''}${w.partner?`<span class="feature-chip">${esc(serviceLabel(w.partner))}で配信${notStarted(w.start)?'予定':'中'}</span>`:''}</span></a>`).join('')+`</div></div>`;
   }
   el.innerHTML=h;
   const car=$('#feature-car');
@@ -532,7 +534,7 @@ Promise.all([fetch('/data.json').then(r=>r.json()),nextData]).then(([d,n])=>{
   $('#hero-count').textContent=`${CURRENT_COUNT}名・${WORK_COUNT}作品の出演作と配信先`;
   if(N){
     const short=x=>{const [yy,ss]=x.split('-');return `${yy}${SEASON_NAMES[ss]||ss}`};
-    $('#sw-cur').textContent=short(d.season)+'・放送中';$('#sw-next').textContent=short(N.season)+'・キャスト発表中';$('#season-switch').hidden=false;
+    $('#sw-cur').textContent=short(d.season)+(Object.values(d.works).some(w=>notStarted(w.start_date))?'・順次放送開始':'・放送中');$('#sw-next').textContent=short(N.season)+'・キャスト発表中';$('#season-switch').hidden=false;
     {const [ny,ns]=N.season.split('-');const days=Math.ceil((Date.parse(`${ny}-${String(SEASON_START_MONTH[ns]+1).padStart(2,'0')}-01T00:00:00+09:00`)-Date.now())/864e5);if(days>0){$('#sw-badge').textContent=`あと${days}日`;$('#sw-badge').hidden=false}}
     if(new URLSearchParams(location.search).get('view')==='next')VIEW='next';
   }
