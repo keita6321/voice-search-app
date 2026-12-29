@@ -257,19 +257,18 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 | オプション | 説明 |
 | --- | --- |
 | `--days <n>` | 作成する日数（既定：28日） |
-| `--per-day <1\|2>` | 1日の声優紹介数（既定：1件） |
 | `--start <YYYY-MM-DD>` | 開始日（既定：明日） |
 | `--mode <popular\|random>` | 声優の選び方（既定：出演本数順） |
-| `--ranking-day <n>` | 週1投稿枠の起点日（1始まり）。7日ごとにランキング→データ小ネタ→ランキング6〜10番目→開発ログの順で切り替わります（既定：3、`0`で無効） |
-| `--season-tag <tag>` | 季節ハッシュタグ（既定：`秋アニメ`） |
-| `--campaign <name>` | UTMキャンペーン名（既定：`x_posts`。クールごとに変更） |
+| `--weekly-day <0-6>` | 週の投稿にする曜日（0＝日曜、既定：0、`-1`で無効）。ランキング→データ小ネタ→ランキング6番目からの順で、その日の声優紹介と入れ替わります |
+| `--json <path>` | 毎晩の通知が読む JSON の出力先（自動更新では `data/posts.json`） |
+| `--season-tag <tag>` | 季節ハッシュタグ（既定：データのシーズンから決める。例：`冬アニメ`） |
+| `--campaign <name>` | UTMキャンペーン名（既定：データのシーズンから決める。例：`2027winter`） |
 | `--link-style <utm\|ref>` | リンク計測形式（既定：UTM。`ref`では`?ref=x`形式） |
 | `--no-history` | 紹介済み声優の記録を読み書きしない |
 | `--inspect` | 実データの読み取り結果だけを表示して終了 |
 | `--verify-pages` | 各声優ページの存在を確認し、欠落を警告してCSVと補助ページに表示 |
-| `--reply-link` | 本文にリンクを貼らず、返信（リプ欄）用のリンク文を別に出す。X公式の予約投稿では返信を予約できないため、返信は投稿後に手動で行う |
 
-28日間では週1回の投稿枠が4週で一巡します。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats/devlog>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`、開発ログでは`devlog`になります。クールが変わるたびに`--campaign`を変更してください。
+週1回の投稿枠は3週で一巡します。毎週月曜の自動更新が14日分を `data/posts.json` に作り、毎晩21時ごろに Claude の定期タスクがその日の1件を通知します。本文に URL は入れず、リプ欄用の文は日曜の週の投稿だけに付けます。作品のタグは Annict に登録された公式タグだけを使います。声優紹介は、投稿日の時点で「出演予定」「開始済み／これから」「出演中」を書き分けます。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`になります。
 
 X APIは利用しません。URL付き投稿のAPI利用費用を避け、無課金の運用として公式予約画面に手動で貼り付けます。補助ページの「予約済み」状態はブラウザーのローカルストレージに保存されます。投稿本文が変わった行は別の行として扱われ、予約済み状態がリセットされます。`posts-out/`は生成物のためGit管理対象外です。一方、紹介済み記録の`scripts/.post-history.json`はコミットして共有します。
 

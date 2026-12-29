@@ -112,6 +112,11 @@ jobs:
       - name: ページを作り直す
         run: npm run build:pages
 
+      - name: X 投稿の下書きを作る（今日から14日分。毎晩の通知が data/posts.json を読む）
+        # 失敗しても、サイトの更新は続ける
+        continue-on-error: true
+        run: npm run posts -- --start "$(TZ=Asia/Tokyo date +%F)" --days 14 --json data/posts.json
+
       - name: 安全チェック（作品数・声優数が大きく減っていないか）
         id: check
         if: steps.season.outputs.auto_apply == 'true'

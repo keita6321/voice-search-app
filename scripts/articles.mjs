@@ -226,7 +226,7 @@ export function rankingPage(ctx) {
   const total = actors.length;
   const multi = actors.filter(a => a.count >= 2).length;
   const three = actors.filter(a => a.count >= 3).length;
-  const average = (actors.reduce((sum, a) => sum + a.count, 0) / total).toFixed(2);
+  const average = total ? (actors.reduce((sum, a) => sum + a.count, 0) / total).toFixed(2) : '0';
   const threshold = upcoming ? 3 : 5;
   const ranked = rankRows(actors.filter(a => a.count >= threshold), a => a.count);
   const top = ranked[0]?.item;
@@ -286,12 +286,12 @@ ${restRows.length ? `<details class="rk-rest"><summary>${restRows[0].rank}位以
 <ol class="rk">
 ${restRows.map((r, i) => card(r, topRows.length + i)).join('\n')}
 </ol></details>` : ''}
-${!upcoming && ctx.nextLabel ? `<a class="go-card yellow" href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="ranking"><small>次のクールは？</small><b>${esc(ctx.nextLabel)}のランキングを見る</b><i aria-hidden="true">→</i></a>` : ''}${upcoming ? `<a class="go-card" href="/next/" data-ga-event="special_click" data-ga-target="next" data-ga-page-type="next_ranking"><small>出演作の放送日は？</small><b>${esc(seasonLabel)}の初回放送日とキャスト一覧へ</b><i aria-hidden="true">→</i></a>` : ''}
+${!upcoming && ctx.nextLabel && ctx.nextHasCast ? `<a class="go-card yellow" href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="ranking"><small>次のクールは？</small><b>${esc(ctx.nextLabel)}のランキングを見る</b><i aria-hidden="true">→</i></a>` : ''}${upcoming ? `<a class="go-card" href="/next/" data-ga-event="special_click" data-ga-target="next" data-ga-page-type="next_ranking"><small>出演作の放送日は？</small><b>${esc(seasonLabel)}の初回放送日とキャスト一覧へ</b><i aria-hidden="true">→</i></a>` : ''}
 
 <h2>集計について</h2>
-<p class="note">掲載している${esc(seasonLabel)}のテレビアニメ${Object.keys(data.works).length}作品${upcoming ? '（キャスト発表前の作品を含む）' : ''}のキャストから、声優ごとの出演作品数を数えました。掲載している声優は${total}名で、2作品以上に出ているのは${multi}名（${Math.round((multi / total) * 100)}%）、3作品以上は${three}名、1人あたりの平均は${average}作品です。同じ作品で複数の役を演じている場合は1作品として数えています。</p>
+<p class="note">掲載している${esc(seasonLabel)}のテレビアニメ${Object.keys(data.works).length}作品${upcoming ? '（キャスト発表前の作品を含む）' : ''}のキャストから、声優ごとの出演作品数を数えました。掲載している声優は${total}名で、2作品以上に出ているのは${multi}名（${total ? Math.round((multi / total) * 100) : 0}%）、3作品以上は${three}名、1人あたりの平均は${average}作品です。同じ作品で複数の役を演じている場合は1作品として数えています。</p>
 <p class="note">作品とキャストの情報は、アニメ作品データベース「Annict」のAPIをもとにしています（最終更新：${esc(data.updated_at.slice(0, 10))}）。放送開始後にキャストが追加される作品もあるため、数は変わることがあります。</p>`;
-  return page({ ...ctx, path: upcoming ? '/next/ranking/' : '/ranking/', title, description, body, slim: true });
+  return page({ ...ctx, path: upcoming ? '/next/ranking/' : '/ranking/', title, description, body, slim: true, noindex: !total });
 }
 
 // 少ないサービス数で、どれだけの作品をカバーできるか（貪欲法）
@@ -501,8 +501,9 @@ const PARTNER_OFFERS = {
 const PARTNER_NOTES = Object.fromEntries(Object.entries(PARTNER_OFFERS).map(([k, v]) => [k, v.note]));
 const ctaText = provider => (PARTNER_OFFERS[provider]?.cta ? `${label(provider)}を${PARTNER_OFFERS[provider].cta}` : `${label(provider)}で見る`);
 // 作品ごとのボタン：「この作品は○○で配信中」＋「30日間無料で試す」（見放題かレンタルかはデータでわからないので、無料で見られるとは書かない）
-const workCtaHtml = provider => (PARTNER_OFFERS[provider]
-  ? `<span class="cta-main">この作品は${esc(label(provider))}で配信中</span><span class="cta-sub">${esc(PARTNER_OFFERS[provider].cta || `${label(provider)}で見る`)} ↗</span>`
+// 放送が始まっていない作品（upcoming）は「配信予定」と書く
+const workCtaHtml = (provider, upcoming = false) => (PARTNER_OFFERS[provider]
+  ? `<span class="cta-main">この作品は${esc(label(provider))}で配信${upcoming ? '予定' : '中'}</span><span class="cta-sub">${esc(PARTNER_OFFERS[provider].cta || `${label(provider)}で見る`)} ↗</span>`
   : `${esc(ctaText(provider))} ↗`);
 
 // 作品紹介（data/work_notes.json）。中身は Claude の下書きで、運営者が確かめていないため、いまは出さない
@@ -641,6 +642,8 @@ export function workPages(ctx) {
     const partners = vods.filter(v => partnerServices.includes(v.provider)).sort((a, b) => partnerServices.indexOf(a.provider) - partnerServices.indexOf(b.provider));
     const others = vods.filter(v => !partnerServices.includes(v.provider));
     const names = vods.map(v => label(v.provider));
+    // 今期のデータでも、まだ放送が始まっていない作品（ページを作った日で判断する）
+    const upcoming = !archived && notStarted(work);
 
     // この作品の声優が、今期ほかに出ている作品（共演の多い順）
     const shared = new Map();
@@ -659,15 +662,17 @@ export function workPages(ctx) {
     const lead = archived
       ? `${esc(seasonLabel)}（${esc(seasonStartText(data.season))}）の作品です。${vods.length ? `${serviceText}で配信されていました（${esc(asOf)}時点）。今の配信状況は各サービスで確認してください。` : ''}`
       : vods.length
-        ? `${serviceText}で配信中です（${esc(asOf)}時点）。`
+        ? upcoming
+          ? `${esc(startLabel(work.start_date))}放送開始。${serviceText}で配信予定です（${esc(asOf)}時点）。`
+          : `${serviceText}で配信中です（${esc(asOf)}時点）。`
         : `「${esc(work.title)}」の配信サービスは、まだ確認できていません（${esc(asOf)}時点）。配信が決まり次第、このページに追加します。`;
     const buttons = partners.map((v, index) =>
-      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider)}</a>`).join(' ');
+      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider, upcoming)}</a>`).join(' ');
     const endButtons = partners.map((v, index) =>
-      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work_end" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider)}</a>`).join(' ');
+      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work_end" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider, upcoming)}</a>`).join(' ');
     const notesFor = partners.map(v => PARTNER_NOTES[v.provider]).filter(Boolean);
     const vodSection = vods.length
-      ? `<h2>${archived ? `配信していたサービス（${esc(asOf)}時点）` : '配信しているサービス'}</h2>
+      ? `<h2>${archived ? `配信していたサービス（${esc(asOf)}時点）` : upcoming ? '配信予定のサービス' : '配信しているサービス'}</h2>
 <p>${esc(names.join('、'))}</p>
 ${others.length && partners.length ? `<p class="note">リンクは提携しているサービスだけに付けています。</p>` : ''}
 <p class="note">見放題・レンタルの区別や配信開始日は、各サービスでご確認ください。</p>`
@@ -694,11 +699,13 @@ ${notesFor.map(note => `<p class="note">${esc(note)}</p>`).join('\n')}</div>` : 
     const description = archived
       ? `${castLead(work.title, cast).replace('」の', `」（${seasonLabel}）の`)}${seasonStartText(data.season)}。キャストが出ていた${seasonLabel}のほかの作品もまとめています。`
       : vods.length
-        ? `${castLead(work.title, cast)}${names.slice(0, 3).join('、')}${names.length > 3 ? `など${names.length}サービス` : ''}で配信中。キャストが出ている${seasonLabel}のほかの作品もまとめています。`
+        ? `${castLead(work.title, cast)}${names.slice(0, 3).join('、')}${names.length > 3 ? `など${names.length}サービス` : ''}で配信${upcoming ? '予定' : '中'}。キャストが出ている${seasonLabel}のほかの作品もまとめています。`
         : `${castLead(work.title, cast)}キャストが出ている${seasonLabel}のほかの作品もまとめています。配信サービスは確認中です。`;
     // 検索に出すのは運営者のひとことがある作品だけ（2026-12-13〜）。ほかの作品ページは大手の配信まとめに勝てず、
     // 検索ではほぼ押されていなかった（直近4週間で表示346・クリック2）。ページ自体は残し、サイト内と X からは見られる
-    const indexed = vods.length > 0 && !!ownerNoteOf(work.title);
+    // 放送が終わったシーズンの作品ページは、残すが検索には出さない（2026-12-30 オーナー判断）
+    // 来期ページのときに検索に出ていた作品が、切り替わりで消えないよう、配信先が未確認でもキャストがあれば出す
+    const indexed = !archived && (vods.length > 0 || cast.length > 0) && !!ownerNoteOf(work.title);
     const html = page({ ...ctx, path: `/work/${id}/`, title: archived ? `「${work.title}」声優・キャスト一覧（${seasonLabel}）` : `「${work.title}」声優・キャスト一覧と配信先`, description, body, noindex: !indexed, jsonLd: workJsonLd({ origin: ctx.origin, id, work, cast, listName: archived ? `${seasonLabel} 声優・キャストまとめ` : `${seasonLabel} 作品一覧`, listPath: archived ? `/season/${data.season}/` : '/work/' }) });
     return { id, html, indexed };
   });
@@ -737,6 +744,11 @@ export function startLabel(date) {
   const [, y, m, d] = match.map(Number);
   const weekday = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   return `${m}月${d}日（${weekday}）`;
+}
+
+// まだ放送が始まっていない作品か（日本時間の今日と比べる。放送日が未登録なら false）
+export function notStarted(work, today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })) {
+  return Boolean(startLabel(work.start_date)) && work.start_date > today;
 }
 
 // 放送開始までの日数（ブラウザーで計算する）。data-start に放送開始日を入れた要素に表示する
@@ -883,6 +895,8 @@ export function nextIndexPage(ctx, next, castLog = null) {
   const nextLabel = ctx.seasonLabelOf(next.season);
   const byWork = castOf(next);
   const works = Object.entries(next.works).sort(byStart);
+  // シーズンの変わり目に「冬アニメを見に来た人」が迷わないよう、一番上に今期への案内を置く
+  const toCurrent = ctx.data?.season ? `<a class="go-card yellow to-cur" href="/season/${esc(ctx.data.season)}/" data-ga-event="special_click" data-ga-target="current_season" data-ga-page-type="next"><small>今期のアニメはこちら</small><b>${esc(ctx.seasonLabel)}の放送日とキャストを見る</b><i aria-hidden="true">→</i></a>` : '';
   const dated = works.filter(([, w]) => startLabel(w.start_date)).length;
   // 来期の出演が多い声優（声優ページへの入口）
   const busy = next.voice_actors
@@ -919,8 +933,9 @@ ${list.map(item).join('\n')}
 </ul>`).join('\n');
   const title = `${nextLabel} 声優・キャスト一覧と放送日`;
   const first = works.find(([, w]) => startLabel(w.start_date));
-  const body = `<h1>${esc(title)}</h1>
-<p class="lead">${works.length}作品を初回放送日の順に。声優の名前を押すと、その声優の出演作を見られます。</p>
+  const body = `${toCurrent}
+<h1>${esc(title)}</h1>
+<p class="lead">${works.length ? `${works.length}作品を初回放送日の順に。声優の名前を押すと、その声優の出演作を見られます。` : `${esc(nextLabel)}の情報は準備中です。発表され次第、このページにまとめます。`}</p>
 ${newCastSection(next, castLog, ctx.data)}
 ${busyHtml}
 <div class="busy-h" id="list-h"><h2>初回放送日の一覧</h2><span class="note">${dated}作品の放送日が確定</span></div>
@@ -930,7 +945,7 @@ ${jump}
 ${schedule}
 <p class="note">放送日が確認できているのは${dated}作品です。放送前の情報のため、変更されることがあります（最終更新：${esc(next.updated_at.slice(0, 10))}）。声優名での検索は<a href="/">トップ</a>から。</p>`;
   const description = `${nextLabel}の${works.length}作品を放送開始日の順にまとめた一覧。${first ? `最初の放送は${startLabel(first[1].start_date)}の「${first[1].title}」。` : ''}キャストと、声優ごとの来期の出演予定も確認できます。`;
-  return page({ ...ctx, path: '/next/', title, description, body, slim: true, extraScript: COUNTDOWN_SCRIPT + FIND_SCRIPT });
+  return page({ ...ctx, path: '/next/', title, description, body, slim: true, noindex: !works.length, extraScript: COUNTDOWN_SCRIPT + FIND_SCRIPT });
 }
 
 // ---- 特集：今期よく共演している声優コンビ ----
@@ -1000,7 +1015,7 @@ export function sequelGuidePage(ctx, next) {
     const before = SHOW_AI_NOTES ? ctx.notes?.[x.title]?.before : null;
     const date = startLabel(x.work.start_date);
     const cast = ((x.when === 'next' ? castNext : castCur).get(x.id) ?? []).slice(0, 3);
-    const when = x.when === 'next' && date ? `<span class="seq-when">${esc(date)}から放送${countdown(x.work.start_date)}</span>` : '<span class="seq-when">放送中</span>';
+    const when = date && (x.when === 'next' || notStarted(x.work)) ? `<span class="seq-when">${esc(date)}から放送${countdown(x.work.start_date)}</span>` : '<span class="seq-when">放送中</span>';
     return `<li><div class="seq-head">${miniPlate(x.title, `/work/${x.id}/`, x.entry.series)}<div>${when}<div class="seq-title"><a href="/work/${esc(x.id)}/">${esc(x.title)}</a></div>
 ${cast.length ? `<p class="seq-cast">出演：${cast.map(({ actor, roles }) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="cast_click" data-ga-work-id="${esc(x.id)}" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-page-type="sequel_guide">${esc(actor.name)}</a>（${esc(roles[0])}）`).join('、')}</p>` : ''}</div></div>
 <div class="seq-prev"><small>その前に見ておく</small><b>${esc(x.entry.series)}の${esc(x.entry.label)}</b><span>${esc(label(x.entry.provider))}なら、プライム会員は追加料金なしで見られます（${esc(x.entry.checked)}時点）</span>
@@ -1021,7 +1036,7 @@ ${upcoming.length ? `<h2>${esc(nextLabel)}の続編</h2>
 <ol class="seq">
 ${upcoming.map(x => card(x, n++)).join('\n')}
 </ol>` : ''}
-${current.length ? `<h2>${esc(seasonLabel)}の続編（放送中）</h2>
+${current.length ? `<h2>${esc(seasonLabel)}の続編</h2>
 <ol class="seq">
 ${current.map(x => card(x, n++)).join('\n')}
 </ol>` : ''}
@@ -1037,7 +1052,8 @@ export function seasonPage(ctx) {
   const archived = Boolean(ctx.archived);
   const byWork = castOf(data);
   const asOf = data.updated_at.slice(0, 10);
-  const works = Object.entries(data.works).sort((a, b) => a[1].title.localeCompare(b[1].title, 'ja'));
+  // 今期は初回放送日の順（来期ページから引き継ぐ見方）、終わったシーズンは作品名の順
+  const works = Object.entries(data.works).sort(archived ? (a, b) => a[1].title.localeCompare(b[1].title, 'ja') : byStart);
   const counts = data.voice_actors
     .map(actor => ({ actor, n: new Set(actor.roles.map(r => r.work_id)).size }))
     .filter(x => x.n > 0)
@@ -1045,9 +1061,10 @@ export function seasonPage(ctx) {
   const top = counts.slice(0, 10);
   const workItem = ([id, work]) => {
     const cast = byWork.get(id) ?? [];
-    return `<li><a class="sched-title" href="/work/${esc(id)}/">${esc(work.title)}</a><div class="sched-cast">${cast.length ? `${esc(castPairs(cast, 3))}${cast.length > 3 ? ` ほか${cast.length - 3}名` : ''}` : 'キャスト未発表'}</div></li>`;
+    const date = archived ? null : startLabel(work.start_date);
+    return `<li>${date ? `<span class="sched-day">${esc(date)}${countdown(work.start_date)}</span>` : ''}<a class="sched-title" href="/work/${esc(id)}/">${esc(work.title)}</a><div class="sched-cast">${cast.length ? `${esc(castPairs(cast, 3))}${cast.length > 3 ? ` ほか${cast.length - 3}名` : ''}` : 'キャスト未発表'}</div></li>`;
   };
-  const title = `${seasonLabel} 声優・キャストまとめ（全${works.length}作品）`;
+  const title = archived ? `${seasonLabel} 声優・キャストまとめ（全${works.length}作品）` : `${seasonLabel} 放送日と声優・キャスト一覧（全${works.length}作品）`;
   const description = `${seasonLabel}（${seasonStartText(data.season)}）のテレビアニメ${works.length}作品の声優・キャストをまとめました。${top[0] ? `出演作がいちばん多かったのは${top[0].actor.name}さん（${top[0].n}作品）。` : ''}`;
   const body = `<h1>${esc(title)}</h1>
 <p class="lead">${esc(seasonLabel)}（${esc(seasonStartText(data.season))}）のテレビアニメ${works.length}作品の主な声優・キャストをまとめました。作品名を押すと、全キャストと配信先${archived ? `（${esc(asOf)}時点）` : ''}を見られます。</p>
@@ -1059,5 +1076,6 @@ ${works.map(workItem).join('\n')}
 </ul>
 <h2>このページについて</h2>
 <p class="note">作品とキャストはアニメ作品データベース「Annict」のAPIをもとにしています（${archived ? '最終確認' : '最終更新'}：${esc(asOf)}）。キャストは主な3名を、データの登録順（主役級を先にしたもの）で載せています。</p>`;
-  return page({ ...ctx, path: `/season/${data.season}/`, title, description, body });
+  // 終わったシーズンのまとめは、残すが検索には出さない（2026-12-30 オーナー判断）
+  return page({ ...ctx, path: `/season/${data.season}/`, title, description, body, noindex: archived, extraScript: archived ? '' : COUNTDOWN_SCRIPT });
 }
