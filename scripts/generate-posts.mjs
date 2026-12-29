@@ -4,11 +4,11 @@
 //
 //   --data <path>        data.json のパス（既定: ./data.json）
 //   --days <n>           何日分つくるか（既定: 28＝4週間）
-//   --per-day <1|2>      1日の声優紹介の件数（既定: 1）
 //   --start <YYYY-MM-DD> 開始日（既定: 明日）
-//   --times <HH:MM,...>  投稿時刻（既定: 21:30,12:10）※1件目/2件目の順
+//   --time <HH:MM>       投稿時刻の目安（既定: 21:30）
 //   --mode <popular|random> 声優の選び方（既定: popular＝出演本数が多い順）
-//   --ranking-day <n>    週1回の「ランキング／データ小ネタ」を入れる起点の日（1始まり、既定: 3、0で無し）
+//   --weekly-day <0-6>   週の投稿（ランキング／データ小ネタ）にする曜日（0＝日曜、既定: 0、-1で無し）
+//   --json <path>        毎晩の通知が読む JSON の出力先（例: data/posts.json）
 //   --season-tag <tag>   季節ハッシュタグ（既定: データのシーズンから決める。例: 冬アニメ）
 //   --base <url>         サイトURL（既定: https://animecastnow.com）
 //   --link-style <utm|ref> リンクの計測パラメータ形式（既定: utm＝GA4向け）
@@ -38,11 +38,11 @@ for (let i = 0; i < argv.length; i++) {
 const CFG = {
   data: opt.data || 'data.json',
   days: Number(opt.days || 28),
-  perDay: Math.min(2, Math.max(1, Number(opt['per-day'] || 1))),
   start: opt.start || null,
-  times: String(opt.times || '21:30,12:10').split(','),
+  time: String(opt.time || '21:30'),
   mode: opt.mode === 'random' ? 'random' : 'popular',
-  rankingDay: opt['ranking-day'] === undefined ? 3 : Number(opt['ranking-day']),
+  weeklyDay: opt['weekly-day'] === undefined ? 0 : Number(opt['weekly-day']),
+  json: opt.json || null,
   seasonTag: opt['season-tag'] ? String(opt['season-tag']).replace(/^#/, '') : '', // 空ならデータのシーズンから決める
   base: String(opt.base || 'https://animecastnow.com').replace(/\/$/, ''),
   ref: String(opt.ref || 'x'),
@@ -100,7 +100,7 @@ const toWork = (w) => {
   }
   // 放送開始日（「出演予定」と「出演中」の書き分けに使う）
   const ref = WORK_REF.map((k) => w[k]).find((x) => x != null && WORKS_BY_ID.has(String(x)));
-  return { title, role: asText(pick(w, MAP.role)), start: WORKS_BY_ID.get(String(ref))?.start_date || '' };
+  return { title, role: asText(pick(w, MAP.role)), start: WORKS_BY_ID.get(String(ref))?.start_date || '', hashtag: WORKS_BY_ID.get(String(ref))?.hashtag || '' };
 };
 // 配列でも、{"作品ID": {...}} のオブジェクトでも、作品リストとして受け取る
 const toList = (x) => Array.isArray(x) ? x
@@ -178,13 +178,19 @@ const link = (p, content) => CFG.linkStyle === 'ref'
   ? `${CFG.base}${p}?ref=${CFG.ref}`
   : `${CFG.base}${p}?utm_source=${encodeURIComponent(CFG.utmSource)}&utm_medium=social&utm_campaign=${encodeURIComponent(CFG.campaign)}&utm_content=${encodeURIComponent(content)}`;
 const urlOf = (v) => link(`/va/${idToPath(v.id)}/`, `va${idToPath(v.id)}`);
-// 書き出し（困りごと解決型）。問いかけ型・体験を見せる型は使わない
+// 書き出し（困りごと解決型）。問いかけ型・体験を見せる型は使わない。本文だけで完結させる（URL の案内はしない）
 const OPENERS = [
-  '声優さんの出演作を1作品ずつ調べるのは面倒なので、1ページにまとめました。',
-  '声優さんの出演作は、作品ごとに調べると手間がかかります。名前で引けるようにしました。',
-  '出演作と放送日を別々に調べなくて済むように、声優さんごとにまとめています。',
-  '「あの声優さん、ほかに何に出ているか」を作品ごとに探さなくて済む一覧です。',
+  '声優さんの出演作を1作品ずつ調べるのは面倒なので、まとめました。',
+  '作品ごとに出演者を調べるのは手間がかかるので、声優さんごとにまとめました。',
+  '出演作と放送日を別々に調べなくて済むように、まとめておきます。',
+  '「あの声優さん、ほかに何に出ているか」を探さなくて済むように、まとめました。',
 ];
+const FRIEND_TAG = '#アニメ好きと繋がりたい';
+// タグ：声優名・本文に出した作品の公式タグ（2つまで。Annict に登録がある作品だけ）・繋がりたいタグ。作品タグが2つないときは季節のタグも付ける
+const tagsOf = (v, shown) => {
+  const works = [...new Set(shown.map((w) => w.hashtag).filter(Boolean))].slice(0, 2).map((t) => `#${t}`);
+  return [...new Set([hashtag(v.name), ...works, ...(works.length < 2 ? [`#${CFG.seasonTag}`] : []), FRIEND_TAG])].join(' ');
+};
 const mdOf = (date) => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`;
 // 副題（〜…〜、―…― など）を省いて短くする。「第2期」「3rd season」は残す
 const shortTitle = (t) => clip(t.replace(/\s*[〜～―].+?[〜～―]\s*/g, ' ').replace(/\s+/g, ' ').trim(), 22);
@@ -204,13 +210,14 @@ function buildIntro(v, rnd, date) {
   const total = v.works.length;
   const list = (ws, n, f) => [...ws.slice(0, n).map((w) => `・${f(w)}`), ...(ws.length > n ? [`ほか${ws.length - n}作品`] : [])].join('\n');
   const phrase = (ws, f) => `${f(ws[0])}${ws.length > 1 ? `など${ws.length}作品` : ''}`;
-  const tail = `\n\n一覧はリプ欄から\n${hashtag(v.name)} #${CFG.seasonTag}`;
   let text = '';
-  for (const n of [2, 1]) {                    // 文字数オーバーなら作品名を減らす
+  for (const n of [3, 2, 1]) {                 // 文字数オーバーなら作品名を減らす
+    const mixed = started.length && upcoming.length;
+    const shown = mixed ? [started[0], upcoming[0]] : [...started, ...upcoming].slice(0, n);
     const body = !started.length ? `${v.name}さんは、${CFG.seasonTag}${total}作品に出演予定です。\n${list(upcoming, n, withDate)}`
       : !upcoming.length ? `${v.name}さんは、${CFG.seasonTag}${total}作品に出演中です。\n${list(started, n, (w) => shortTitle(w.title))}`
         : `${v.name}さんの${CFG.seasonTag}は${total}作品。\n開始済み：${phrase(started, (w) => shortTitle(w.title))}\nこれから：${phrase(upcoming, withDate)}`;
-    text = `${opener}\n\n${body}${tail}`;
+    text = `${opener}\n\n${body}\n\n${tagsOf(v, shown)}`;
     if (weightedLength(text) <= 280) return text;
   }
   return text;
@@ -267,41 +274,38 @@ if (CFG.inspect || !vas.length) {
   process.exit(vas.length ? 0 : 1);
 }
 
-let history = { used: [] };
-if (CFG.history && fs.existsSync(CFG.history)) { try { history = JSON.parse(fs.readFileSync(CFG.history, 'utf8')); } catch {} }
-// シーズンが変わったら、紹介済みの記録を最初からにする
-if (raw.season && history.season !== raw.season) history = { season: raw.season, used: [] };
-const used = new Set(history.used.map(String));
+const startDate = CFG.start ? new Date(CFG.start + 'T00:00:00') : (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); return d; })();
+// 紹介済みの記録（日付と声優ID）。作り直すときは、開始日より前の分だけを紹介済みとして扱う。シーズンが変わったら最初からにする
+let history = { season: raw.season, posts: [] };
+if (CFG.history && fs.existsSync(CFG.history)) { try { const h = JSON.parse(fs.readFileSync(CFG.history, 'utf8')); if (h.season === raw.season && Array.isArray(h.posts)) history = h; } catch {} }
+history.posts = history.posts.filter((p) => p.date < ymd(startDate));
+const used = new Set(history.posts.map((p) => String(p.id)));
 let pool = vas.filter((v) => !used.has(String(v.id)));
 let recycled = false;
-if (CFG.history && pool.length < CFG.days * CFG.perDay) { recycled = true; pool = [...vas]; history.used = []; }
-
-const startDate = CFG.start ? new Date(CFG.start + 'T00:00:00') : (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); return d; })();
-const rnd = mulberry32(Number(opt.seed ?? Number(ymd(startDate).replace(/-/g, ''))));
-if (CFG.mode === 'random') pool.sort(() => rnd() - 0.5);
+if (CFG.history && pool.length < CFG.days) { recycled = true; pool = [...vas]; }
+// 文面の選び方は日付で決める（同じ日の分を作り直しても、文面の型が変わらないように）
+const rndOf = (date) => mulberry32(Number(opt.seed ?? 0) + Number(date.replace(/-/g, '')));
+if (CFG.mode === 'random') { const r = rndOf(ymd(startDate)); pool.sort(() => r() - 0.5); }
 else pool.sort((a, b) => b.works.length - a.works.length || String(a.id).localeCompare(String(b.id)));
 
 const rows = [];
 let cursor = 0;
-// 声優紹介と同じ時刻にならないよう、別枠の時刻を使う
-const extraTime = CFG.perDay === 1 ? (CFG.times[1] || '12:10') : '18:30';
 for (let d = 0; d < CFG.days; d++) {
-  const date = new Date(startDate); date.setDate(date.getDate() + d);
-  for (let s = 0; s < CFG.perDay; s++) {
-    const v = pool[cursor++]; if (!v) break;
-    rows.push({ date: ymd(date), time: CFG.times[s] || '21:30', type: '声優紹介', va: `${v.name}(${v.id})`, vaName: v.name, vaId: String(v.id), text: buildIntro(v, rnd, ymd(date)), url: urlOf(v) });
-    history.used.push(String(v.id));
-  }
-  // 週1回の枠（ranking-day から7日ごと）：ランキング → データ小ネタ → ランキング(6〜10番目)
-  if (CFG.rankingDay && d + 1 >= CFG.rankingDay && (d + 1 - CFG.rankingDay) % 7 === 0) {
-    const k = ((d + 1 - CFG.rankingDay) / 7) % 3;
+  const day = new Date(startDate); day.setDate(day.getDate() + d);
+  const date = ymd(day), time = CFG.time;
+  // 1日1件。日曜だけは週の投稿（ランキング → データ小ネタ → ランキング6番目から、を順に）にして、リプ欄に URL を貼る
+  if (CFG.weeklyDay >= 0 && day.getDay() === CFG.weeklyDay) {
+    const k = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 864e5 / 7) % 3;
     const slot = [
-      () => ({ type: 'ランキング', text: buildRanking(vas, 0, ymd(date)), url: link('/ranking/', 'ranking') }),
+      () => ({ type: 'ランキング', text: buildRanking(vas, 0, date), url: link('/ranking/', 'ranking') }),
       () => ({ type: 'データ小ネタ', text: buildStats(vas), url: link('/', 'stats') }),
-      () => ({ type: 'ランキング（6〜10番目）', text: buildRanking(vas, 5, ymd(date)), url: link('/ranking/', 'ranking') }),
+      () => ({ type: 'ランキング（6番目から）', text: buildRanking(vas, 5, date), url: link('/ranking/', 'ranking') }),
     ][k]();
-    if (slot.text) rows.push({ date: ymd(date), time: extraTime, type: slot.type, va: '', text: slot.text, url: slot.url });
+    if (slot.text) { rows.push({ date, time, va: '', ...slot }); continue; }
   }
+  const v = pool[cursor++]; if (!v) break;
+  rows.push({ date, time, type: '声優紹介', va: `${v.name}(${v.id})`, vaName: v.name, vaId: String(v.id), text: buildIntro(v, rndOf(date), date) });
+  history.posts.push({ date, id: String(v.id) });
 }
 if (CFG.verifyPages) {
   const pageDirectory = path.resolve('va');
@@ -319,10 +323,8 @@ if (CFG.verifyPages) {
   }
 }
 rows.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-// 本文に URL は入れない。リプ欄に貼る文を別に出す
-for (const r of rows) {
-  r.reply = `${r.type === '声優紹介' ? '出演作の一覧はこちら。配信先が分かっている作品は、それも載せています👇' : '一覧はこちら👇'}\n${r.url}`;
-}
+// 本文に URL は入れない。週の投稿だけ、リプ欄に貼る文を別に出す
+for (const r of rows) if (r.url) r.reply = `一覧はこちら👇\n${r.url}`;
 rows.forEach((r) => { r.len = weightedLength(r.text); });
 
 fs.mkdirSync(CFG.out, { recursive: true });
@@ -414,6 +416,8 @@ document.getElementById('onlyTodo').onchange = render; render();
 fs.writeFileSync(path.join(CFG.out, 'posts-helper.html'), helperHtml);
 
 if (CFG.history) { fs.mkdirSync(path.dirname(CFG.history), { recursive: true }); fs.writeFileSync(CFG.history, JSON.stringify(history, null, 2)); }
+// 毎晩の通知が読むファイル（data/posts.json）。intent は、本文が入った X の投稿画面を開くリンク
+if (CFG.json) fs.writeFileSync(CFG.json, `${JSON.stringify({ season: raw.season, data_updated_at: raw.updated_at, posts: rows.map((r) => ({ date: r.date, type: r.type, name: r.vaName || '', text: r.text, length: r.len, reply: r.reply || null, intent: `https://x.com/intent/post?text=${encodeURIComponent(r.text)}` })) }, null, 1)}\n`);
 const over = rows.filter((r) => r.len > 280);
 console.log(`${rows.length}件を出力: ${path.join(CFG.out, 'posts-helper.html')}（貼り付け補助）/ posts.csv / posts.md${recycled ? '（未紹介の声優が足りないため、履歴をリセットしました）' : ''}`);
 if (over.length) console.warn(`⚠ 文字数オーバー ${over.length}件（手で調整してください）`);

@@ -319,6 +319,25 @@ def fetch_anilist():
             return out
         p += 1; time.sleep(3)
 
+def annict_hashtags(token):
+    """Annict に登録されている公式ハッシュタグ {作品名: タグ}。X 投稿の下書きに使う。取れなくても更新は止めない。"""
+    q = """query($s:[String!],$a:String){searchWorks(seasons:$s,first:50,after:$a){pageInfo{hasNextPage endCursor} nodes{title twitterHashtag}}}"""
+    out, after = {}, None
+    try:
+        while True:
+            d = post("https://api.annict.com/graphql", {"query": q, "variables": {"s": [SEASON, previous_season(SEASON)], "a": after}},
+                     {"Authorization": f"Bearer {token}"})["searchWorks"]
+            for w in d["nodes"]:
+                tag = re.sub(r"[\s\u3000]", "", (w.get("twitterHashtag") or "").lstrip("#＃"))
+                if tag:
+                    out[w["title"]] = tag
+            if not d["pageInfo"]["hasNextPage"]:
+                return out
+            after = d["pageInfo"]["endCursor"]
+    except Exception as exc:
+        print(f"公式ハッシュタグを取れませんでした（{type(exc).__name__}）。タグなしで続けます")
+        return out
+
 def anilist_date(value):
     """AniListの startDate を 'YYYY-MM-DD' に。日まで決まっていなければ None。"""
     value = value or {}

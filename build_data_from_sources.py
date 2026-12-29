@@ -143,6 +143,8 @@ def main():
         kks = pykakasi.kakasi(); auto = lambda n: "".join(x["hira"] for x in kks.convert(n))
     except ImportError:
         auto = lambda n: ""
+    # 作品の公式ハッシュタグ（X 投稿の下書き用）。表記ゆれがあるので、作品名のキーで照合する
+    hashtags = {cr.title_key(t): tag for t, tag in cr.annict_hashtags(os.environ.get("ANNICT_TOKEN", "")).items()}
     kana, todo, person_ids = {}, {}, {}
     out_works, actors, missing, vod_audit = {}, {}, [], []
     for w in works:
@@ -154,6 +156,8 @@ def main():
         out_works[wid] = {"title": w["title"], "thumbnail": None, "credit": None, "official_url": w.get("official"),
                           "airing_confirmed": False, "start_date": w.get("start"),
                           "vod_links": [{"provider": p, "url": VOD_PROVIDERS[p]} for p in (w.get("vods") or []) if p in VOD_PROVIDERS]}
+        if hashtags.get(cr.title_key(w["title"])):
+            out_works[wid]["hashtag"] = hashtags[cr.title_key(w["title"])]
         if not out_works[wid]["vod_links"]:
             vod_audit.append((w["title"], w.get("official") or "", "+".join(sorted(w["src"]))))
         for n, (role, name) in enumerate(cast, 1):
@@ -203,6 +207,7 @@ def main():
     write_vod_audit(vod_audit, aux("vod_audit.csv"))
     novod = sum(1 for x in out_works.values() if not x["vod_links"])
     print(f"{out_path}: {len(out_works)}作品 / {len(va)}名（声優情報なしで除外 {len(missing)}作品）")
+    print(f"公式ハッシュタグあり {sum(1 for x in out_works.values() if x.get('hashtag'))}作品 / {len(out_works)}作品")
     print(f"配信先なし {novod}作品 / 公式サイトなし {sum(1 for x in out_works.values() if not x['official_url'])}作品 / 読み未登録 {len(todo)}名 → readings_todo.csv / vod_audit.csv")
     anilist_filled = sum(1 for w in works if not w["casts"].get("annict") and w["casts"].get("anilist"))
     print(f"キャストをAniListで補った作品: {anilist_filled}作品 / 前クールからの継続作品の判定 → reports/carryover-{season}.md")

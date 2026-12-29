@@ -35,7 +35,7 @@ python3 discover_vod_candidates.py --auto            # 公式サイトから配�
 python3 past_works.py --max-minutes 60               # 声優の主な過去作（AniList。data/past-works.json）
 python3 scripts/indexnow.py --dry-run                 # IndexNow（Bing など）に送る URL の確認（実際の送信は GitHub Actions から）
 python3 scripts/og_images.py                         # 声優ごとの X 用画像（og/va/<ID>.jpg。日本語フォント Noto Sans CJK が必要）
-npm run posts -- --start YYYY-MM-DD --days 7 --campaign 2027winter --season-tag 冬アニメ --verify-pages   # X の予約投稿の下書き
+npm run posts -- --start YYYY-MM-DD --days 14 --json data/posts.json   # X 投稿の下書き（1日1件）
 ```
 
 生成物（va/ work/ next/ ranking/ vod/ past/ og/ season/ sitemap.xml featured.json）とアーカイブ（data/archive/）はコミットする。
@@ -59,14 +59,17 @@ npm run posts -- --start YYYY-MM-DD --days 7 --campaign 2027winter --season-tag 
   - `data/past-works.json`：声優の主な過去作。作品ページのキャストに「主な出演」として1つ出す。
   - `data/prev-seasons.json`：続編の「前のシーズンから見るなら」。Prime Video の作品ページで、前のシーズンがプライム会員なら追加料金なしで見られると確かめたものだけ載せる（日付つき）。
   - `data/main-cast.json`：作品ページのキャストで先頭に出す主役級の役名（続編などで新しい役が先に登録されている作品用）。説明文の「役名：声優名」3人にも使う。
-  - `data/archive/<シーズン>.json`：今期のデータの控え。ページ生成のたびに上書きし、シーズンが変わったあとは、終わったシーズンのまとめ（/season/<シーズン>/）と作品ページをここから作る（「今期」「配信中」を使わず、時点を明記した書き方になる）。
+  - `data/archive/<シーズン>.json`：今期のデータの控え。ページ生成のたびに上書きし、シーズンが変わったあとは、終わったシーズンのまとめ（/season/<シーズン>/）と作品ページをここから作る（「今期」「配信中」を使わず、時点を明記した書き方になる）。終わったシーズンのページは残すが、noindex にしてサイトマップから外す（2026-12-30 オーナー判断）。
   - `data/next-cast-log.json`：来期の新キャストの記録。
   - `data/next-ranking-history.json`：来期の出演本数ランキングの週ごとの控え（ページ生成のたびに、データの更新日が新しければ1件足す。直近8件）。/next/ranking/ の「○月○日更新」「今週の動き」「↑○位から」「+○作品」は、5日以上前のいちばん新しい控えと比べて出す。
   - `data/work_style.json`：作品ごとのジャンル（タイトルプレートの色・柄・書体を決める）。指定がない作品は紺の標準カード。タグ（tags）は今は出していない。
   - トップの注目作品（featured.json）：配信先がある作品（`data/ended.json` の作品は除く）から20作品。運営者が今見ている作品（`data/featured_pick.json` の順）を先頭に、次に運営者のひとことがある作品、次に提携サービスで見られる作品、次にキャストの多い作品。カードには「運営者のひとことあり」のラベルだけ出す（ひとことの文は 2026-12-11 から出していない。featured.json の quote は未使用）。
   - `data/ended.json`：放送が終わった作品（最終回の日付と確かめた日つき）。トップの注目作品から外す。今期のデータには前のクールから続く作品も入るので、終わったら足す。
+  - `data/posts.json`：X 投稿の下書き（今日から14日分、1日1件）。毎週の自動更新で `scripts/generate-posts.mjs` が作り、毎晩21時ごろの定期タスク（Claude）がその日の1件をオーナーに通知する。投稿はオーナーが自分でする（X はサイトの自動操作を禁じている）。
+    - 型は困りごと解決型だけ。放送前は「出演予定」、始まったら「出演中」と書き分ける。リプ欄の URL は日曜の週の投稿だけ（2026-12-30 オーナー判断）。
+    - タグは、声優名・作品の公式タグ（Annict の登録。推測で作らない）・#アニメ好きと繋がりたい。
   - `data/sitemap-state.json`：サイトマップの lastmod 用。ページごとの中身のハッシュと更新日（中身が変わったページだけ日付を進める）。
-  - `data/news.json`：トップの「お知らせ」（先頭の1件だけ出る。新しい特集などを作ったら1行足す）。
+  - `data/news.json`：トップの「お知らせ」（先頭の1件だけ出る。`season` を書くと、そのシーズンが今期のあいだだけ出る。新しい特集などを作ったら1行足す）。
   - `vod_overrides.csv`：配信先の手動修正。
   - `vod_providers.py`：サービスごとのリンク先。提携先はアフィリエイトリンク。
 - `assets/analytics.js`：GA4 のイベント。
