@@ -1,59 +1,60 @@
-# アクセスのまとめ（2026-12-21〜2026-12-27）
+# アクセスのまとめ（2026-12-22〜2026-12-28）
 
-作成：2026-12-28T11:13+09:00（GA4 は昨日まで、Search Console は 2026-11-28〜2026-12-25）
+作成：2026-12-29T13:14+09:00（GA4 は昨日まで、Search Console は 2026-11-29〜2026-12-26）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 10（前週比 +233%）／エンゲージ 10
+- セッション 9（前週比 +125%）／エンゲージ 9
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| Organic Search | 8 | 8 | 760 |
+| Organic Search | 7 | 7 | 721 |
 | Direct | 2 | 2 | 10 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
-| /next | 3 | 3 | 280 |
+| /next | 2 | 2 | 245 |
 | /ranking | 2 | 2 | 272 |
 | /va/0062 | 1 | 1 | 152 |
+| /va/0077 | 1 | 1 | 11 |
 | /work | 1 | 1 | 10 |
 | /work/w0f7d3bf6 | 1 | 1 | 0 |
-| /work/w3dc47a36 | 1 | 1 | 15 |
 | /work/w4aef8908 | 1 | 1 | 41 |
 
 イベント：
 | イベント | 回数 |
 |---|---|
 | ranking_click | 12 |
-| scroll | 4 |
 | click | 3 |
 | cast_click | 2 |
+| scroll | 2 |
 | share_x_click | 2 |
 | official_site_click | 1 |
 | special_click | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 116（前週比 +214%）
-- ユーザー 116（前週比 +214%）／うち新規 113
-- ページの表示 198（前週比 +230%）
-- エンゲージのあったセッション 51（前週比 +168%）
+- セッション 123（前週比 +193%）
+- ユーザー 123（前週比 +193%）／うち新規 120
+- ページの表示 196（前週比 +161%）
+- エンゲージのあったセッション 44（前週比 +63%）
 - 1セッションあたりの滞在 7秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 106 | 42 |
-| bing / organic | 9 | 9 |
+| (direct) / (none) | 115 | 37 |
+| bing / organic | 7 | 7 |
 | (not set) | 1 | 0 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 15 | 80.0% | 2 |
-| /next | 3 | 100.0% | 93 |
+| / | 8 | 37.5% | 3 |
+| /about | 3 | 66.7% | 0 |
+| /privacy | 3 | 100.0% | 1 |
 | /ranking | 3 | 100.0% | 91 |
-| /about | 2 | 100.0% | 0 |
-| /privacy | 2 | 100.0% | 1 |
+| /next | 2 | 100.0% | 122 |
+| /va/0357 | 2 | 0.0% | 0 |
 | /va/0618 | 2 | 50.0% | 2 |
 | /next/ranking | 1 | 100.0% | 0 |
 | /va/0008 | 1 | 0.0% | 0 |
@@ -63,16 +64,15 @@
 | /va/0049 | 1 | 0.0% | 0 |
 | /va/0058 | 1 | 0.0% | 0 |
 | /va/0062 | 1 | 100.0% | 152 |
-| /va/0087 | 1 | 0.0% | 0 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 198 | 60 | 115 |
-| session_start | 115 | 36 | 114 |
-| first_visit | 113 | 36 | 113 |
-| scroll | 89 | 21 | 88 |
-| user_engagement | 30 | 8 | 16 |
+| page_view | 196 | 75 | 122 |
+| session_start | 122 | 41 | 121 |
+| first_visit | 120 | 41 | 120 |
+| scroll | 94 | 27 | 93 |
+| user_engagement | 26 | 11 | 13 |
 | ranking_click | 12 | 1 | 2 |
 | click | 3 | 2 | 2 |
 | cast_click | 2 | 0 | 1 |
@@ -105,15 +105,7 @@
 ## 直接（Direct）で来た人の内訳（直近7日）
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
-| 20261221 | desktop | Chrome | (not set) | / | 1 | 4 |
-| 20261221 | desktop | Chrome | Birmingham | / | 1 | 0 |
-| 20261221 | desktop | Chrome | Glenview | / | 1 | 0 |
-| 20261221 | desktop | Chrome | Wickliffe | / | 1 | 0 |
-| 20261221 | desktop | Edge | Council Bluffs | / | 1 | 0 |
-| 20261221 | desktop | Firefox | (not set) | / | 1 | 0 |
-| 20261221 | desktop | Firefox | Boardman | / | 1 | 4 |
-| 20261221 | mobile | Chrome | Glenview | / | 1 | 0 |
-| 20261221 | mobile | Safari | Glenview | / | 1 | 0 |
+| 20261228 | mobile | Chrome | Shanghai | / | 2 | 0 |
 | 20261222 | desktop | Chrome | (not set) | / | 1 | 21 |
 | 20261222 | desktop | Chrome | Beijing | /ranking | 1 | 0 |
 | 20261222 | desktop | Chrome | New York | / | 1 | 2 |
@@ -145,24 +137,33 @@
 | 20261225 | desktop | Chrome | Beijing | /va/0460 | 1 | 0 |
 | 20261225 | desktop | Chrome | Beijing | /va/0469 | 1 | 6 |
 | 20261225 | desktop | Chrome | Beijing | /va/0525 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0534 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0607 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0617 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0618 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0619 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0644 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0668 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0674 | 1 | 0 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 96 | 40 |
-| Organic Search | desktop | Windows | 9 | 760 |
-| Direct | desktop | Linux | 4 | 27 |
-| Direct | mobile | Android | 4 | 0 |
-| Direct | mobile | iOS | 3 | 10 |
+| Direct | desktop | Windows | 101 | 42 |
+| Direct | mobile | Android | 9 | 0 |
+| Organic Search | desktop | Windows | 7 | 721 |
+| Direct | desktop | Linux | 3 | 23 |
+| Direct | mobile | iOS | 2 | 10 |
 | Unassigned | desktop | Windows | 1 | 6 |
 
-## Google 検索（2026-11-28〜2026-12-25）
-- クリック 1／表示 53
+## Google 検索（2026-11-29〜2026-12-26）
+- クリック 1／表示 58
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
 |---|---|---|---|
 | actors 声優 | 0 | 1 | 93 |
+| anime cast | 0 | 1 | 10 |
 | anime voice actors | 0 | 1 | 90 |
 | この恋に気づいて アニメ 声優 | 0 | 1 | 50 |
 | アニメキャスト | 0 | 1 | 83 |
@@ -177,7 +178,8 @@
 | ページ | クリック | 表示 | 平均順位 |
 |---|---|---|---|
 | https://animecastnow.com/va/0044/ | 1 | 2 | 3.5 |
-| https://animecastnow.com/ | 0 | 42 | 30.0 |
+| https://animecastnow.com/ | 0 | 45 | 31.8 |
+| https://animecastnow.com/va/0106/ | 0 | 2 | 7 |
 | https://animecastnow.com/va/0190/ | 0 | 2 | 87 |
 | https://animecastnow.com/va/0548/ | 0 | 2 | 2 |
 | https://animecastnow.com/va/0089/ | 0 | 1 | 3 |
