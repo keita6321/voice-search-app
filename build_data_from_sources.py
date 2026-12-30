@@ -106,6 +106,14 @@ def log_new_cast(previous_path, data, log_path, today=None):
     return log
 
 
+def vod_link(provider, starts=None):
+    """配信先1件。配信が放送より遅く始まるサービスだけ start_date を付ける（vod_overrides.csv の starts_at）。"""
+    link = {"provider": provider, "url": VOD_PROVIDERS[provider]}
+    if (starts or {}).get(provider):
+        link["start_date"] = starts[provider]
+    return link
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="Fetch fresh data from Annict instead of using a valid cache")
@@ -155,7 +163,7 @@ def main():
         # 作品のキービジュアル（公式サイトの画像）は掲載許可がないので、サイトのデータには入れない（2026-11-25、ASP の審査で指摘）
         out_works[wid] = {"title": w["title"], "thumbnail": None, "credit": None, "official_url": w.get("official"),
                           "airing_confirmed": False, "start_date": w.get("start"),
-                          "vod_links": [{"provider": p, "url": VOD_PROVIDERS[p]} for p in (w.get("vods") or []) if p in VOD_PROVIDERS]}
+                          "vod_links": [vod_link(p, w.get("vod_starts")) for p in (w.get("vods") or []) if p in VOD_PROVIDERS]}
         if hashtags.get(cr.title_key(w["title"])):
             out_works[wid]["hashtag"] = hashtags[cr.title_key(w["title"])]
         if not out_works[wid]["vod_links"]:

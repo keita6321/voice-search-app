@@ -91,6 +91,36 @@ class VodOverridesTest(unittest.TestCase):
             os.remove(path)
 
 
+class VodStartTest(unittest.TestCase):
+    def test_starts_at_goes_to_vod_link(self):
+        import os, tempfile
+        from data_normalization import apply_vod_overrides
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
+            f.write("title,provider,source_url,checked_at,starts_at\n")
+            f.write("テスト作品,Hulu,https://example.com/b,2026-12-31,2027-01-12\n")
+            f.write("テスト作品,DMM TV,https://example.com/b,2026-12-31,\n")
+            path = f.name
+        try:
+            works = [{"title": "テスト作品"}]
+            apply_vod_overrides(works, {"Hulu": "x", "DMM TV": "y"}, path)
+            links = [bd.vod_link(p, works[0].get("vod_starts")) for p in works[0]["vods"]]
+            self.assertEqual([l.get("start_date") for l in links], ["2027-01-12", None])
+        finally:
+            os.remove(path)
+
+    def test_bad_starts_at_is_rejected(self):
+        import os, tempfile
+        from data_normalization import apply_vod_overrides
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
+            f.write("title,provider,source_url,checked_at,starts_at\nテスト作品,Hulu,https://example.com/b,2026-12-31,1/12\n")
+            path = f.name
+        try:
+            with self.assertRaises(ValueError):
+                apply_vod_overrides([{"title": "テスト作品"}], {"Hulu": "x"}, path)
+        finally:
+            os.remove(path)
+
+
 class AniListMatchTest(unittest.TestCase):
     def test_mal_ids_match_across_string_and_int(self):
         works = cr.merge({"annict": [{"title": "ゴールデンカムイ 暴走列車編", "mal": "59000", "tid": None, "cast": []}],
