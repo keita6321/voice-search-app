@@ -33143,6 +33143,69 @@
    "name": "東ゆの",
    "works": []
   },
+  "va0643": {
+   "anilist_id": 103872,
+   "fetched": "2026-12-30",
+   "name": "安達忍",
+   "works": [
+    {
+     "anilist_id": 21858,
+     "character": "ダリル・キャベンディッシュ",
+     "format": "TV",
+     "title": "リトルウィッチアカデミア (TV)",
+     "year": 2017
+    },
+    {
+     "anilist_id": 87,
+     "character": "ケーラ・スゥ",
+     "format": "MOVIE",
+     "title": "機動戦士ガンダム 逆襲のシャア",
+     "year": 1988
+    },
+    {
+     "anilist_id": 1096,
+     "character": "進士多美子",
+     "format": "MOVIE",
+     "title": "機動警察パトレイバー2 the Movie",
+     "year": 1993
+    },
+    {
+     "anilist_id": 2775,
+     "character": "Roko",
+     "format": "OVA",
+     "title": "ジェノサイバー",
+     "year": 1994
+    },
+    {
+     "anilist_id": 89,
+     "character": "ケイト・ブッシュ",
+     "format": "TV",
+     "title": "機動戦士Vガンダム",
+     "year": 1993
+    },
+    {
+     "anilist_id": 872,
+     "character": "メノウ",
+     "format": "TV_SHORT",
+     "title": "魔法少女隊アルス",
+     "year": 2004
+    },
+    {
+     "anilist_id": 998,
+     "character": "松平順",
+     "format": "TV",
+     "title": "BLUE SEED",
+     "year": 1994
+    },
+    {
+     "anilist_id": 2829,
+     "character": "マチア",
+     "format": "TV",
+     "title": "家なき子レミ",
+     "year": 1996
+    }
+   ]
+  },
   "va0644": {
    "anilist_id": 95991,
    "fetched": "2026-12-20",
@@ -33212,6 +33275,69 @@
    "name": "あまいみるく",
    "works": []
   },
+  "va0646": {
+   "anilist_id": 95290,
+   "fetched": "2026-12-30",
+   "name": "天野由梨",
+   "works": [
+    {
+     "anilist_id": 1575,
+     "character": "カレンの母",
+     "format": "TV",
+     "title": "コードギアス 反逆のルルーシュ",
+     "year": 2006
+    },
+    {
+     "anilist_id": 14741,
+     "character": "勇太の母",
+     "format": "TV",
+     "title": "中二病でも恋がしたい!",
+     "year": 2012
+    },
+    {
+     "anilist_id": 176496,
+     "character": "Kyung-Hye Park",
+     "format": "TV",
+     "title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
+     "year": 2025
+    },
+    {
+     "anilist_id": 457,
+     "character": "さよ",
+     "format": "TV",
+     "title": "蟲師",
+     "year": 2005
+    },
+    {
+     "anilist_id": 18671,
+     "character": "勇太の母",
+     "format": "TV",
+     "title": "中二病でも恋がしたい！戀",
+     "year": 2014
+    },
+    {
+     "anilist_id": 13125,
+     "character": "鳥飼 宏美",
+     "format": "TV",
+     "title": "新世界より",
+     "year": 2012
+    },
+    {
+     "anilist_id": 249,
+     "character": "Tsukiyomi",
+     "format": "TV",
+     "title": "犬夜叉",
+     "year": 2000
+    },
+    {
+     "anilist_id": 392,
+     "character": "雪村螢子",
+     "format": "TV",
+     "title": "幽☆遊☆白書",
+     "year": 1992
+    }
+   ]
+  },
   "va0647": {
    "anilist_id": 144964,
    "fetched": "2026-12-20",
@@ -33251,6 +33377,69 @@
      "format": "ONA",
      "title": "アキュラホーム　あきゅりんアニメCM",
      "year": 2025
+    }
+   ]
+  },
+  "va0648": {
+   "anilist_id": 95726,
+   "fetched": "2026-12-30",
+   "name": "飯塚昭三",
+   "works": [
+    {
+     "anilist_id": 5114,
+     "character": "ドミニク・レコルト",
+     "format": "TV",
+     "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+     "year": 2009
+    },
+    {
+     "anilist_id": 269,
+     "character": "バラガン・ルイゼンバーン",
+     "format": "TV",
+     "title": "BLEACH",
+     "year": 2004
+    },
+    {
+     "anilist_id": 20594,
+     "character": "スリュム",
+     "format": "TV",
+     "title": "ソードアート・オンライン II",
+     "year": 2014
+    },
+    {
+     "anilist_id": 323,
+     "character": "猪狩慶一",
+     "format": "TV",
+     "title": "妄想代理人",
+     "year": 2004
+    },
+    {
+     "anilist_id": 3588,
+     "character": "アルカポネ",
+     "format": "TV",
+     "title": "ソウルイーター",
+     "year": 2008
+    },
+    {
+     "anilist_id": 99539,
+     "character": "魔神王",
+     "format": "TV",
+     "title": "七つの大罪 戒めの復活",
+     "year": 2018
+    },
+    {
+     "anilist_id": 813,
+     "character": "ナッパ",
+     "format": "TV",
+     "title": "ドラゴンボールZ",
+     "year": 1989
+    },
+    {
+     "anilist_id": 223,
+     "character": "ミイラくん",
+     "format": "TV",
+     "title": "ドラゴンボール",
+     "year": 1986
     }
    ]
   },
@@ -33931,6 +34120,41 @@
     }
    ]
   },
+  "va0663": {
+   "anilist_id": 127366,
+   "fetched": "2026-12-30",
+   "name": "江口菜子",
+   "works": [
+    {
+     "anilist_id": 101309,
+     "character": "諸岡ろろ",
+     "format": "TV",
+     "title": "音楽少女 (TV)",
+     "year": 2018
+    },
+    {
+     "anilist_id": 111082,
+     "character": "花園きらら",
+     "format": "TV",
+     "title": "アイカツオンパレード！",
+     "year": 2019
+    },
+    {
+     "anilist_id": 98542,
+     "character": "花園きらら",
+     "format": "TV",
+     "title": "アイカツスターズ！ 星のツバサ",
+     "year": 2017
+    },
+    {
+     "anilist_id": 98228,
+     "character": "えみちゃん",
+     "format": "TV_SHORT",
+     "title": "プリプリちぃちゃん!!",
+     "year": 2017
+    }
+   ]
+  },
   "va0664": {
    "anilist_id": 158578,
    "fetched": "2026-12-20",
@@ -34260,6 +34484,69 @@
     }
    ]
   },
+  "va0670": {
+   "anilist_id": 96173,
+   "fetched": "2026-12-30",
+   "name": "小野健一",
+   "works": [
+    {
+     "anilist_id": 21,
+     "character": "ドルトン",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 171627,
+     "character": "二道のマスター",
+     "format": "MOVIE",
+     "title": "チェンソーマン レゼ篇",
+     "year": 2025
+    },
+    {
+     "anilist_id": 263,
+     "character": "藤井稔",
+     "format": "TV",
+     "title": "はじめの一歩 THE FIGHTING!",
+     "year": 2000
+    },
+    {
+     "anilist_id": 237,
+     "character": "モリタ",
+     "format": "TV",
+     "title": "交響詩篇エウレカセブン",
+     "year": 2005
+    },
+    {
+     "anilist_id": 820,
+     "character": "スーン・スールズカリッター",
+     "format": "OVA",
+     "title": "銀河英雄伝説",
+     "year": 1988
+    },
+    {
+     "anilist_id": 141902,
+     "character": "ライムジュース",
+     "format": "MOVIE",
+     "title": "ONE PIECE FILM RED",
+     "year": 2022
+    },
+    {
+     "anilist_id": 213457,
+     "character": "奥村ナオト",
+     "format": "ONA",
+     "title": "フールナイト",
+     "year": 2026
+    },
+    {
+     "anilist_id": 650,
+     "character": "グレイ",
+     "format": "OVA",
+     "title": "ガンスミスキャッツ",
+     "year": 1995
+    }
+   ]
+  },
   "va0671": {
    "anilist_id": 330967,
    "fetched": "2026-12-20",
@@ -34271,6 +34558,69 @@
      "format": "TV",
      "title": "ラーメン赤猫",
      "year": 2024
+    }
+   ]
+  },
+  "va0672": {
+   "anilist_id": 119282,
+   "fetched": "2026-12-30",
+   "name": "影山灯",
+   "works": [
+    {
+     "anilist_id": 116605,
+     "character": "星宮六喰",
+     "format": "TV",
+     "title": "デート・ア・ライブIV",
+     "year": 2022
+    },
+    {
+     "anilist_id": 21378,
+     "character": "千鳥ヶ淵愛音",
+     "format": "TV",
+     "title": "魔装学園H×H",
+     "year": 2016
+    },
+    {
+     "anilist_id": 98505,
+     "character": "ベアトリス",
+     "format": "TV",
+     "title": "プリンセス・プリンシパル",
+     "year": 2017
+    },
+    {
+     "anilist_id": 20987,
+     "character": "海老名菜々",
+     "format": "TV",
+     "title": "干物妹！うまるちゃん",
+     "year": 2015
+    },
+    {
+     "anilist_id": 101773,
+     "character": "山下",
+     "format": "TV_SHORT",
+     "title": "上野さんは不器用",
+     "year": 2019
+    },
+    {
+     "anilist_id": 21328,
+     "character": "海老名菜々",
+     "format": "SPECIAL",
+     "title": "ひもうと! うまるちゃんS",
+     "year": 2015
+    },
+    {
+     "anilist_id": 98572,
+     "character": "海老名菜々",
+     "format": "TV",
+     "title": "干物妹! うまるちゃん R",
+     "year": 2017
+    },
+    {
+     "anilist_id": 104159,
+     "character": "古鷹",
+     "format": "TV",
+     "title": "アズールレーン",
+     "year": 2019
     }
    ]
   },
@@ -34523,6 +34873,69 @@
      "format": "TV",
      "title": "賢者の弟子を名乗る賢者",
      "year": 2022
+    }
+   ]
+  },
+  "va0677": {
+   "anilist_id": 95238,
+   "fetched": "2026-12-30",
+   "name": "金丸淳一",
+   "works": [
+    {
+     "anilist_id": 11061,
+     "character": "ブハラ",
+     "format": "TV",
+     "title": "HUNTER×HUNTER (2011)",
+     "year": 2011
+    },
+    {
+     "anilist_id": 20770,
+     "character": "イクス",
+     "format": "TV",
+     "title": "暁のヨナ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 1816,
+     "character": "ソニック・ザ・ヘッジホッグ",
+     "format": "TV",
+     "title": "ソニックX",
+     "year": 2003
+    },
+    {
+     "anilist_id": 1564,
+     "character": "ハーリー",
+     "format": "TV",
+     "title": "ポケットモンスター　アドバンスジェネレーション",
+     "year": 2002
+    },
+    {
+     "anilist_id": 743,
+     "character": "岡田",
+     "format": "SPECIAL",
+     "title": "海がきこえる",
+     "year": 1993
+    },
+    {
+     "anilist_id": 874,
+     "character": "秋山遼",
+     "format": "TV",
+     "title": "デジモンテイマーズ",
+     "year": 2001
+    },
+    {
+     "anilist_id": 996,
+     "character": "ＤＪジャック",
+     "format": "TV",
+     "title": "美少女戦士セーラームーン セーラースターズ",
+     "year": 1996
+    },
+    {
+     "anilist_id": 1391,
+     "character": "風見ハヤト",
+     "format": "TV",
+     "title": "新世紀GPXサイバーフォーミュラ",
+     "year": 1991
     }
    ]
   },
@@ -35379,6 +35792,69 @@
     }
    ]
   },
+  "va0695": {
+   "anilist_id": 101239,
+   "fetched": "2026-12-30",
+   "name": "笹沼晃",
+   "works": [
+    {
+     "anilist_id": 1726,
+     "character": "Christopher",
+     "format": "TV",
+     "title": "デビル メイ クライ",
+     "year": 2007
+    },
+    {
+     "anilist_id": 197824,
+     "character": "グラッツ＝ブリトア",
+     "format": "TV",
+     "title": "異世界のんびり農家２",
+     "year": 2026
+    },
+    {
+     "anilist_id": 5060,
+     "character": "オーストリア",
+     "format": "ONA",
+     "title": "ヘタリア Axis Powers",
+     "year": 2009
+    },
+    {
+     "anilist_id": 20677,
+     "character": "竜峰",
+     "format": "TV",
+     "title": "ドラマティカル マーダー",
+     "year": 2014
+    },
+    {
+     "anilist_id": 93,
+     "character": "ディアッカ・エルスマン",
+     "format": "TV",
+     "title": "機動戦士ガンダムSEED",
+     "year": 2002
+    },
+    {
+     "anilist_id": 246,
+     "character": "Julius",
+     "format": "TV",
+     "title": "GROOVE ADVENTURE RAVE",
+     "year": 2001
+    },
+    {
+     "anilist_id": 587,
+     "character": "山西保",
+     "format": "TV",
+     "title": "半分の月がのぼる空",
+     "year": 2006
+    },
+    {
+     "anilist_id": 7337,
+     "character": "オーストリア",
+     "format": "MOVIE",
+     "title": "銀幕ヘタリア Axis Powers Paint it, White!",
+     "year": 2010
+    }
+   ]
+  },
   "va0696": {
    "anilist_id": 100222,
    "fetched": "2026-12-20",
@@ -35502,6 +35978,69 @@
      "format": "TV",
      "title": "オーバーロードⅡ",
      "year": 2018
+    }
+   ]
+  },
+  "va0698": {
+   "anilist_id": 95126,
+   "fetched": "2026-12-30",
+   "name": "真田アサミ",
+   "works": [
+    {
+     "anilist_id": 269,
+     "character": "小川みちる",
+     "format": "TV",
+     "title": "BLEACH",
+     "year": 2004
+    },
+    {
+     "anilist_id": 10620,
+     "character": "豊穣礼佑",
+     "format": "TV",
+     "title": "未来日記",
+     "year": 2011
+    },
+    {
+     "anilist_id": 5680,
+     "character": "山中さわ子",
+     "format": "TV",
+     "title": "けいおん!",
+     "year": 2009
+    },
+    {
+     "anilist_id": 116605,
+     "character": "時崎狂三",
+     "format": "TV",
+     "title": "デート・ア・ライブIV",
+     "year": 2022
+    },
+    {
+     "anilist_id": 15583,
+     "character": "時崎狂三",
+     "format": "TV",
+     "title": "デート・ア・ライブ",
+     "year": 2013
+    },
+    {
+     "anilist_id": 19163,
+     "character": "時崎狂三",
+     "format": "TV",
+     "title": "デート・ア・ライブⅡ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 100722,
+     "character": "時崎狂三",
+     "format": "TV",
+     "title": "デート・ア・ライブⅢ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 16762,
+     "character": "豊穣礼佑",
+     "format": "OVA",
+     "title": "未来日記リダイヤル",
+     "year": 2013
     }
    ]
   },
@@ -35911,6 +36450,41 @@
     }
    ]
   },
+  "va0707": {
+   "anilist_id": 242054,
+   "fetched": "2026-12-30",
+   "name": "鈴木杏奈",
+   "works": [
+    {
+     "anilist_id": 158028,
+     "character": "キャロル・S・レーン",
+     "format": "TV",
+     "title": "即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 136119,
+     "character": "心愛れもん",
+     "format": "TV",
+     "title": "ワッチャプリマジ！",
+     "year": 2021
+    },
+    {
+     "anilist_id": 157693,
+     "character": "西条リリア",
+     "format": "ONA",
+     "title": "ポールプリンセス!!",
+     "year": 2023
+    },
+    {
+     "anilist_id": 171080,
+     "character": "二階堂タマキ",
+     "format": "TV",
+     "title": "ひみつのアイプリ",
+     "year": 2024
+    }
+   ]
+  },
   "va0708": {
    "anilist_id": 95469,
    "fetched": "2026-12-20",
@@ -36100,6 +36674,20 @@
     }
    ]
   },
+  "va0711": {
+   "anilist_id": 95432,
+   "fetched": "2026-12-30",
+   "name": "高橋一生",
+   "works": [
+    {
+     "anilist_id": 585,
+     "character": "天沢聖司",
+     "format": "MOVIE",
+     "title": "耳をすませば",
+     "year": 1995
+    }
+   ]
+  },
   "va0712": {
    "anilist_id": 328461,
    "fetched": "2026-12-20",
@@ -36119,6 +36707,69 @@
    "fetched": "2026-12-20",
    "name": "髙橋茉優",
    "works": []
+  },
+  "va0714": {
+   "anilist_id": 100552,
+   "fetched": "2026-12-30",
+   "name": "竹村拓",
+   "works": [
+    {
+     "anilist_id": 93,
+     "character": "マルコ・モラシム",
+     "format": "TV",
+     "title": "機動戦士ガンダムSEED",
+     "year": 2002
+    },
+    {
+     "anilist_id": 2722,
+     "character": "ジョウ",
+     "format": "MOVIE",
+     "title": "クラッシャージョウ",
+     "year": 1983
+    },
+    {
+     "anilist_id": 1264,
+     "character": "羽柴当麻",
+     "format": "TV",
+     "title": "鎧伝サムライトルーパー",
+     "year": 1988
+    },
+    {
+     "anilist_id": 88,
+     "character": "グルス・エラス",
+     "format": "MOVIE",
+     "title": "機動戦士ガンダムF91",
+     "year": 1991
+    },
+    {
+     "anilist_id": 92,
+     "character": "ランスロー・ダーウェル",
+     "format": "TV",
+     "title": "機動新世紀ガンダムX",
+     "year": 1996
+    },
+    {
+     "anilist_id": 4039,
+     "character": "チャーリー",
+     "format": "TV",
+     "title": "ゴルゴ13 (TV)",
+     "year": 2008
+    },
+    {
+     "anilist_id": 285,
+     "character": "デビット・ロレンス",
+     "format": "TV",
+     "title": "アルジェント ソーマ",
+     "year": 2000
+    },
+    {
+     "anilist_id": 2043,
+     "character": "河野哲",
+     "format": "TV",
+     "title": "キャッツ♥アイ",
+     "year": 1983
+    }
+   ]
   },
   "va0715": {
    "anilist_id": 118922,
@@ -36315,6 +36966,69 @@
    "name": "田向結月",
    "works": []
   },
+  "va0719": {
+   "anilist_id": 95053,
+   "fetched": "2026-12-30",
+   "name": "茅原実里",
+   "works": [
+    {
+     "anilist_id": 18153,
+     "character": "名瀬美月",
+     "format": "TV",
+     "title": "境界の彼方",
+     "year": 2013
+    },
+    {
+     "anilist_id": 849,
+     "character": "長門有希",
+     "format": "TV",
+     "title": "涼宮ハルヒの憂鬱",
+     "year": 2006
+    },
+    {
+     "anilist_id": 100166,
+     "character": "現見ケミィ",
+     "format": "TV",
+     "title": "僕のヒーローアカデミア３",
+     "year": 2018
+    },
+    {
+     "anilist_id": 21827,
+     "character": "エリカ・ブラウン",
+     "format": "TV",
+     "title": "ヴァイオレット・エヴァーガーデン",
+     "year": 2018
+    },
+    {
+     "anilist_id": 19163,
+     "character": "誘宵美九",
+     "format": "TV",
+     "title": "デート・ア・ライブⅡ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 7311,
+     "character": "長門有希",
+     "format": "MOVIE",
+     "title": "涼宮ハルヒの消失",
+     "year": 2010
+    },
+    {
+     "anilist_id": 12189,
+     "character": "鴻巣友里",
+     "format": "TV",
+     "title": "氷菓",
+     "year": 2012
+    },
+    {
+     "anilist_id": 14199,
+     "character": "那須原 アナスタシア",
+     "format": "TV",
+     "title": "お兄ちゃんだけど愛さえあれば関係ないよねっ",
+     "year": 2012
+    }
+   ]
+  },
   "va0720": {
    "anilist_id": 339765,
    "fetched": "2026-12-20",
@@ -36326,6 +37040,69 @@
      "format": "TV",
      "title": "モブから始まる探索英雄譚",
      "year": 2024
+    }
+   ]
+  },
+  "va0721": {
+   "anilist_id": 198603,
+   "fetched": "2026-12-30",
+   "name": "土屋李央",
+   "works": [
+    {
+     "anilist_id": 181444,
+     "character": "柚原まどか",
+     "format": "TV",
+     "title": "薫る花は凛と咲く",
+     "year": 2025
+    },
+    {
+     "anilist_id": 154965,
+     "character": "椿ゆかり",
+     "format": "TV",
+     "title": "山田くんとLv999の恋をする",
+     "year": 2023
+    },
+    {
+     "anilist_id": 146493,
+     "character": "グレア",
+     "format": "TV",
+     "title": "ラグナクリムゾン",
+     "year": 2023
+    },
+    {
+     "anilist_id": 175977,
+     "character": "狸小路絹",
+     "format": "ONA",
+     "title": "しかのこのこのここしたんたん",
+     "year": 2024
+    },
+    {
+     "anilist_id": 166216,
+     "character": "香田ニコ",
+     "format": "TV",
+     "title": "僕の心のヤバイやつ 第2期",
+     "year": 2024
+    },
+    {
+     "anilist_id": 179966,
+     "character": "アニー",
+     "format": "TV",
+     "title": "サイレント・ウィッチ 沈黙の魔女の隠しごと",
+     "year": 2025
+    },
+    {
+     "anilist_id": 180746,
+     "character": "御城",
+     "format": "TV",
+     "title": "死亡遊戯で飯を食う。",
+     "year": 2026
+    },
+    {
+     "anilist_id": 113950,
+     "character": "らんか",
+     "format": "TV",
+     "title": "SSSS.DYNAZENON",
+     "year": 2021
     }
    ]
   },
@@ -36515,6 +37292,69 @@
      "format": "TV",
      "title": "無職転生Ⅱ ～異世界行ったら本気だす～",
      "year": 2023
+    }
+   ]
+  },
+  "va0725": {
+   "anilist_id": 103806,
+   "fetched": "2026-12-30",
+   "name": "富樫美鈴",
+   "works": [
+    {
+     "anilist_id": 10620,
+     "character": "天野雪輝",
+     "format": "TV",
+     "title": "未来日記",
+     "year": 2011
+    },
+    {
+     "anilist_id": 15583,
+     "character": "鳶一折紙",
+     "format": "TV",
+     "title": "デート・ア・ライブ",
+     "year": 2013
+    },
+    {
+     "anilist_id": 10165,
+     "character": "水上麻衣",
+     "format": "TV",
+     "title": "日常",
+     "year": 2011
+    },
+    {
+     "anilist_id": 19163,
+     "character": "鳶一折紙",
+     "format": "TV",
+     "title": "デート・ア・ライブⅡ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 20992,
+     "character": "雀田かおり",
+     "format": "TV",
+     "title": "ハイキュー!! セカンドシーズン",
+     "year": 2015
+    },
+    {
+     "anilist_id": 100722,
+     "character": "鳶一折紙",
+     "format": "TV",
+     "title": "デート・ア・ライブⅢ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 20541,
+     "character": "雨宮響也",
+     "format": "TV",
+     "title": "メカクシティアクターズ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 16762,
+     "character": "天野雪輝",
+     "format": "OVA",
+     "title": "未来日記リダイヤル",
+     "year": 2013
     }
    ]
   },
@@ -36749,6 +37589,69 @@
     }
    ]
   },
+  "va0730": {
+   "anilist_id": 103956,
+   "fetched": "2026-12-30",
+   "name": "野水伊織",
+   "works": [
+    {
+     "anilist_id": 15583,
+     "character": "四糸乃",
+     "format": "TV",
+     "title": "デート・ア・ライブ",
+     "year": 2013
+    },
+    {
+     "anilist_id": 11633,
+     "character": "柳冬実",
+     "format": "TV",
+     "title": "ブラッドラッド",
+     "year": 2013
+    },
+    {
+     "anilist_id": 15315,
+     "character": "黒ウサギ",
+     "format": "TV",
+     "title": "問題児たちが異世界から来るそうですよ?",
+     "year": 2013
+    },
+    {
+     "anilist_id": 11111,
+     "character": "小椋由美",
+     "format": "TV",
+     "title": "アナザー",
+     "year": 2012
+    },
+    {
+     "anilist_id": 8841,
+     "character": "ハルナ",
+     "format": "TV",
+     "title": "これはゾンビですか?",
+     "year": 2011
+    },
+    {
+     "anilist_id": 107961,
+     "character": "南条真緒",
+     "format": "TV",
+     "title": "可愛ければ変態でも好きになってくれますか？",
+     "year": 2019
+    },
+    {
+     "anilist_id": 5958,
+     "character": "ニンフ",
+     "format": "TV",
+     "title": "そらのおとしもの",
+     "year": 2009
+    },
+    {
+     "anilist_id": 21110,
+     "character": "野中胡桃",
+     "format": "TV",
+     "title": "新妹魔王の契約者 BURST",
+     "year": 2015
+    }
+   ]
+  },
   "va0731": {
    "anilist_id": 338793,
    "fetched": "2026-12-20",
@@ -36915,6 +37818,69 @@
    "fetched": "2026-12-20",
    "name": "日差敦",
    "works": []
+  },
+  "va0736": {
+   "anilist_id": 217222,
+   "fetched": "2026-12-30",
+   "name": "日向未南",
+   "works": [
+    {
+     "anilist_id": 113717,
+     "character": "ボッジ",
+     "format": "TV",
+     "title": "王様ランキング",
+     "year": 2021
+    },
+    {
+     "anilist_id": 174576,
+     "character": "ウィル・セルフォルト",
+     "format": "TV",
+     "title": "杖と剣のウィストリア",
+     "year": 2024
+    },
+    {
+     "anilist_id": 128893,
+     "character": "亜左弔兵衛",
+     "format": "TV",
+     "title": "地獄楽",
+     "year": 2023
+    },
+    {
+     "anilist_id": 172463,
+     "character": "禪院直哉",
+     "format": "TV",
+     "title": "呪術廻戦 死滅回游 前編",
+     "year": 2026
+    },
+    {
+     "anilist_id": 178886,
+     "character": "綾世優",
+     "format": "TV",
+     "title": "帝乃三姉妹は案外、チョロい。",
+     "year": 2025
+    },
+    {
+     "anilist_id": 166613,
+     "character": "亜左弔兵衛",
+     "format": "TV",
+     "title": "地獄楽 第二期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 149118,
+     "character": "レオナルド・バーンズ",
+     "format": "TV",
+     "title": "炎炎ノ消防隊 参ノ章",
+     "year": 2025
+    },
+    {
+     "anilist_id": 172019,
+     "character": "シャーロット・ボニー",
+     "format": "TV",
+     "title": "Dr.STONE SCIENCE FUTURE",
+     "year": 2025
+    }
+   ]
   },
   "va0737": {
    "anilist_id": 314069,
@@ -37280,6 +38246,69 @@
     }
    ]
   },
+  "va0745": {
+   "anilist_id": 114371,
+   "fetched": "2026-12-30",
+   "name": "ブリドカットセーラ恵美",
+   "works": [
+    {
+     "anilist_id": 20678,
+     "character": "野中柚希",
+     "format": "TV",
+     "title": "新妹魔王の契約者",
+     "year": 2015
+    },
+    {
+     "anilist_id": 19163,
+     "character": "八舞夕弦",
+     "format": "TV",
+     "title": "デート・ア・ライブⅡ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 11633,
+     "character": "ハイドラ・ベル",
+     "format": "TV",
+     "title": "ブラッドラッド",
+     "year": 2013
+    },
+    {
+     "anilist_id": 99263,
+     "character": "マルティ・メルロマルク",
+     "format": "TV",
+     "title": "盾の勇者の成り上がり",
+     "year": 2019
+    },
+    {
+     "anilist_id": 15315,
+     "character": "久遠飛鳥",
+     "format": "TV",
+     "title": "問題児たちが異世界から来るそうですよ?",
+     "year": 2013
+    },
+    {
+     "anilist_id": 133965,
+     "character": "鬼ヶ島朱子",
+     "format": "TV",
+     "title": "古見さんは、コミュ症です。",
+     "year": 2021
+    },
+    {
+     "anilist_id": 21861,
+     "character": "サトル",
+     "format": "TV",
+     "title": "青の祓魔師 京都不浄王篇",
+     "year": 2017
+    },
+    {
+     "anilist_id": 97922,
+     "character": "奈緒",
+     "format": "TV",
+     "title": "いぬやしき",
+     "year": 2017
+    }
+   ]
+  },
   "va0746": {
    "anilist_id": 172100,
    "fetched": "2026-12-20",
@@ -37333,6 +38362,20 @@
      "format": "MOVIE",
      "title": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party",
      "year": 2026
+    }
+   ]
+  },
+  "va0748": {
+   "anilist_id": 245574,
+   "fetched": "2026-12-30",
+   "name": "堀田真由",
+   "works": [
+    {
+     "anilist_id": 138379,
+     "character": "都留たまき",
+     "format": "MOVIE",
+     "title": "ブルーサーマル",
+     "year": 2022
     }
    ]
   },
@@ -37396,6 +38439,69 @@
      "format": "TV",
      "title": "戦闘員、派遣します！",
      "year": 2021
+    }
+   ]
+  },
+  "va0750": {
+   "anilist_id": 96301,
+   "fetched": "2026-12-30",
+   "name": "松岡洋子",
+   "works": [
+    {
+     "anilist_id": 21,
+     "character": "アルビダ",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 5114,
+     "character": "マダム クリスマス",
+     "format": "TV",
+     "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+     "year": 2009
+    },
+    {
+     "anilist_id": 530,
+     "character": "イグアーラ",
+     "format": "TV",
+     "title": "美少女戦士セーラームーン",
+     "year": 1992
+    },
+    {
+     "anilist_id": 105143,
+     "character": "アルビダ",
+     "format": "MOVIE",
+     "title": "ONE PIECE STAMPEDE",
+     "year": 2019
+    },
+    {
+     "anilist_id": 1565,
+     "character": "キクノ",
+     "format": "TV",
+     "title": "ポケットモンスター ダイヤモンド&パール",
+     "year": 2006
+    },
+    {
+     "anilist_id": 874,
+     "character": "アイシュワリャライ",
+     "format": "TV",
+     "title": "デジモンテイマーズ",
+     "year": 2001
+    },
+    {
+     "anilist_id": 14751,
+     "character": "クイン・メタリア",
+     "format": "ONA",
+     "title": "美少女戦士セーラームーンCrystal",
+     "year": 2014
+    },
+    {
+     "anilist_id": 135,
+     "character": "越智康介",
+     "format": "TV",
+     "title": "ヒカルの碁",
+     "year": 2001
     }
    ]
   },
@@ -37476,6 +38582,69 @@
     }
    ]
   },
+  "va0753": {
+   "anilist_id": 125035,
+   "fetched": "2026-12-30",
+   "name": "真野あゆみ",
+   "works": [
+    {
+     "anilist_id": 101922,
+     "character": "中原すみ",
+     "format": "TV",
+     "title": "鬼滅の刃",
+     "year": 2019
+    },
+    {
+     "anilist_id": 97940,
+     "character": "ホロ",
+     "format": "TV",
+     "title": "ブラッククローバー",
+     "year": 2017
+    },
+    {
+     "anilist_id": 97668,
+     "character": "ゼンコ",
+     "format": "TV",
+     "title": "ワンパンマン 2",
+     "year": 2019
+    },
+    {
+     "anilist_id": 100722,
+     "character": "七罪",
+     "format": "TV",
+     "title": "デート・ア・ライブⅢ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 129277,
+     "character": "アリス・レンドロット",
+     "format": "TV",
+     "title": "死神坊ちゃんと黒メイド",
+     "year": 2021
+    },
+    {
+     "anilist_id": 101167,
+     "character": "カサンドラ・イリオン",
+     "format": "TV",
+     "title": "ダンジョンに出会いを求めるのは間違っているだろうかⅡ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 109261,
+     "character": "真田",
+     "format": "TV",
+     "title": "五等分の花嫁∬",
+     "year": 2021
+    },
+    {
+     "anilist_id": 129196,
+     "character": "カサンドラ・イリオン",
+     "format": "TV",
+     "title": "ダンジョンに出会いを求めるのは間違っているだろうかⅣ 新章 迷宮篇",
+     "year": 2022
+    }
+   ]
+  },
   "va0754": {
    "anilist_id": 118511,
    "fetched": "2026-12-20",
@@ -37536,6 +38705,69 @@
      "format": "TV",
      "title": "takt op.Destiny",
      "year": 2021
+    }
+   ]
+  },
+  "va0755": {
+   "anilist_id": 95009,
+   "fetched": "2026-12-30",
+   "name": "三石琴乃",
+   "works": [
+    {
+     "anilist_id": 30,
+     "character": "葛城ミサト",
+     "format": "TV",
+     "title": "新世紀エヴァンゲリオン",
+     "year": 1995
+    },
+    {
+     "anilist_id": 113415,
+     "character": "冥冥",
+     "format": "TV",
+     "title": "呪術廻戦",
+     "year": 2020
+    },
+    {
+     "anilist_id": 32,
+     "character": "葛城ミサト",
+     "format": "MOVIE",
+     "title": "新世紀エヴァンゲリオン劇場版 Air/まごころを、君に",
+     "year": 1997
+    },
+    {
+     "anilist_id": 11061,
+     "character": "コッコ",
+     "format": "TV",
+     "title": "HUNTER×HUNTER (2011)",
+     "year": 2011
+    },
+    {
+     "anilist_id": 21,
+     "character": "ボア・ハンコック",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 1735,
+     "character": "シセル",
+     "format": "TV",
+     "title": "NARUTO -ナルト- 疾風伝",
+     "year": 2007
+    },
+    {
+     "anilist_id": 245,
+     "character": "神崎麗美",
+     "format": "TV",
+     "title": "GTO",
+     "year": 1999
+    },
+    {
+     "anilist_id": 21202,
+     "character": "受付サキュバス",
+     "format": "TV",
+     "title": "この素晴らしい世界に祝福を！",
+     "year": 2016
     }
    ]
   },
@@ -37968,6 +39200,69 @@
      "format": "TV",
      "title": "新米錬金術師の店舗経営",
      "year": 2022
+    }
+   ]
+  },
+  "va0766": {
+   "anilist_id": 115416,
+   "fetched": "2026-12-30",
+   "name": "山口愛",
+   "works": [
+    {
+     "anilist_id": 21455,
+     "character": "滝本ひふみ",
+     "format": "TV",
+     "title": "NEW GAME!",
+     "year": 2016
+    },
+    {
+     "anilist_id": 124845,
+     "character": "フリル",
+     "format": "TV",
+     "title": "ワンダーエッグ・プライオリティ",
+     "year": 2021
+    },
+    {
+     "anilist_id": 21700,
+     "character": "リン=ティティス",
+     "format": "TV",
+     "title": "ロクでなし魔術講師と禁忌教典(アカシックレコード)",
+     "year": 2017
+    },
+    {
+     "anilist_id": 100112,
+     "character": "リン ヒューズ",
+     "format": "TV",
+     "title": "賢者の孫",
+     "year": 2019
+    },
+    {
+     "anilist_id": 108092,
+     "character": "真中あお",
+     "format": "TV",
+     "title": "恋する小惑星〈アステロイド〉",
+     "year": 2020
+    },
+    {
+     "anilist_id": 97637,
+     "character": "滝本ひふみ",
+     "format": "OVA",
+     "title": "NEW GAME! 私、社員旅行って初めてなので…",
+     "year": 2017
+    },
+    {
+     "anilist_id": 6211,
+     "character": "日下部ヒナ",
+     "format": "TV",
+     "title": "東京マグニチュード8.0",
+     "year": 2009
+    },
+    {
+     "anilist_id": 4087,
+     "character": "ルルリマ",
+     "format": "TV",
+     "title": "ミチコとハッチン",
+     "year": 2008
     }
    ]
   },
@@ -44371,6 +45666,2300 @@
      "format": "TV",
      "title": "バッカーノ！",
      "year": 2007
+    }
+   ]
+  },
+  "va0895": {
+   "anilist_id": 213989,
+   "fetched": "2026-12-30",
+   "name": "漆山ゆうき",
+   "works": [
+    {
+     "anilist_id": 151970,
+     "character": "ラス",
+     "format": "TV",
+     "title": "シャングリラ・フロンティア",
+     "year": 2023
+    },
+    {
+     "anilist_id": 166613,
+     "character": "菊花",
+     "format": "TV",
+     "title": "地獄楽 第二期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 177689,
+     "character": "忌堂光",
+     "format": "TV",
+     "title": "光が死んだ夏",
+     "year": 2025
+    },
+    {
+     "anilist_id": 210031,
+     "character": "ミニ",
+     "format": "TV",
+     "title": "正反対な君と僕 第2期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 164212,
+     "character": "リン",
+     "format": "TV",
+     "title": "ガールズバンドクライ",
+     "year": 2024
+    },
+    {
+     "anilist_id": 155730,
+     "character": "鷹司しのぶ",
+     "format": "TV",
+     "title": "うちの会社の小さい先輩の話",
+     "year": 2023
+    },
+    {
+     "anilist_id": 179694,
+     "character": "蓮沼司紗",
+     "format": "TV",
+     "title": "ロックは淑女の嗜みでして",
+     "year": 2025
+    },
+    {
+     "anilist_id": 206949,
+     "character": "リネット・ブラン",
+     "format": "TV",
+     "title": "凶乱令嬢ニア・リストン",
+     "year": 2026
+    }
+   ]
+  },
+  "va0896": {
+   "anilist_id": 132804,
+   "fetched": "2026-12-30",
+   "name": "大西亜玖璃",
+   "works": [
+    {
+     "anilist_id": 162694,
+     "character": "司書",
+     "format": "TV",
+     "title": "君のことが大大大大大好きな100人の彼女",
+     "year": 2023
+    },
+    {
+     "anilist_id": 113970,
+     "character": "上原歩夢",
+     "format": "TV",
+     "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会",
+     "year": 2020
+    },
+    {
+     "anilist_id": 145260,
+     "character": "ベアト",
+     "format": "TV",
+     "title": "黒の召喚士",
+     "year": 2022
+    },
+    {
+     "anilist_id": 132351,
+     "character": "カーラ",
+     "format": "TV",
+     "title": "このヒーラー、めんどくさい",
+     "year": 2022
+    },
+    {
+     "anilist_id": 111428,
+     "character": "貴族",
+     "format": "TV",
+     "title": "魔王城でおやすみ",
+     "year": 2020
+    },
+    {
+     "anilist_id": 141182,
+     "character": "千堂雅人",
+     "format": "TV",
+     "title": "精霊幻想記2",
+     "year": 2024
+    },
+    {
+     "anilist_id": 173693,
+     "character": "マリエルシムオムイ",
+     "format": "ONA",
+     "title": "ひとりぼっちの異世界攻略",
+     "year": 2024
+    },
+    {
+     "anilist_id": 101814,
+     "character": "レナ",
+     "format": "TV",
+     "title": "消滅都市",
+     "year": 2019
+    }
+   ]
+  },
+  "va0897": {
+   "anilist_id": 95298,
+   "fetched": "2026-12-30",
+   "name": "かかずゆみ",
+   "works": [
+    {
+     "anilist_id": 21,
+     "character": "三千里",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 269,
+     "character": "りりん",
+     "format": "TV",
+     "title": "BLEACH",
+     "year": 2004
+    },
+    {
+     "anilist_id": 121,
+     "character": "リラ",
+     "format": "TV",
+     "title": "鋼の錬金術師",
+     "year": 2003
+    },
+    {
+     "anilist_id": 550,
+     "character": "真崎杏子",
+     "format": "TV",
+     "title": "遊☆戯☆王",
+     "year": 1998
+    },
+    {
+     "anilist_id": 249,
+     "character": "菖蒲",
+     "format": "TV",
+     "title": "犬夜叉",
+     "year": 2000
+    },
+    {
+     "anilist_id": 107693,
+     "character": "アスモデウス・アムリリス",
+     "format": "TV",
+     "title": "魔入りました！入間くん",
+     "year": 2019
+    },
+    {
+     "anilist_id": 98491,
+     "character": "ユエル・エルネア・ベルファスト",
+     "format": "TV",
+     "title": "異世界はスマートフォンとともに。",
+     "year": 2017
+    },
+    {
+     "anilist_id": 14289,
+     "character": "大和の母",
+     "format": "TV",
+     "title": "好きっていいなよ。",
+     "year": 2012
+    }
+   ]
+  },
+  "va0898": {
+   "anilist_id": 135200,
+   "fetched": "2026-12-30",
+   "name": "上條沙恵子",
+   "works": [
+    {
+     "anilist_id": 105310,
+     "character": "茉希尾瀬",
+     "format": "TV",
+     "title": "炎炎ノ消防隊",
+     "year": 2019
+    },
+    {
+     "anilist_id": 186497,
+     "character": "まり",
+     "format": "TV",
+     "title": "氷の城壁",
+     "year": 2026
+    },
+    {
+     "anilist_id": 206949,
+     "character": "エスエラ・ブランケット",
+     "format": "TV",
+     "title": "凶乱令嬢ニア・リストン",
+     "year": 2026
+    },
+    {
+     "anilist_id": 128390,
+     "character": "茉希尾瀬",
+     "format": "ONA",
+     "title": "炎炎ノ消防隊ミニアニメ",
+     "year": 2021
+    },
+    {
+     "anilist_id": 114072,
+     "character": "上城大華",
+     "format": "TV",
+     "title": "遊☆戯☆王SEVENS",
+     "year": 2020
+    },
+    {
+     "anilist_id": 142842,
+     "character": "上城大華",
+     "format": "TV",
+     "title": "遊☆戯☆王ゴーラッシュ!!",
+     "year": 2022
+    }
+   ]
+  },
+  "va0899": {
+   "anilist_id": 126657,
+   "fetched": "2026-12-30",
+   "name": "小泉萌香",
+   "works": [
+    {
+     "anilist_id": 98658,
+     "character": "大場なな",
+     "format": "TV",
+     "title": "少女☆歌劇 レヴュー・スタァライト",
+     "year": 2018
+    },
+    {
+     "anilist_id": 128547,
+     "character": "市村しほ",
+     "format": "TV",
+     "title": "オッドタクシー",
+     "year": 2021
+    },
+    {
+     "anilist_id": 177506,
+     "character": "マーニ",
+     "format": "TV",
+     "title": "いずれ最強の錬金術師？",
+     "year": 2025
+    },
+    {
+     "anilist_id": 133891,
+     "character": "三船栞子",
+     "format": "TV",
+     "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 2",
+     "year": 2022
+    },
+    {
+     "anilist_id": 152072,
+     "character": "ベルガー・クリエス",
+     "format": "ONA",
+     "title": "異世界でもふもふなでなでするためにがんばってます。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 161992,
+     "character": "エミール",
+     "format": "TV",
+     "title": "ポーション頼みで生き延びます！",
+     "year": 2023
+    },
+    {
+     "anilist_id": 115069,
+     "character": "笹子・ジェニファー・由香",
+     "format": "TV",
+     "title": "D4DJ First Mix",
+     "year": 2020
+    },
+    {
+     "anilist_id": 154785,
+     "character": "三船栞子",
+     "format": "TV_SHORT",
+     "title": "にじよん あにめーしょん",
+     "year": 2023
+    }
+   ]
+  },
+  "va0900": {
+   "anilist_id": 96151,
+   "fetched": "2026-12-30",
+   "name": "小原乃梨子",
+   "works": [
+    {
+     "anilist_id": 302,
+     "character": "コナン",
+     "format": "TV",
+     "title": "未来少年コナン",
+     "year": 1978
+    },
+    {
+     "anilist_id": 2471,
+     "character": "野比のび太",
+     "format": "TV_SHORT",
+     "title": "ドラえもん",
+     "year": 1979
+    },
+    {
+     "anilist_id": 1000,
+     "character": "ミーメ",
+     "format": "TV",
+     "title": "宇宙海賊キャプテンハーロック",
+     "year": 1978
+    },
+    {
+     "anilist_id": 1088,
+     "character": "クローディア ラサール",
+     "format": "TV",
+     "title": "超時空要塞マクロス",
+     "year": 1982
+    },
+    {
+     "anilist_id": 1293,
+     "character": "おユキ",
+     "format": "TV",
+     "title": "うる星やつら",
+     "year": 1981
+    },
+    {
+     "anilist_id": 1637,
+     "character": "セルジュ・バトゥール",
+     "format": "OVA",
+     "title": "風と木の詩　ＳＡＮＣＴＵＳ－聖なるかな－",
+     "year": 1987
+    },
+    {
+     "anilist_id": 1491,
+     "character": "泥のメーテル",
+     "format": "TV",
+     "title": "銀河鉄道９９９",
+     "year": 1978
+    },
+    {
+     "anilist_id": 2722,
+     "character": "リッキー",
+     "format": "MOVIE",
+     "title": "クラッシャージョウ",
+     "year": 1983
+    }
+   ]
+  },
+  "va0901": {
+   "anilist_id": 120172,
+   "fetched": "2026-12-30",
+   "name": "相良茉優",
+   "works": [
+    {
+     "anilist_id": 172416,
+     "character": "ルシェリア",
+     "format": "TV",
+     "title": "モブから始まる探索英雄譚",
+     "year": 2024
+    },
+    {
+     "anilist_id": 113970,
+     "character": "中須かすみ",
+     "format": "TV",
+     "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会",
+     "year": 2020
+    },
+    {
+     "anilist_id": 184591,
+     "character": "甘織遥奈",
+     "format": "TV",
+     "title": "わたしが恋人になれるわけないじゃん、ムリムリ! (※ムリじゃなかった!?)",
+     "year": 2025
+    },
+    {
+     "anilist_id": 164172,
+     "character": "きせき園の子供",
+     "format": "TV",
+     "title": "甘神さんちの縁結び",
+     "year": 2024
+    },
+    {
+     "anilist_id": 146346,
+     "character": "猫谷ミケ",
+     "format": "TV_SHORT",
+     "title": "犬になったら好きな人に拾われた。",
+     "year": 2023
+    },
+    {
+     "anilist_id": 199748,
+     "character": "シア・ウルコット",
+     "format": "ONA",
+     "title": "ここは俺に任せて先に行けと言ってから１０年がたったら伝説になっていた。",
+     "year": 2026
+    },
+    {
+     "anilist_id": 126793,
+     "character": "水沢彩佳",
+     "format": "TV",
+     "title": "プラオレ！～PRIDE OF ORANGE～",
+     "year": 2021
+    },
+    {
+     "anilist_id": 174654,
+     "character": "キラー・ヴェントール",
+     "format": "ONA",
+     "title": "ニートくノ一となぜか同棲はじめました",
+     "year": 2025
+    }
+   ]
+  },
+  "va0902": {
+   "anilist_id": 279128,
+   "fetched": "2026-12-30",
+   "name": "柴田あいばん",
+   "works": [
+    {
+     "anilist_id": 153288,
+     "character": "森ヒロト",
+     "format": "TV",
+     "title": "怪獣８号",
+     "year": 2024
+    },
+    {
+     "anilist_id": 179998,
+     "character": "森ヒロト",
+     "format": "MOVIE",
+     "title": "怪獣8号 第1期総集編",
+     "year": 2025
+    },
+    {
+     "anilist_id": 177887,
+     "character": "ニューカーク",
+     "format": "ONA",
+     "title": "リヴァイアサン",
+     "year": 2025
+    },
+    {
+     "anilist_id": 143455,
+     "character": "船員B",
+     "format": "TV_SHORT",
+     "title": "じゃんたま PONG☆",
+     "year": 2022
+    }
+   ]
+  },
+  "va0903": {
+   "anilist_id": 120102,
+   "fetched": "2026-12-30",
+   "name": "田中ちえ美",
+   "works": [
+    {
+     "anilist_id": 97903,
+     "character": "織部凛々子",
+     "format": "TV",
+     "title": "サクラクエスト",
+     "year": 2017
+    },
+    {
+     "anilist_id": 113970,
+     "character": "天王寺璃奈",
+     "format": "TV",
+     "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会",
+     "year": 2020
+    },
+    {
+     "anilist_id": 146962,
+     "character": "リッカ",
+     "format": "TV",
+     "title": "4人はそれぞれウソをつく",
+     "year": 2022
+    },
+    {
+     "anilist_id": 200769,
+     "character": "冥神",
+     "format": "ONA",
+     "title": "最強の職業は勇者でも賢者でもなく鑑定士（仮）らしいですよ？",
+     "year": 2026
+    },
+    {
+     "anilist_id": 140830,
+     "character": "向井恵子",
+     "format": "TV",
+     "title": "BIRDIE WING -Golf Girls' Story-",
+     "year": 2022
+    },
+    {
+     "anilist_id": 183660,
+     "character": "たちばなユズ",
+     "format": "TV",
+     "title": "カヤちゃんはコワくない",
+     "year": 2026
+    },
+    {
+     "anilist_id": 163077,
+     "character": "太田加奈",
+     "format": "TV",
+     "title": "この世界は不完全すぎる",
+     "year": 2024
+    },
+    {
+     "anilist_id": 154785,
+     "character": "天王寺璃奈",
+     "format": "TV_SHORT",
+     "title": "にじよん あにめーしょん",
+     "year": 2023
+    }
+   ]
+  },
+  "va0904": {
+   "anilist_id": 158727,
+   "fetched": "2026-12-30",
+   "name": "田中美央",
+   "works": [
+    {
+     "anilist_id": 153288,
+     "character": "乃木坂十藏",
+     "format": "TV",
+     "title": "怪獣８号",
+     "year": 2024
+    },
+    {
+     "anilist_id": 116673,
+     "character": "ロイ・Ｂ・ディッパー",
+     "format": "ONA",
+     "title": "BURN THE WITCH",
+     "year": 2020
+    },
+    {
+     "anilist_id": 178869,
+     "character": "マルゴ・グレンフォール",
+     "format": "TV",
+     "title": "クレバテス-魔獣の王と赤子と屍の勇者-",
+     "year": 2025
+    },
+    {
+     "anilist_id": 113359,
+     "character": "チーフ",
+     "format": "TV",
+     "title": "NOMAD メガロボクス2",
+     "year": 2021
+    },
+    {
+     "anilist_id": 198946,
+     "character": "マルゴ・グレンフォール",
+     "format": "TV",
+     "title": "クレバテスⅡ-魔獣の王と偽りの勇者伝承-",
+     "year": 2026
+    },
+    {
+     "anilist_id": 113108,
+     "character": "汗明",
+     "format": "TV",
+     "title": "キングダム 第3シリーズ",
+     "year": 2020
+    },
+    {
+     "anilist_id": 148080,
+     "character": "ハッ瀬幹雄",
+     "format": "MOVIE",
+     "title": "好きでも嫌いなあまのじゃく",
+     "year": 2024
+    },
+    {
+     "anilist_id": 20552,
+     "character": "バレット",
+     "format": "TV",
+     "title": "遊☆戯☆王ARC-V（アーク・ファイブ）",
+     "year": 2014
+    }
+   ]
+  },
+  "va0905": {
+   "anilist_id": 174663,
+   "fetched": "2026-12-30",
+   "name": "塚田悠衣",
+   "works": [
+    {
+     "anilist_id": 180367,
+     "character": "風祭監志",
+     "format": "TV",
+     "title": "ウィッチウォッチ",
+     "year": 2025
+    },
+    {
+     "anilist_id": 153800,
+     "character": "ノリア",
+     "format": "TV",
+     "title": "ワンパンマン３",
+     "year": 2025
+    },
+    {
+     "anilist_id": 153629,
+     "character": "アルガルド・ボナ・パレッティア",
+     "format": "TV",
+     "title": "転生王女と天才令嬢の魔法革命",
+     "year": 2023
+    },
+    {
+     "anilist_id": 207141,
+     "character": "大谷おう也",
+     "format": "TV",
+     "title": "ヤニねこ",
+     "year": 2026
+    },
+    {
+     "anilist_id": 210031,
+     "character": "渡辺明美",
+     "format": "TV",
+     "title": "正反対な君と僕 第2期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 183965,
+     "character": "吉田そうた",
+     "format": "TV",
+     "title": "矢野くんの普通の日々",
+     "year": 2025
+    },
+    {
+     "anilist_id": 175409,
+     "character": "柏木海",
+     "format": "TV",
+     "title": "どうせ、恋してしまうんだ。",
+     "year": 2025
+    },
+    {
+     "anilist_id": 198376,
+     "character": "ポポ",
+     "format": "TV",
+     "title": "バンドリ！ ゆめ∞みた",
+     "year": 2026
+    }
+   ]
+  },
+  "va0906": {
+   "anilist_id": 126853,
+   "fetched": "2026-12-30",
+   "name": "野口瑠璃子",
+   "works": [
+    {
+     "anilist_id": 106479,
+     "character": "白峯理沙",
+     "format": "TV",
+     "title": "痛いのは嫌なので防御力に極振りしたいと思います。",
+     "year": 2020
+    },
+    {
+     "anilist_id": 179878,
+     "character": "星乃一歌",
+     "format": "MOVIE",
+     "title": "プロジェクトセカイ 壊れたセカイと歌えないミク",
+     "year": 2025
+    },
+    {
+     "anilist_id": 136947,
+     "character": "小鳩玲香",
+     "format": "TV",
+     "title": "Deep Insanity THE LOST CHILD",
+     "year": 2021
+    },
+    {
+     "anilist_id": 180516,
+     "character": "サクラチヨノオー",
+     "format": "TV",
+     "title": "ウマ娘 シンデレラグレイ",
+     "year": 2025
+    },
+    {
+     "anilist_id": 195240,
+     "character": "サクラチヨノオー",
+     "format": "TV",
+     "title": "ウマ娘 シンデレラグレイ 第2クール",
+     "year": 2025
+    },
+    {
+     "anilist_id": 145001,
+     "character": "葉山陽和",
+     "format": "TV",
+     "title": "Extreme Hearts",
+     "year": 2022
+    },
+    {
+     "anilist_id": 165159,
+     "character": "七色マルチ",
+     "format": "TV",
+     "title": "BEYBLADE X",
+     "year": 2023
+    },
+    {
+     "anilist_id": 112716,
+     "character": "煌武院悠陽",
+     "format": "TV",
+     "title": "マブラヴ オルタネイティヴ",
+     "year": 2021
+    }
+   ]
+  },
+  "va0907": {
+   "anilist_id": 250501,
+   "fetched": "2026-12-30",
+   "name": "法元明菜",
+   "works": [
+    {
+     "anilist_id": 133891,
+     "character": "ショウ・ランジュ",
+     "format": "TV",
+     "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 2",
+     "year": 2022
+    },
+    {
+     "anilist_id": 154785,
+     "character": "ショウ・ランジュ",
+     "format": "TV_SHORT",
+     "title": "にじよん あにめーしょん",
+     "year": 2023
+    }
+   ]
+  },
+  "va0908": {
+   "anilist_id": 123564,
+   "fetched": "2026-12-30",
+   "name": "天野心愛",
+   "works": [
+    {
+     "anilist_id": 101474,
+     "character": "ウレイリカ",
+     "format": "TV",
+     "title": "オーバーロードⅢ",
+     "year": 2018
+    },
+    {
+     "anilist_id": 154116,
+     "character": "ミイ",
+     "format": "TV",
+     "title": "アンデッドアンラック",
+     "year": 2023
+    },
+    {
+     "anilist_id": 98448,
+     "character": "Sakura",
+     "format": "TV",
+     "title": "キノの旅 -the Beautiful World- the Animated Series",
+     "year": 2017
+    },
+    {
+     "anilist_id": 155908,
+     "character": "中津川メイ",
+     "format": "TV",
+     "title": "ゆるキャン△ SEASON３",
+     "year": 2024
+    },
+    {
+     "anilist_id": 98513,
+     "character": "丸野みさ",
+     "format": "TV",
+     "title": "URAHARA",
+     "year": 2017
+    },
+    {
+     "anilist_id": 158287,
+     "character": "コクリコット ブランシュ",
+     "format": "TV",
+     "title": "#コンパス2.0 戦闘摂理解析システム",
+     "year": 2025
+    },
+    {
+     "anilist_id": 114249,
+     "character": "滝川はる",
+     "format": "OVA",
+     "title": "22/7: 8＋3＝？",
+     "year": 2020
+    }
+   ]
+  },
+  "va0909": {
+   "anilist_id": 118819,
+   "fetched": "2026-12-30",
+   "name": "石井マーク",
+   "works": [
+    {
+     "anilist_id": 111790,
+     "character": "灰羽リエーフ",
+     "format": "OVA",
+     "title": "ハイキュー!! 陸 VS 空",
+     "year": 2020
+    },
+    {
+     "anilist_id": 107693,
+     "character": "ダンダリオン・ダリ",
+     "format": "TV",
+     "title": "魔入りました！入間くん",
+     "year": 2019
+    },
+    {
+     "anilist_id": 158028,
+     "character": "リック",
+     "format": "TV",
+     "title": "即死チートが最強すぎて、異世界のやつらがまるで相手にならないんですが。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 104308,
+     "character": "カウツ",
+     "format": "ONA",
+     "title": "おとなの防具屋さん",
+     "year": 2018
+    },
+    {
+     "anilist_id": 20658,
+     "character": "ベルリ・ゼナム",
+     "format": "TV",
+     "title": "ガンダム Gのレコンギスタ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 167927,
+     "character": "巻田広伸",
+     "format": "TV",
+     "title": "忘却バッテリー (TV)",
+     "year": 2024
+    },
+    {
+     "anilist_id": 124136,
+     "character": "カウツ",
+     "format": "ONA",
+     "title": "おとなの防具屋さんII",
+     "year": 2021
+    },
+    {
+     "anilist_id": 20921,
+     "character": "新導クロノ",
+     "format": "TV",
+     "title": "カードファイト!! ヴァンガードG",
+     "year": 2014
+    }
+   ]
+  },
+  "va0910": {
+   "anilist_id": 105217,
+   "fetched": "2026-12-30",
+   "name": "石原夏織",
+   "works": [
+    {
+     "anilist_id": 14513,
+     "character": "アラジン",
+     "format": "TV",
+     "title": "マギ The labyrinth of magic",
+     "year": 2012
+    },
+    {
+     "anilist_id": 97940,
+     "character": "リチタ",
+     "format": "TV",
+     "title": "ブラッククローバー",
+     "year": 2017
+    },
+    {
+     "anilist_id": 18115,
+     "character": "アラジン",
+     "format": "TV",
+     "title": "マギ The kingdom of magic",
+     "year": 2013
+    },
+    {
+     "anilist_id": 16067,
+     "character": "久沼さゆ",
+     "format": "TV",
+     "title": "凪のあすから",
+     "year": 2013
+    },
+    {
+     "anilist_id": 21776,
+     "character": "真ヶ土翔太",
+     "format": "TV",
+     "title": "小林さんちのメイドラゴン",
+     "year": 2017
+    },
+    {
+     "anilist_id": 11617,
+     "character": "村山",
+     "format": "TV",
+     "title": "ハイスクールDxD",
+     "year": 2012
+    },
+    {
+     "anilist_id": 100182,
+     "character": "ティーゼ・シュトリーネン",
+     "format": "TV",
+     "title": "ソードアート・オンライン アリシゼーション",
+     "year": 2018
+    },
+    {
+     "anilist_id": 7054,
+     "character": "鮎沢 紗奈",
+     "format": "TV",
+     "title": "会長はメイド様!",
+     "year": 2010
+    }
+   ]
+  },
+  "va0911": {
+   "anilist_id": 95988,
+   "fetched": "2026-12-30",
+   "name": "大原桃子",
+   "works": [
+    {
+     "anilist_id": 6746,
+     "character": "平和島静雄",
+     "format": "TV",
+     "title": "デュラララ!!",
+     "year": 2010
+    },
+    {
+     "anilist_id": 1735,
+     "character": "大筒木アシュラ",
+     "format": "TV",
+     "title": "NARUTO -ナルト- 疾風伝",
+     "year": 2007
+    },
+    {
+     "anilist_id": 918,
+     "character": "結野晴明",
+     "format": "TV",
+     "title": "銀魂",
+     "year": 2006
+    },
+    {
+     "anilist_id": 2963,
+     "character": "二宮",
+     "format": "TV",
+     "title": "みなみけ",
+     "year": 2007
+    },
+    {
+     "anilist_id": 7627,
+     "character": "宮下",
+     "format": "TV",
+     "title": "みつどもえ",
+     "year": 2010
+    },
+    {
+     "anilist_id": 9834,
+     "character": "百地 治",
+     "format": "TV",
+     "title": "レベルE",
+     "year": 2011
+    },
+    {
+     "anilist_id": 3225,
+     "character": "シュウイチ",
+     "format": "TV",
+     "title": "みなみけ～おかわり～",
+     "year": 2008
+    },
+    {
+     "anilist_id": 18465,
+     "character": "高坂真琴",
+     "format": "TV",
+     "title": "げんしけん 二代目",
+     "year": 2013
+    }
+   ]
+  },
+  "va0912": {
+   "anilist_id": 118920,
+   "fetched": "2026-12-30",
+   "name": "大和田仁美",
+   "works": [
+    {
+     "anilist_id": 20812,
+     "character": "今井 みどり",
+     "format": "TV",
+     "title": "SHIROBAKO",
+     "year": 2014
+    },
+    {
+     "anilist_id": 116267,
+     "character": "シャーロット",
+     "format": "TV",
+     "title": "トニカクカワイイ",
+     "year": 2020
+    },
+    {
+     "anilist_id": 98292,
+     "character": "鳴海ツバメ",
+     "format": "TV",
+     "title": "NEW GAME!!",
+     "year": 2017
+    },
+    {
+     "anilist_id": 142598,
+     "character": "カティ＝アールト",
+     "format": "TV",
+     "title": "七つの魔剣が支配する",
+     "year": 2023
+    },
+    {
+     "anilist_id": 101045,
+     "character": "羽咲綾乃",
+     "format": "TV",
+     "title": "はねバド!",
+     "year": 2018
+    },
+    {
+     "anilist_id": 21290,
+     "character": "秋山 奈々子",
+     "format": "TV",
+     "title": "ネトゲの嫁は女の子じゃないと思った?",
+     "year": 2016
+    },
+    {
+     "anilist_id": 140457,
+     "character": "リリ",
+     "format": "TV",
+     "title": "勇者、辞めます",
+     "year": 2022
+    },
+    {
+     "anilist_id": 162893,
+     "character": "クラウディア・バレンツ",
+     "format": "TV",
+     "title": "ライザのアトリエ ～常闇の女王と秘密の隠れ家～",
+     "year": 2023
+    }
+   ]
+  },
+  "va0913": {
+   "anilist_id": 289560,
+   "fetched": "2026-12-30",
+   "name": "小山内怜央",
+   "works": [
+    {
+     "anilist_id": 151801,
+     "character": "マッシュ・バーンデッド",
+     "format": "TV",
+     "title": "マッシュル-MASHLE-",
+     "year": 2023
+    },
+    {
+     "anilist_id": 208044,
+     "character": "アナスタシア",
+     "format": "ONA",
+     "title": "落第賢者の学院無双～二度目の転生、Sランクチート魔術師冒険録～",
+     "year": 2026
+    },
+    {
+     "anilist_id": 153406,
+     "character": "Tebo & Lebo",
+     "format": "TV",
+     "title": "神之塔 -Tower of God- 第2期",
+     "year": 2024
+    },
+    {
+     "anilist_id": 175443,
+     "character": "雪乃",
+     "format": "TV",
+     "title": "ハニーレモンソーダ",
+     "year": 2025
+    },
+    {
+     "anilist_id": 173295,
+     "character": "川俣さなえ",
+     "format": "TV",
+     "title": "小市民シリーズ",
+     "year": 2024
+    },
+    {
+     "anilist_id": 197824,
+     "character": "ロアージュ",
+     "format": "TV",
+     "title": "異世界のんびり農家２",
+     "year": 2026
+    },
+    {
+     "anilist_id": 183965,
+     "character": "吉田サヤカ",
+     "format": "TV",
+     "title": "矢野くんの普通の日々",
+     "year": 2025
+    }
+   ]
+  },
+  "va0914": {
+   "anilist_id": 96683,
+   "fetched": "2026-12-30",
+   "name": "小野涼子",
+   "works": [
+    {
+     "anilist_id": 6702,
+     "character": "ミラジェーン・ストラウス",
+     "format": "TV",
+     "title": "FAIRY TAIL",
+     "year": 2009
+    },
+    {
+     "anilist_id": 10397,
+     "character": "瀬名愛理",
+     "format": "TV",
+     "title": "ましろ色シンフォニー -The color of lovers-",
+     "year": 2011
+    },
+    {
+     "anilist_id": 18245,
+     "character": "小木曽秋菜",
+     "format": "TV",
+     "title": "WHITE ALBUM 2",
+     "year": 2013
+    },
+    {
+     "anilist_id": 9922,
+     "character": "玉泉 日和子",
+     "format": "TV",
+     "title": "俺たちに翼はない -under the innocent sky.",
+     "year": 2011
+    },
+    {
+     "anilist_id": 6802,
+     "character": "イリア・アルカディア",
+     "format": "TV",
+     "title": "ソ・ラ・ノ・ヲ・ト",
+     "year": 2010
+    },
+    {
+     "anilist_id": 3958,
+     "character": "吉田アンナ",
+     "format": "TV",
+     "title": "かんなぎ",
+     "year": 2008
+    },
+    {
+     "anilist_id": 2963,
+     "character": "アツコ",
+     "format": "TV",
+     "title": "みなみけ",
+     "year": 2007
+    },
+    {
+     "anilist_id": 6164,
+     "character": "川崎文子",
+     "format": "TV",
+     "title": "青い花",
+     "year": 2009
+    }
+   ]
+  },
+  "va0915": {
+   "anilist_id": 124923,
+   "fetched": "2026-12-30",
+   "name": "楠木ともり",
+   "works": [
+    {
+     "anilist_id": 127230,
+     "character": "マキマ",
+     "format": "TV",
+     "title": "チェンソーマン",
+     "year": 2022
+    },
+    {
+     "anilist_id": 124845,
+     "character": "青沼ねいる",
+     "format": "TV",
+     "title": "ワンダーエッグ・プライオリティ",
+     "year": 2021
+    },
+    {
+     "anilist_id": 112301,
+     "character": "ミーシャ・ネクロン",
+     "format": "TV",
+     "title": "魔王学院の不適合者 ～史上最強の魔王の始祖、転生して子孫たちの学校へ通う～",
+     "year": 2020
+    },
+    {
+     "anilist_id": 159831,
+     "character": "三日月閑",
+     "format": "TV",
+     "title": "ゾン100～ゾンビになるまでにしたい100のこと～",
+     "year": 2023
+    },
+    {
+     "anilist_id": 100183,
+     "character": "小比類巻香蓮",
+     "format": "TV",
+     "title": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+     "year": 2018
+    },
+    {
+     "anilist_id": 126546,
+     "character": "ラティーファ",
+     "format": "TV",
+     "title": "精霊幻想記",
+     "year": 2021
+    },
+    {
+     "anilist_id": 120646,
+     "character": "五十嵐双葉",
+     "format": "TV",
+     "title": "先輩がうざい後輩の話",
+     "year": 2021
+    },
+    {
+     "anilist_id": 104722,
+     "character": "メリダ=アンジェル",
+     "format": "TV",
+     "title": "アサシンズプライド",
+     "year": 2019
+    }
+   ]
+  },
+  "va0916": {
+   "anilist_id": 227375,
+   "fetched": "2026-12-30",
+   "name": "熊谷海麗",
+   "works": [
+    {
+     "anilist_id": 140960,
+     "character": "シャロン",
+     "format": "TV",
+     "title": "SPY×FAMILY",
+     "year": 2022
+    },
+    {
+     "anilist_id": 136430,
+     "character": "オッドニー",
+     "format": "TV",
+     "title": "ヴィンランド・サガ SEASON2",
+     "year": 2023
+    },
+    {
+     "anilist_id": 163144,
+     "character": "ニコラス・D・ウルフウッド",
+     "format": "TV",
+     "title": "TRIGUN STARGAZE",
+     "year": 2026
+    },
+    {
+     "anilist_id": 99693,
+     "character": "ピクシー",
+     "format": "TV",
+     "title": "PERSONA5 the Animation",
+     "year": 2018
+    },
+    {
+     "anilist_id": 151847,
+     "character": "Freese Eriteal",
+     "format": "TV",
+     "title": "彼女が公爵邸に行った理由",
+     "year": 2023
+    },
+    {
+     "anilist_id": 186559,
+     "character": "ホゲータ",
+     "format": "ONA",
+     "title": "カイリューとゆうびんやさん",
+     "year": 2025
+    }
+   ]
+  },
+  "va0917": {
+   "anilist_id": 118399,
+   "fetched": "2026-12-30",
+   "name": "桑原由気",
+   "works": [
+    {
+     "anilist_id": 21776,
+     "character": "トール",
+     "format": "TV",
+     "title": "小林さんちのメイドラゴン",
+     "year": 2017
+    },
+    {
+     "anilist_id": 101922,
+     "character": "高田なほ",
+     "format": "TV",
+     "title": "鬼滅の刃",
+     "year": 2019
+    },
+    {
+     "anilist_id": 100668,
+     "character": "ユエ",
+     "format": "TV",
+     "title": "ありふれた職業で世界最強",
+     "year": 2019
+    },
+    {
+     "anilist_id": 97766,
+     "character": "星ノ守心春",
+     "format": "TV",
+     "title": "ゲーマーズ!",
+     "year": 2017
+    },
+    {
+     "anilist_id": 107717,
+     "character": "トール",
+     "format": "TV",
+     "title": "小林さんちのメイドラゴンＳ",
+     "year": 2021
+    },
+    {
+     "anilist_id": 108388,
+     "character": "リルル",
+     "format": "TV",
+     "title": "超人高校生たちは異世界でも余裕で生き抜くようです!",
+     "year": 2019
+    },
+    {
+     "anilist_id": 115740,
+     "character": "エリアリア・ジャミール",
+     "format": "TV",
+     "title": "神達に拾われた男",
+     "year": 2020
+    },
+    {
+     "anilist_id": 20771,
+     "character": "汐留白亜",
+     "format": "TV",
+     "title": "俺がお嬢様学校に「庶民サンプル」としてゲッツされた件",
+     "year": 2015
+    }
+   ]
+  },
+  "va0918": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "小鳥居夕花",
+   "works": []
+  },
+  "va0919": {
+   "anilist_id": 95211,
+   "fetched": "2026-12-30",
+   "name": "後藤沙緒里",
+   "works": [
+    {
+     "anilist_id": 127230,
+     "character": "プリンシ",
+     "format": "TV",
+     "title": "チェンソーマン",
+     "year": 2022
+    },
+    {
+     "anilist_id": 9253,
+     "character": "桐生萌郁",
+     "format": "TV",
+     "title": "シュタインズ・ゲート",
+     "year": 2011
+    },
+    {
+     "anilist_id": 4224,
+     "character": "インコちゃん",
+     "format": "TV",
+     "title": "とらドラ！",
+     "year": 2008
+    },
+    {
+     "anilist_id": 20923,
+     "character": "貞塚ナオ",
+     "format": "TV",
+     "title": "食戟のソーマ",
+     "year": 2015
+    },
+    {
+     "anilist_id": 6702,
+     "character": "メルディ",
+     "format": "TV",
+     "title": "FAIRY TAIL",
+     "year": 2009
+    },
+    {
+     "anilist_id": 17895,
+     "character": "さお",
+     "format": "TV",
+     "title": "ゴールデンタイム",
+     "year": 2013
+    },
+    {
+     "anilist_id": 20910,
+     "character": "不破氷菓",
+     "format": "TV",
+     "title": "下ネタという概念が存在しない退屈な世界",
+     "year": 2015
+    },
+    {
+     "anilist_id": 2251,
+     "character": "メリー・ベリアム",
+     "format": "TV",
+     "title": "バッカーノ！",
+     "year": 2007
+    }
+   ]
+  },
+  "va0920": {
+   "anilist_id": 95222,
+   "fetched": "2026-12-30",
+   "name": "齋藤彩夏",
+   "works": [
+    {
+     "anilist_id": 853,
+     "character": "埴之塚光邦",
+     "format": "TV",
+     "title": "桜蘭高校ホスト部",
+     "year": 2006
+    },
+    {
+     "anilist_id": 21,
+     "character": "ローニャ",
+     "format": "TV",
+     "title": "ONE PIECE",
+     "year": 1999
+    },
+    {
+     "anilist_id": 3588,
+     "character": "アンジェラ・レオン",
+     "format": "TV",
+     "title": "ソウルイーター",
+     "year": 2008
+    },
+    {
+     "anilist_id": 457,
+     "character": "ワタヒコ",
+     "format": "TV",
+     "title": "蟲師",
+     "year": 2005
+    },
+    {
+     "anilist_id": 249,
+     "character": "池田繭",
+     "format": "TV",
+     "title": "犬夜叉",
+     "year": 2000
+    },
+    {
+     "anilist_id": 5630,
+     "character": "葛原みくる",
+     "format": "TV",
+     "title": "東のエデン",
+     "year": 2009
+    },
+    {
+     "anilist_id": 98503,
+     "character": "狸塚拓馬",
+     "format": "TV",
+     "title": "学園ベビーシッターズ",
+     "year": 2018
+    },
+    {
+     "anilist_id": 120,
+     "character": "草摩紅葉",
+     "format": "TV",
+     "title": "フルーツバスケット",
+     "year": 2001
+    }
+   ]
+  },
+  "va0921": {
+   "anilist_id": 107654,
+   "fetched": "2026-12-30",
+   "name": "坂本頼光",
+   "works": [
+    {
+     "anilist_id": 9624,
+     "character": "Dorm Supervisor",
+     "format": "TV_SHORT",
+     "title": "30歳の保健体育",
+     "year": 2011
+    },
+    {
+     "anilist_id": 20911,
+     "character": "怪活動弁士",
+     "format": "OVA",
+     "title": "端ノ向フ",
+     "year": 2012
+    }
+   ]
+  },
+  "va0922": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "佐藤みかん",
+   "works": []
+  },
+  "va0923": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "沢澤砂羽",
+   "works": []
+  },
+  "va0924": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "高岡千紘",
+   "works": []
+  },
+  "va0925": {
+   "anilist_id": 95713,
+   "fetched": "2026-12-30",
+   "name": "高梁碧",
+   "works": [
+    {
+     "anilist_id": 101348,
+     "character": "ヘルガ",
+     "format": "TV",
+     "title": "ヴィンランド・サガ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 9919,
+     "character": "朴朔子",
+     "format": "TV",
+     "title": "青の祓魔師",
+     "year": 2011
+    },
+    {
+     "anilist_id": 15583,
+     "character": "日下部燎子",
+     "format": "TV",
+     "title": "デート・ア・ライブ",
+     "year": 2013
+    },
+    {
+     "anilist_id": 1690,
+     "character": "本田千鶴",
+     "format": "TV",
+     "title": "ぼくらの",
+     "year": 2007
+    },
+    {
+     "anilist_id": 19163,
+     "character": "日下部燎子",
+     "format": "TV",
+     "title": "デート・ア・ライブⅡ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 100722,
+     "character": "日下部燎子",
+     "format": "TV",
+     "title": "デート・ア・ライブⅢ",
+     "year": 2019
+    },
+    {
+     "anilist_id": 116605,
+     "character": "日下部燎子",
+     "format": "TV",
+     "title": "デート・ア・ライブIV",
+     "year": 2022
+    },
+    {
+     "anilist_id": 12031,
+     "character": "摎",
+     "format": "TV",
+     "title": "キングダム",
+     "year": 2012
+    }
+   ]
+  },
+  "va0926": {
+   "anilist_id": 331994,
+   "fetched": "2026-12-30",
+   "name": "竹中悠斗",
+   "works": [
+    {
+     "anilist_id": 182587,
+     "character": "吉住シュン",
+     "format": "TV",
+     "title": "【推しの子】第3期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 175977,
+     "character": "クラスメイト男子B",
+     "format": "ONA",
+     "title": "しかのこのこのここしたんたん",
+     "year": 2024
+    },
+    {
+     "anilist_id": 152072,
+     "character": "ヤニック・ボーソン",
+     "format": "ONA",
+     "title": "異世界でもふもふなでなでするためにがんばってます。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 108992,
+     "character": "松明 新樹",
+     "format": "TV",
+     "title": "メビウス・ダスト",
+     "year": 2026
+    }
+   ]
+  },
+  "va0927": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "多田野拓",
+   "works": []
+  },
+  "va0928": {
+   "anilist_id": 168156,
+   "fetched": "2026-12-30",
+   "name": "田中光",
+   "works": [
+    {
+     "anilist_id": 115230,
+     "character": "Palgyon",
+     "format": "TV",
+     "title": "神之塔 -Tower of God-",
+     "year": 2020
+    },
+    {
+     "anilist_id": 141911,
+     "character": "迎井つかさ",
+     "format": "TV",
+     "title": "スキップとローファー",
+     "year": 2023
+    },
+    {
+     "anilist_id": 154673,
+     "character": "オオヤマ",
+     "format": "TV",
+     "title": "メカウデ (TV)",
+     "year": 2024
+    },
+    {
+     "anilist_id": 105595,
+     "character": "ゴルフ",
+     "format": "MOVIE",
+     "title": "機動戦士ガンダム 閃光のハサウェイ",
+     "year": 2021
+    }
+   ]
+  },
+  "va0929": {
+   "anilist_id": 145692,
+   "fetched": "2026-12-30",
+   "name": "集貝はな",
+   "works": [
+    {
+     "anilist_id": 178100,
+     "character": "モニカ・ボルスト",
+     "format": "TV",
+     "title": "外れスキル《木の実マスター》~スキルの実(食べたら死ぬ)を無限に食べられるようになった件について~",
+     "year": 2025
+    },
+    {
+     "anilist_id": 200637,
+     "character": "優敷山女",
+     "format": "TV",
+     "title": "君のことが大大大大大好きな100人の彼女 第3期",
+     "year": 2026
+    },
+    {
+     "anilist_id": 107339,
+     "character": "ミーシャ",
+     "format": "TV",
+     "title": "旗揚！けものみち",
+     "year": 2019
+    },
+    {
+     "anilist_id": 169927,
+     "character": "堤つむぎ",
+     "format": "TV",
+     "title": "ワンルーム、日当たり普通、天使つき。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 146975,
+     "character": "的場梨沙",
+     "format": "TV",
+     "title": "アイドルマスター シンデレラガールズ U149",
+     "year": 2023
+    },
+    {
+     "anilist_id": 196219,
+     "character": "イリス",
+     "format": "TV",
+     "title": "無自覚聖女は今日も無意識に力を垂れ流す",
+     "year": 2026
+    },
+    {
+     "anilist_id": 176702,
+     "character": "アルゥエ",
+     "format": "TV",
+     "title": "神統記",
+     "year": 2025
+    },
+    {
+     "anilist_id": 172395,
+     "character": "ビーナ",
+     "format": "TV",
+     "title": "シンカリオン チェンジ ザ ワールド",
+     "year": 2024
+    }
+   ]
+  },
+  "va0930": {
+   "anilist_id": 95135,
+   "fetched": "2026-12-30",
+   "name": "千葉紗子",
+   "works": [
+    {
+     "anilist_id": 1575,
+     "character": "千葉凪沙",
+     "format": "TV",
+     "title": "コードギアス 反逆のルルーシュ",
+     "year": 2006
+    },
+    {
+     "anilist_id": 4214,
+     "character": "橙条瑠妃",
+     "format": "TV",
+     "title": "ロザリオとバンパイア Capu2",
+     "year": 2008
+    },
+    {
+     "anilist_id": 877,
+     "character": "篠田美雨",
+     "format": "TV",
+     "title": "NANA-ナナ-",
+     "year": 2006
+    },
+    {
+     "anilist_id": 357,
+     "character": "三塚井ドクロ",
+     "format": "OVA",
+     "title": "撲殺天使ドクロちゃん",
+     "year": 2005
+    },
+    {
+     "anilist_id": 3667,
+     "character": "坂本美緒",
+     "format": "TV",
+     "title": "ストライクウィッチーズ",
+     "year": 2008
+    },
+    {
+     "anilist_id": 2923,
+     "character": "藤咲なでしこ",
+     "format": "TV",
+     "title": "しゅごキャラ！",
+     "year": 2007
+    },
+    {
+     "anilist_id": 488,
+     "character": "伊藤千佳",
+     "format": "TV",
+     "title": "苺ましまろ",
+     "year": 2005
+    },
+    {
+     "anilist_id": 60,
+     "character": "アズマリア・ヘンドリック",
+     "format": "TV",
+     "title": "クロノクルセイド",
+     "year": 2003
+    }
+   ]
+  },
+  "va0931": {
+   "anilist_id": 291032,
+   "fetched": "2026-12-30",
+   "name": "堂島颯人",
+   "works": [
+    {
+     "anilist_id": 153406,
+     "character": "Augusgus",
+     "format": "TV",
+     "title": "神之塔 -Tower of God- 第2期",
+     "year": 2024
+    },
+    {
+     "anilist_id": 152184,
+     "character": "Seo-Jun Han",
+     "format": "ONA",
+     "title": "여신강림",
+     "year": 2024
+    },
+    {
+     "anilist_id": 189987,
+     "character": "出淵遊",
+     "format": "TV",
+     "title": "ポンコツ風紀委員とスカート丈が不適切なJKの話",
+     "year": 2026
+    },
+    {
+     "anilist_id": 181443,
+     "character": "Najak",
+     "format": "TV",
+     "title": "DARK MOON　-黒の月: 月の祭壇-",
+     "year": 2026
+    },
+    {
+     "anilist_id": 162209,
+     "character": "森村充",
+     "format": "TV",
+     "title": "川越ボーイズ・シング",
+     "year": 2023
+    }
+   ]
+  },
+  "va0932": {
+   "anilist_id": 348797,
+   "fetched": "2026-12-30",
+   "name": "七蒼花梨",
+   "works": []
+  },
+  "va0933": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "葉山達也",
+   "works": []
+  },
+  "va0934": {
+   "anilist_id": 118720,
+   "fetched": "2026-12-30",
+   "name": "原涼子",
+   "works": [
+    {
+     "anilist_id": 20722,
+     "character": "琴石なる",
+     "format": "TV",
+     "title": "ばらかもん",
+     "year": 2014
+    },
+    {
+     "anilist_id": 108617,
+     "character": "ミヤ",
+     "format": "TV",
+     "title": "ソマリと森の神様",
+     "year": 2020
+    },
+    {
+     "anilist_id": 20782,
+     "character": "琴石なる",
+     "format": "ONA",
+     "title": "みじかもん",
+     "year": 2014
+    },
+    {
+     "anilist_id": 196029,
+     "character": "座敷わらし",
+     "format": "TV",
+     "title": "神の庭付き楠木邸",
+     "year": 2026
+    }
+   ]
+  },
+  "va0935": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "遥そら",
+   "works": []
+  },
+  "va0936": {
+   "anilist_id": 122615,
+   "fetched": "2026-12-30",
+   "name": "春野杏",
+   "works": [
+    {
+     "anilist_id": 97994,
+     "character": "星川麻冬",
+     "format": "TV",
+     "title": "ブレンド・S",
+     "year": 2017
+    },
+    {
+     "anilist_id": 101280,
+     "character": "ラミリス",
+     "format": "TV",
+     "title": "転生したらスライムだった件",
+     "year": 2018
+    },
+    {
+     "anilist_id": 105334,
+     "character": "山岸美緒",
+     "format": "TV",
+     "title": "フルーツバスケット 1st Season",
+     "year": 2019
+    },
+    {
+     "anilist_id": 100483,
+     "character": "信楽こゆず",
+     "format": "TV",
+     "title": "ゆらぎ荘の幽奈さん",
+     "year": 2018
+    },
+    {
+     "anilist_id": 150075,
+     "character": "まかろみ",
+     "format": "TV",
+     "title": "この素晴らしい世界に爆焔を！",
+     "year": 2023
+    },
+    {
+     "anilist_id": 107961,
+     "character": "藤本彩乃",
+     "format": "TV",
+     "title": "可愛ければ変態でも好きになってくれますか？",
+     "year": 2019
+    },
+    {
+     "anilist_id": 157397,
+     "character": "夏川愛莉",
+     "format": "TV",
+     "title": "夢見る男子は現実主義者",
+     "year": 2023
+    },
+    {
+     "anilist_id": 108631,
+     "character": "副リーダーちゃん",
+     "format": "TV",
+     "title": "はたらく細胞!!",
+     "year": 2021
+    }
+   ]
+  },
+  "va0937": {
+   "anilist_id": 332093,
+   "fetched": "2026-12-30",
+   "name": "藤代侑李",
+   "works": [
+    {
+     "anilist_id": 171545,
+     "character": "桃山菜摘",
+     "format": "TV",
+     "title": "妖怪学校の先生はじめました！",
+     "year": 2024
+    },
+    {
+     "anilist_id": 171080,
+     "character": "神楽のぞみ",
+     "format": "TV",
+     "title": "ひみつのアイプリ",
+     "year": 2024
+    }
+   ]
+  },
+  "va0938": {
+   "anilist_id": 112037,
+   "fetched": "2026-12-30",
+   "name": "藤沼建人",
+   "works": [
+    {
+     "anilist_id": 20613,
+     "character": "ショウイ",
+     "format": "TV",
+     "title": "アカメが斬る！",
+     "year": 2014
+    },
+    {
+     "anilist_id": 151040,
+     "character": "Gray the Nine Lives",
+     "format": "TV",
+     "title": "TRIGUN STAMPEDE",
+     "year": 2023
+    },
+    {
+     "anilist_id": 20462,
+     "character": "ドラド・デニーソフ",
+     "format": "TV",
+     "title": "棺姫のチャイカ",
+     "year": 2014
+    },
+    {
+     "anilist_id": 122441,
+     "character": "猛鬼",
+     "format": "TV",
+     "title": "ピーチボーイリバーサイド",
+     "year": 2021
+    },
+    {
+     "anilist_id": 20753,
+     "character": "Mr. Camillo",
+     "format": "TV",
+     "title": "牙狼〈GARO〉-炎の刻印-",
+     "year": 2014
+    },
+    {
+     "anilist_id": 181449,
+     "character": "チコ",
+     "format": "MOVIE",
+     "title": "ヴァージン・パンク Clockwork Girl",
+     "year": 2025
+    },
+    {
+     "anilist_id": 167927,
+     "character": "御手洗優作",
+     "format": "TV",
+     "title": "忘却バッテリー (TV)",
+     "year": 2024
+    },
+    {
+     "anilist_id": 20506,
+     "character": "コルランド・グラマン",
+     "format": "TV",
+     "title": "エスカ＆ロジーのアトリエ ～黄昏の空の錬金術士～",
+     "year": 2014
+    }
+   ]
+  },
+  "va0939": {
+   "anilist_id": 95820,
+   "fetched": "2026-12-30",
+   "name": "間島淳司",
+   "works": [
+    {
+     "anilist_id": 4224,
+     "character": "高須竜児",
+     "format": "TV",
+     "title": "とらドラ！",
+     "year": 2008
+    },
+    {
+     "anilist_id": 20755,
+     "character": "千葉龍之介",
+     "format": "TV",
+     "title": "暗殺教室",
+     "year": 2015
+    },
+    {
+     "anilist_id": 20464,
+     "character": "笹谷武仁",
+     "format": "TV",
+     "title": "ハイキュー!!",
+     "year": 2014
+    },
+    {
+     "anilist_id": 20613,
+     "character": "ラン",
+     "format": "TV",
+     "title": "アカメが斬る！",
+     "year": 2014
+    },
+    {
+     "anilist_id": 21202,
+     "character": "ダスト",
+     "format": "TV",
+     "title": "この素晴らしい世界に祝福を！",
+     "year": 2016
+    },
+    {
+     "anilist_id": 20931,
+     "character": "三浦しげる",
+     "format": "TV",
+     "title": "デス・パレード",
+     "year": 2015
+    },
+    {
+     "anilist_id": 20997,
+     "character": "大村佳之",
+     "format": "TV",
+     "title": "Charlotte(シャーロット)",
+     "year": 2015
+    },
+    {
+     "anilist_id": 117193,
+     "character": "花畑孔腔",
+     "format": "TV",
+     "title": "僕のヒーローアカデミア５",
+     "year": 2021
+    }
+   ]
+  },
+  "va0940": {
+   "anilist_id": 259588,
+   "fetched": "2026-12-30",
+   "name": "三川華月",
+   "works": [
+    {
+     "anilist_id": 151807,
+     "character": "Jin-A Seong",
+     "format": "TV",
+     "title": "俺だけレベルアップな件",
+     "year": 2024
+    },
+    {
+     "anilist_id": 155783,
+     "character": "Sakuya",
+     "format": "TV",
+     "title": "天国大魔境",
+     "year": 2023
+    },
+    {
+     "anilist_id": 178100,
+     "character": "アイラ・ローレンス",
+     "format": "TV",
+     "title": "外れスキル《木の実マスター》~スキルの実(食べたら死ぬ)を無限に食べられるようになった件について~",
+     "year": 2025
+    },
+    {
+     "anilist_id": 175977,
+     "character": "クラスメイト女子C",
+     "format": "ONA",
+     "title": "しかのこのこのここしたんたん",
+     "year": 2024
+    },
+    {
+     "anilist_id": 177120,
+     "character": "草隠さとこ",
+     "format": "TV",
+     "title": "忍者と殺し屋のふたりぐらし",
+     "year": 2025
+    },
+    {
+     "anilist_id": 176246,
+     "character": "雨宮さつき",
+     "format": "TV",
+     "title": "mono",
+     "year": 2025
+    },
+    {
+     "anilist_id": 129192,
+     "character": "マユスラ",
+     "format": "TV",
+     "title": "転生賢者の異世界ライフ ～第二の職業を得て、世界最強になりました～",
+     "year": 2022
+    },
+    {
+     "anilist_id": 173693,
+     "character": "バレー部っ娘B",
+     "format": "ONA",
+     "title": "ひとりぼっちの異世界攻略",
+     "year": 2024
+    }
+   ]
+  },
+  "va0941": {
+   "anilist_id": 119794,
+   "fetched": "2026-12-30",
+   "name": "麦穂あんな",
+   "works": [
+    {
+     "anilist_id": 15051,
+     "character": "アルパカ",
+     "format": "TV",
+     "title": "ラブライブ! School idol project",
+     "year": 2013
+    },
+    {
+     "anilist_id": 180425,
+     "character": "君",
+     "format": "TV",
+     "title": "雨と君と",
+     "year": 2025
+    },
+    {
+     "anilist_id": 21584,
+     "character": "しいたけ",
+     "format": "TV",
+     "title": "ラブライブ！サンシャイン!!",
+     "year": 2016
+    },
+    {
+     "anilist_id": 156891,
+     "character": "シエル",
+     "format": "TV",
+     "title": "最弱テイマーはゴミ拾いの旅を始めました。",
+     "year": 2024
+    },
+    {
+     "anilist_id": 20766,
+     "character": "アルパカ",
+     "format": "MOVIE",
+     "title": "ラブライブ！The School Idol Movie",
+     "year": 2015
+    },
+    {
+     "anilist_id": 114979,
+     "character": "チビ",
+     "format": "TV",
+     "title": "ラブライブ!スーパースター!!",
+     "year": 2021
+    },
+    {
+     "anilist_id": 14293,
+     "character": "シロ",
+     "format": "MOVIE",
+     "title": "ねらわれた学園",
+     "year": 2012
+    },
+    {
+     "anilist_id": 100248,
+     "character": "モン吉",
+     "format": "MOVIE",
+     "title": "ニンジャバットマン",
+     "year": 2018
+    }
+   ]
+  },
+  "va0942": {
+   "anilist_id": null,
+   "fetched": "2026-12-30",
+   "name": "森永理科",
+   "works": []
+  },
+  "va0943": {
+   "anilist_id": 347891,
+   "fetched": "2026-12-30",
+   "name": "森風子",
+   "works": [
+    {
+     "anilist_id": 177385,
+     "character": "田汲朝",
+     "format": "TV",
+     "title": "違国日記",
+     "year": 2026
+    },
+    {
+     "anilist_id": 172395,
+     "character": "足立ユカ",
+     "format": "TV",
+     "title": "シンカリオン チェンジ ザ ワールド",
+     "year": 2024
+    }
+   ]
+  },
+  "va0944": {
+   "anilist_id": 118591,
+   "fetched": "2026-12-30",
+   "name": "山谷祥生",
+   "works": [
+    {
+     "anilist_id": 113415,
+     "character": "吉野順平",
+     "format": "TV",
+     "title": "呪術廻戦",
+     "year": 2020
+    },
+    {
+     "anilist_id": 20755,
+     "character": "杉野友人",
+     "format": "TV",
+     "title": "暗殺教室",
+     "year": 2015
+    },
+    {
+     "anilist_id": 97940,
+     "character": "マルクス・フランソワ",
+     "format": "TV",
+     "title": "ブラッククローバー",
+     "year": 2017
+    },
+    {
+     "anilist_id": 99263,
+     "character": "川澄樹",
+     "format": "TV",
+     "title": "盾の勇者の成り上がり",
+     "year": 2019
+    },
+    {
+     "anilist_id": 139092,
+     "character": "シャックス・リード",
+     "format": "TV",
+     "title": "魔入りました！入間くん 第3シリーズ",
+     "year": 2022
+    },
+    {
+     "anilist_id": 20527,
+     "character": "長谷祐樹",
+     "format": "TV",
+     "title": "一週間フレンズ。",
+     "year": 2014
+    },
+    {
+     "anilist_id": 97907,
+     "character": "ユサラトーヤ・ボルエナン",
+     "format": "TV",
+     "title": "デスマーチからはじまる異世界狂想曲",
+     "year": 2018
+    },
+    {
+     "anilist_id": 107067,
+     "character": "式城直哉",
+     "format": "ONA",
+     "title": "理系が恋に落ちたので証明してみた。",
+     "year": 2020
     }
    ]
   }
