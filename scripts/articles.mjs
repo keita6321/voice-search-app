@@ -644,6 +644,14 @@ export function workPages(ctx) {
     const names = vods.map(v => label(v.provider));
     // 今期のデータでも、まだ放送が始まっていない作品（ページを作った日で判断する）
     const upcoming = !archived && notStarted(work);
+    // 放送より遅く配信が始まるサービス（vod_links の start_date）は、その日まで「配信予定」と書く
+    const pending = v => !archived && notStarted({ start_date: v.start_date ?? work.start_date });
+    const started = vods.filter(v => !pending(v));
+    const waiting = vods.filter(pending);
+    const mixed = !upcoming && waiting.length > 0;
+    const shortNames = list => (list.length > 3 ? `${list.slice(0, 3).map(v => label(v.provider)).join('、')}など${list.length}サービス` : list.map(v => label(v.provider)).join('、'));
+    // 「AとBで配信中、CとDで配信予定」（始まったものと、これからのものを分ける）
+    const mixedText = [started.length ? `${shortNames(started)}で配信中` : '', waiting.length ? `${shortNames(waiting)}で配信予定` : ''].filter(Boolean).join('、');
 
     // この作品の声優が、今期ほかに出ている作品（共演の多い順）
     const shared = new Map();
@@ -664,15 +672,17 @@ export function workPages(ctx) {
       : vods.length
         ? upcoming
           ? `${esc(startLabel(work.start_date))}放送開始。${serviceText}で配信予定です（${esc(asOf)}時点）。`
-          : `${serviceText}で配信中です（${esc(asOf)}時点）。`
+          : mixed
+            ? `${esc(mixedText)}です（${esc(asOf)}時点）。`
+            : `${serviceText}で配信中です（${esc(asOf)}時点）。`
         : `「${esc(work.title)}」の配信サービスは、まだ確認できていません（${esc(asOf)}時点）。配信が決まり次第、このページに追加します。`;
     const buttons = partners.map((v, index) =>
-      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider, upcoming)}</a>`).join(' ');
+      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider, pending(v))}</a>`).join(' ');
     const endButtons = partners.map((v, index) =>
-      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work_end" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider, upcoming)}</a>`).join(' ');
+      `<a class="cta" href="${esc(v.url)}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(v.provider)}" data-ga-work-id="${esc(id)}" data-ga-work-title="${esc(work.title)}" data-ga-page-type="work_end" data-ga-position="${index + 1}">${archived ? `${esc(ctaText(v.provider))} ↗` : workCtaHtml(v.provider, pending(v))}</a>`).join(' ');
     const notesFor = partners.map(v => PARTNER_NOTES[v.provider]).filter(Boolean);
     const vodSection = vods.length
-      ? `<h2>${archived ? `配信していたサービス（${esc(asOf)}時点）` : upcoming ? '配信予定のサービス' : '配信しているサービス'}</h2>
+      ? `<h2>${archived ? `配信していたサービス（${esc(asOf)}時点）` : upcoming || (mixed && !started.length) ? '配信予定のサービス' : mixed ? '配信中・配信予定のサービス' : '配信しているサービス'}</h2>
 <p>${esc(names.join('、'))}</p>
 ${others.length && partners.length ? `<p class="note">リンクは提携しているサービスだけに付けています。</p>` : ''}
 <p class="note">見放題・レンタルの区別や配信開始日は、各サービスでご確認ください。</p>`
@@ -699,7 +709,7 @@ ${notesFor.map(note => `<p class="note">${esc(note)}</p>`).join('\n')}</div>` : 
     const description = archived
       ? `${castLead(work.title, cast).replace('」の', `」（${seasonLabel}）の`)}${seasonStartText(data.season)}。キャストが出ていた${seasonLabel}のほかの作品もまとめています。`
       : vods.length
-        ? `${castLead(work.title, cast)}${names.slice(0, 3).join('、')}${names.length > 3 ? `など${names.length}サービス` : ''}で配信${upcoming ? '予定' : '中'}。キャストが出ている${seasonLabel}のほかの作品もまとめています。`
+        ? `${castLead(work.title, cast)}${mixed ? mixedText : `${names.slice(0, 3).join('、')}${names.length > 3 ? `など${names.length}サービス` : ''}で配信${upcoming ? '予定' : '中'}`}。キャストが出ている${seasonLabel}のほかの作品もまとめています。`
         : `${castLead(work.title, cast)}キャストが出ている${seasonLabel}のほかの作品もまとめています。配信サービスは確認中です。`;
     // 検索に出すのは運営者のひとことがある作品だけ（2026-12-13〜）。ほかの作品ページは大手の配信まとめに勝てず、
     // 検索ではほぼ押されていなかった（直近4週間で表示346・クリック2）。ページ自体は残し、サイト内と X からは見られる

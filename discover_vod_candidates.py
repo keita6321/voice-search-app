@@ -416,7 +416,7 @@ def apply_approved_candidates():
 
     if approved:
         with OVERRIDES_PATH.open("a", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=["title", "provider", "source_url", "checked_at"])
+            writer = csv.DictWriter(f, fieldnames=OVERRIDE_FIELDS)
             writer.writerows(approved)
     print(f"追加 {len(approved)}件 / 既存と同一のためスキップ {sum(1 for r in candidates if (r.get('decision') or '').strip().lower() == 'approve') - len(approved)}件 / 却下 {len(rejected)}件")
 
@@ -474,7 +474,7 @@ def load_override_keys(aliases):
 
 # 公式ではない出典（配信情報のまとめサイトなど）。公式サイトで同じ配信先が見つかったら、出典を公式のリンクに差し替える
 UNOFFICIAL_SOURCE_HOSTS = {"animedia-khaki.vercel.app"}
-OVERRIDE_FIELDS = ["title", "provider", "source_url", "checked_at"]
+OVERRIDE_FIELDS = ["title", "provider", "source_url", "checked_at", "starts_at"]
 
 
 def _site_path(url):

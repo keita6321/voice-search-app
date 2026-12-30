@@ -86,6 +86,8 @@ def apply_vod_overrides(works, provider_urls, path=_VOD_OVERRIDES_PATH):
             provider = (row.get("provider") or "").strip()
             source_url = (row.get("source_url") or "").strip()
             checked_at = (row.get("checked_at") or "").strip()
+            # 配信が放送より遅く始まるときだけ書く（任意の列）。サイトではその日まで「配信予定」と出す
+            starts_at = (row.get("starts_at") or "").strip()
             if not any((title, provider, source_url, checked_at)):
                 continue
             if not all((title, provider, source_url, checked_at)):
@@ -102,6 +104,14 @@ def apply_vod_overrides(works, provider_urls, path=_VOD_OVERRIDES_PATH):
             except ValueError as exc:
                 raise ValueError(f"{path}:{line} has invalid checked_at {checked_at!r}") from exc
 
+            if starts_at:
+                try:
+                    valid = date.fromisoformat(starts_at).isoformat() == starts_at
+                except ValueError:
+                    valid = False
+                if not valid:
+                    raise ValueError(f"{path}:{line} starts_at must use YYYY-MM-DD")
+
             key = title_key(canonical_title(title, aliases))
             work = works_by_title.get(key)
             if work is None:
@@ -115,6 +125,8 @@ def apply_vod_overrides(works, provider_urls, path=_VOD_OVERRIDES_PATH):
             vods = work.setdefault("vods", [])
             if provider not in vods:
                 vods.append(provider)
+            if starts_at:
+                work.setdefault("vod_starts", {})[provider] = starts_at
 
     for line, title in unmatched:
         print(f"  [vod_overrides] {path}:{line} の作品「{title}」は今回の取得結果にありません（今期の対象外か、改題の可能性）。この行は使われません",

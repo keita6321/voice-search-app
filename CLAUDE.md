@@ -70,7 +70,7 @@ npm run posts -- --start YYYY-MM-DD --days 14 --json data/posts.json   # X 投�
     - タグは、声優名・作品の公式タグ（Annict の登録。推測で作らない）・#アニメ好きと繋がりたい。
   - `data/sitemap-state.json`：サイトマップの lastmod 用。ページごとの中身のハッシュと更新日（中身が変わったページだけ日付を進める）。
   - `data/news.json`：トップの「お知らせ」（先頭の1件だけ出る。`season` を書くと、そのシーズンが今期のあいだだけ出る。新しい特集などを作ったら1行足す）。
-  - `vod_overrides.csv`：配信先の手動修正。
+  - `vod_overrides.csv`：配信先の手動修正。`starts_at`（任意）は、配信が放送より遅く始まるときの開始日。`data.json` の `vod_links` の `start_date` になり、その日まで「配信予定」と出す。
   - `vod_providers.py`：サービスごとのリンク先。提携先はアフィリエイトリンク。
 - `assets/analytics.js`：GA4 のイベント。
   - `vod_click` / `feature_click` / `special_click` / `share_native_click` / `costar_click` / `cast_click` / `ranking_click` / `list_open` / `x_follow_click` / `news_click` など。
