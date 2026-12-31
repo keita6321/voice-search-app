@@ -1,0 +1,47 @@
+name: 今日の X 投稿を選ぶ（毎日）
+
+# その日に紹介する声優を1人選び、x-posts ブランチに記録する（main には入れない＝本番の公開は動かない）。
+# 毎晩21時前の定期タスク（Claude）が、この記録と最新のデータから文面を作って通知する。
+# 記録：post-history.json（紹介済みの声優）、today.md（その日の文面）。この処理が動かなかった日も、定期タスクが同じ決まりで1人選ぶ。
+on:
+  schedule:
+    - cron: "17 3 * * *" # 毎日 12:17 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 今日の1件を選んで記録する
+        run: |
+          git config user.name "keita6321"
+          git config user.email "keita6321@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin x-posts >/dev/null; then
+            git fetch -q origin x-posts
+            git worktree add -q ../x-posts origin/x-posts
+            git -C ../x-posts checkout -q -B x-posts
+          else
+            git worktree add -q --detach ../x-posts
+            (cd ../x-posts && git checkout -q --orphan x-posts && git rm -rqf . && git clean -fdq)
+            cp scripts/.post-history.json ../x-posts/post-history.json
+          fi
+          today="$(TZ=Asia/Tokyo date +%F)"
+          node scripts/generate-posts.mjs --start "$today" --days 1 --history ../x-posts/post-history.json --message ../x-posts/today.md
+          cat ../x-posts/today.md >> "$GITHUB_STEP_SUMMARY"
+          cd ../x-posts
+          git add post-history.json today.md
+          git diff --cached --quiet && { echo "変わりなし"; exit 0; }
+          git commit -qm "X 投稿の記録 $today"
+          git push -q origin x-posts

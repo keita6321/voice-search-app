@@ -246,7 +246,7 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 
 ## X投稿の下書き生成
 
-毎週月曜の自動更新が14日分の下書き（`data/posts.json`）を作り、紹介する声優の順番を `scripts/.post-history.json` に記録します。毎晩の定期タスクは、その順番のまま、その日の1件を最新のデータから作り直して通知します（`--message`）。週の途中でデータを直しても、本文とサイトの数字がずれないようにするためです。
+毎日昼に、GitHub Actions の「今日の X 投稿を選ぶ」が、その日に紹介する声優を1人選び、`x-posts` ブランチの `post-history.json` に記録します（出演作の多い順で、紹介済みの人は飛ばします）。毎晩の定期タスクは、この記録と最新のデータから、その日の文面を作って通知します（`--message`）。先の日の分は作り置きしません。
 
 主なオプションは次のとおりです。
 
@@ -256,7 +256,7 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 | `--start <YYYY-MM-DD>` | 開始日（既定：明日） |
 | `--mode <popular\|random>` | 声優の選び方（既定：出演本数順） |
 | `--weekly-day <0-6>` | 週の投稿にする曜日（0＝日曜、既定：0、`-1`で無効）。ランキング→データ小ネタ→ランキング6番目からの順で、その日の声優紹介と入れ替わります |
-| `--json <path>` | 下書きの控えの出力先（自動更新では `data/posts.json`） |
+| `--json <path>` | 下書きの控えの出力先 |
 | `--message <path>` | 最初の日の1件を、毎晩の通知の文面にして書き出す |
 | `--season-tag <tag>` | 季節ハッシュタグ（既定：データのシーズンから決める。例：`冬アニメ`） |
 | `--campaign <name>` | UTMキャンペーン名（既定：`reply`＝自分のポストのリプ欄） |
@@ -267,7 +267,7 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 
 週1回の投稿枠は3週で一巡します。本文に URL は入れず、リプ欄用の文（URL は1つ）を毎回付けます。作品のタグは Annict に登録された公式タグだけを使います。声優紹介は、投稿日の時点で「出演予定」「開始済み／これから」「出演中」を書き分けます。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats>_<投稿日>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`になります。
 
-X APIは利用しません。URL付き投稿のAPI利用費用を避け、投稿はオーナーが自分で行います。まとめて予約したいときは、`posts-out/posts-helper.html`（補助ページ）から X の予約画面に貼り付けることもできます。補助ページの「予約済み」状態はブラウザーのローカルストレージに保存されます。投稿本文が変わった行は別の行として扱われ、予約済み状態がリセットされます。`posts-out/`は生成物のためGit管理対象外です。一方、紹介済み記録の`scripts/.post-history.json`はコミットして共有します。
+X APIは利用しません。URL付き投稿のAPI利用費用を避け、投稿はオーナーが自分で行います。まとめて予約したいときは、`posts-out/posts-helper.html`（補助ページ）から X の予約画面に貼り付けることもできます。補助ページの「予約済み」状態はブラウザーのローカルストレージに保存されます。投稿本文が変わった行は別の行として扱われ、予約済み状態がリセットされます。`posts-out/`は生成物のためGit管理対象外です。一方、紹介済みの記録は`x-posts`ブランチの`post-history.json`です。`scripts/.post-history.json`は、そのブランチがないときの出発点です。
 
 ## GA4 analytics
 
