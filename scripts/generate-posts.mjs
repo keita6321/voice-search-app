@@ -9,6 +9,8 @@
 //   --mode <popular|random> 声優の選び方（既定: popular＝出演本数が多い順）
 //   --weekly-day <0-6>   週の投稿（ランキング／データ小ネタ）にする曜日（0＝日曜、既定: 0、-1で無し）
 //   --json <path>        下書きの控えの出力先（例: posts-out/posts.json）
+//   --facts <path>       最初の日の1件について、本文を考えるための材料（JSON）を書き出す
+//   --body <path>        本文を書いたファイル。文字数・URL・タグを確かめてから --message に使う（だめなら理由を出して止まる）
 //   --message <path>     最初の日の1件を、毎晩の通知の文面（X を開くリンクとリプ欄の文）にして書き出す
 //   --season-tag <tag>   季節ハッシュタグ（既定: データのシーズンから決める。例: 冬アニメ）
 //   --base <url>         サイトURL（既定: https://animecastnow.com）
@@ -45,6 +47,8 @@ const CFG = {
   weeklyDay: opt['weekly-day'] === undefined ? 0 : Number(opt['weekly-day']),
   json: opt.json || null,
   message: opt.message || null,
+  facts: opt.facts || null,
+  body: opt.body || null,
   seasonTag: opt['season-tag'] ? String(opt['season-tag']).replace(/^#/, '') : '', // 空ならデータのシーズンから決める
   base: String(opt.base || 'https://animecastnow.com').replace(/\/$/, ''),
   ref: String(opt.ref || 'x'),
@@ -67,7 +71,7 @@ const MAP = {
   works:    ['works', 'appearances', 'credits', 'roles', 'cast', 'shows', 'anime', 'titles', 'programs', 'work_ids', 'workIds'],
   cast:     ['cast', 'casts', 'characters', 'voiceActors', 'voice_actors', 'actors', 'vas'],
   title:    ['title', 'workTitle', 'work_title', 'animeTitle', 'name', 'titleJa', 'work', 'anime'],
-  role:     ['role', 'character', 'characterName', 'roleName'],
+  role:     ['character_name', 'role', 'character', 'characterName', 'roleName'],
 };
 const WORK_REF = ['workId', 'work_id', 'wid', 'work', 'annictId', 'annict_id', 'id'];
 const WORKS_BY_ID = new Map();
@@ -190,13 +194,7 @@ const VA_REPLIES = [
 const dayNo = (date) => Math.floor(Date.parse(`${date}T00:00:00Z`) / 864e5);
 const vaReply = (v, date) => `${VA_REPLIES[dayNo(date) % VA_REPLIES.length](v.name, v.works.length)}\n${urlOf(v, date)}`;
 // データの start_date は「先行配信も含めて、いちばん早く見られる日」（テレビの初回とは限らない）。文面では「放送日」と書かず「開始日」と書く
-// 書き出し（困りごと解決型）。問いかけ型・体験を見せる型は使わない。本文だけで完結させる（URL の案内はしない）
-const OPENERS = [
-  '声優さんの出演作を1作品ずつ調べるのは面倒なので、まとめました。',
-  '作品ごとに出演者を調べるのは手間がかかるので、声優さんごとにまとめました。',
-  '出演作と開始日を別々に調べなくて済むように、まとめておきます。',
-  '「あの声優さん、ほかに何に出ているか」を探さなくて済むように、まとめました。',
-];
+// 本文は出演作の中身だけにする。毎日同じ前置きは付けない（2026-12-31 オーナー判断）。問いかけ型・体験を見せる型も使わない
 const FRIEND_TAG = '#アニメ好きと繋がりたい';
 // タグ：声優名・本文に出した作品の公式タグ（2つまで。Annict に登録がある作品だけ）・繋がりたいタグ。作品タグが2つないときは季節のタグも付ける
 const tagsOf = (v, shown) => {
@@ -215,21 +213,28 @@ const splitByDate = (v, date) => {
     .sort((a, b) => cut(a) - cut(b) || (a.start || '9').localeCompare(b.start || '9'));
   return { started, upcoming };
 };
-const withDate = (w) => `${shortTitle(w.title)}${w.start ? `（${mdOf(w.start)}〜）` : ''}`;
-function buildIntro(v, rnd, date) {
-  const opener = OPENERS[Math.floor(rnd() * OPENERS.length)];
+// 役名。「A／B」のように複数あるときは最初の1つ
+const roleOf = (w) => {
+  const role = clip(String(w.role || '').split(/[／/]/)[0].trim(), 14);
+  return !role ? '' : /ナレーション|ナレーター/.test(role) ? `（${role}）` : `（${role}役）`;
+};
+function buildIntro(v, date) {
   const { started, upcoming } = splitByDate(v, date);
   const total = v.works.length;
-  const list = (ws, n, f) => [...ws.slice(0, n).map((w) => `・${f(w)}`), ...(ws.length > n ? [`ほか${ws.length - n}作品`] : [])].join('\n');
-  const phrase = (ws, f) => `${f(ws[0])}${ws.length > 1 ? `など${ws.length}作品` : ''}`;
+  const mixed = started.length > 0 && upcoming.length > 0;
+  const head = mixed ? `${v.name}さんの${CFG.seasonTag}は${total}作品。`
+    : `${v.name}さんは、${CFG.seasonTag}${total}作品に${started.length ? '出演中' : '出演予定'}です。`;
+  // 1行に1作品。これからの作品は開始日、始まっている作品は（両方あるときだけ）「開始済み」を頭に付ける
+  const line = (w) => {
+    const when = started.includes(w) ? (mixed ? '開始済み ' : '') : (w.start ? `${mdOf(w.start)}〜 ` : '');
+    return `・${when}${shortTitle(w.title)}${roleOf(w)}`;
+  };
+  const order = [...started.slice(0, 1), ...upcoming, ...started.slice(1)];
   let text = '';
-  for (const n of [3, 2, 1]) {                 // 文字数オーバーなら作品名を減らす
-    const mixed = started.length && upcoming.length;
-    const shown = mixed ? [started[0], upcoming[0]] : [...started, ...upcoming].slice(0, n);
-    const body = !started.length ? `${v.name}さんは、${CFG.seasonTag}${total}作品に出演予定です。\n${list(upcoming, n, withDate)}`
-      : !upcoming.length ? `${v.name}さんは、${CFG.seasonTag}${total}作品に出演中です。\n${list(started, n, (w) => shortTitle(w.title))}`
-        : `${v.name}さんの${CFG.seasonTag}は${total}作品。\n開始済み：${phrase(started, (w) => shortTitle(w.title))}\nこれから：${phrase(upcoming, withDate)}`;
-    text = `${opener}\n\n${body}\n\n${tagsOf(v, shown)}`;
+  for (const n of [4, 3, 2, 1]) {              // 文字数オーバーなら作品数を減らす
+    // 選んだ作品を開始日の順に並べる（始まっている作品が先）
+    const shown = order.slice(0, n).sort((a, b) => (a.start || '9').localeCompare(b.start || '9'));
+    text = `${head}\n\n${shown.map(line).join('\n')}${total > n ? `\nほか${total - n}作品` : ''}\n\n${tagsOf(v, shown)}`;
     if (weightedLength(text) <= 280) return text;
   }
   return text;
@@ -242,7 +247,7 @@ function buildRanking(vas, from, date) {
     const top = sorted.slice(from, from + n);
     if (!top.length) return null;
     const lines = top.map((v) => `${1 + sorted.filter((x) => x.works.length > v.works.length).length}位 ${v.name}さん（${v.works.length}作品）`);
-    const text = `【${CFG.seasonTag} 出演${before ? '予定' : ''}本数ランキング${from ? `・続き` : ''}】\n${lines.join('\n')}\n\n出演作を1作品ずつ数えなくて済むように集計しました。続きはリプ欄から\n#${CFG.seasonTag} #声優`;
+    const text = `【${CFG.seasonTag} 出演${before ? '予定' : ''}本数ランキング${from ? `・続き` : ''}】\n${lines.join('\n')}\n\n続きはリプ欄から\n#${CFG.seasonTag} #声優`;
     if (weightedLength(text) <= 280) return text;
   }
   return null;
@@ -319,7 +324,7 @@ for (let d = 0; d < CFG.days; d++) {
     if (slot.text) { rows.push({ date, time, va: '', ...slot }); continue; }
   }
   const v = pool[cursor++]; if (!v) break;
-  rows.push({ date, time, type: '声優紹介', va: `${v.name}(${v.id})`, vaName: v.name, vaId: String(v.id), text: buildIntro(v, rndOf(date), date), reply: vaReply(v, date) });
+  rows.push({ date, time, type: '声優紹介', va: `${v.name}(${v.id})`, vaName: v.name, vaId: String(v.id), text: buildIntro(v, date), reply: vaReply(v, date) });
   history.posts.push({ date, id: String(v.id) });
 }
 if (CFG.verifyPages) {
@@ -339,6 +344,46 @@ if (CFG.verifyPages) {
 }
 rows.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 // 本文に URL は入れない。リプ欄に貼る文を、毎回別に出す（2026-12-31〜）
+// 毎晩の本文は、Claude がその日の材料（--facts）から書く。同じ型の繰り返しにならないよう、切り口は日替わりにする
+const ANGLES = [
+  'いちばん近く始まる1作品に絞って、役名と開始日を伝える',
+  '役名を並べて、役の違いが見えるようにする',
+  '続編・シリーズものに絞る（なければ別の切り口）',
+  '過去の出演作の役を1つ出してから、今期の役につなげる',
+  '1作品に絞って、同じ作品に出るほかの声優さんも紹介する',
+  '始まる順に、予定表のように並べる',
+];
+const allowedTags = (v) => [hashtag(v.name), ...v.works.map((w) => w.hashtag).filter(Boolean).map((t) => `#${t}`), `#${CFG.seasonTag}`, FRIEND_TAG];
+const first = rows[0], firstVa = first?.vaId ? vas.find((v) => String(v.id) === first.vaId) : null;
+if (CFG.facts) {
+  let past = [];
+  try { past = JSON.parse(fs.readFileSync('data/past-works.json', 'utf8')).actors[first.vaId]?.works ?? []; } catch {}
+  const castOf = (title) => vas.flatMap((x) => (String(x.id) === first.vaId ? [] : x.works.filter((w) => w.title === title).map((w) => ({ name: x.name, role: w.role, total: x.works.length })))).sort((a, b) => b.total - a.total).slice(0, 5).map(({ name, role }) => ({ name, role }));
+  fs.writeFileSync(CFG.facts, `${JSON.stringify(firstVa ? {
+    date: first.date, type: first.type, name: firstVa.name, season: CFG.seasonTag, total_works: firstVa.works.length,
+    angle: ANGLES[Math.floor(Date.parse(first.date) / 864e5) % ANGLES.length],
+    works: firstVa.works.map((w) => ({ title: w.title, role: w.role, start: w.start || null, status: w.start && w.start <= first.date ? '開始済み' : 'これから', tag: w.hashtag ? `#${w.hashtag}` : null, other_cast: castOf(w.title) })),
+    past_works: past.map((w) => ({ title: w.title, role: w.character, year: w.year })),
+    allowed_tags: allowedTags(firstVa), template: first.text,
+  } : { date: first?.date, type: first?.type, template: first?.text }, null, 1)}\n`);
+}
+if (CFG.body) {
+  const body = fs.readFileSync(CFG.body, 'utf8').trim();
+  const problems = [];
+  if (!firstVa) problems.push('声優紹介の日ではないので、本文は差し替えない');
+  else {
+    if (weightedLength(body) > 280) problems.push(`文字数オーバー（${weightedLength(body)}/280）`);
+    if (/https?:|www\./.test(body)) problems.push('URL が入っている');
+    if (!body.includes(firstVa.name)) problems.push('声優の名前が入っていない');
+    if (/[？?]/.test(firstVa.works.reduce((t, w) => t.split(w.title).join(''), body))) problems.push('問いかけの文が入っている');
+    const ok = new Set(allowedTags(firstVa));
+    const tags = body.match(/#[^\s#]+/g) || [];
+    for (const t of tags) if (!ok.has(t)) problems.push(`使えないタグ：${t}`);
+    if (!tags.includes(FRIEND_TAG)) problems.push(`${FRIEND_TAG} がない`);
+  }
+  if (problems.length) { console.error(`本文を使えません：\n- ${problems.join('\n- ')}`); process.exit(1); }
+  first.text = body;
+}
 rows.forEach((r) => { r.len = weightedLength(r.text); });
 
 fs.mkdirSync(CFG.out, { recursive: true });
