@@ -8,7 +8,7 @@
 //   --time <HH:MM>       投稿時刻の目安（既定: 21:30）
 //   --mode <popular|random> 声優の選び方（既定: popular＝出演本数が多い順）
 //   --weekly-day <0-6>   週の投稿（ランキング／データ小ネタ）にする曜日（0＝日曜、既定: 0、-1で無し）
-//   --json <path>        下書きの控えの出力先（例: data/posts.json）
+//   --json <path>        下書きの控えの出力先（例: posts-out/posts.json）
 //   --message <path>     最初の日の1件を、毎晩の通知の文面（X を開くリンクとリプ欄の文）にして書き出す
 //   --season-tag <tag>   季節ハッシュタグ（既定: データのシーズンから決める。例: 冬アニメ）
 //   --base <url>         サイトURL（既定: https://animecastnow.com）
@@ -289,6 +289,8 @@ const startDate = CFG.start ? new Date(CFG.start + 'T00:00:00') : (() => { const
 // 紹介済みの記録（日付と声優ID）。作り直すときは、開始日より前の分だけを紹介済みとして扱う。シーズンが変わったら最初からにする
 let history = { season: raw.season, posts: [] };
 if (CFG.history && fs.existsSync(CFG.history)) { try { const h = JSON.parse(fs.readFileSync(CFG.history, 'utf8')); if (h.season === raw.season && Array.isArray(h.posts)) history = h; } catch {} }
+// 開始日にもう選んだ人がいれば、同じ人にする（昼の記録と夜の通知で、人が変わらないように）
+const chosen = history.posts.find((p) => p.date === ymd(startDate))?.id;
 history.posts = history.posts.filter((p) => p.date < ymd(startDate));
 const used = new Set(history.posts.map((p) => String(p.id)));
 let pool = vas.filter((v) => !used.has(String(v.id)));
@@ -298,6 +300,8 @@ if (CFG.history && pool.length < CFG.days) { recycled = true; pool = [...vas]; }
 const rndOf = (date) => mulberry32(Number(opt.seed ?? 0) + Number(date.replace(/-/g, '')));
 if (CFG.mode === 'random') { const r = rndOf(ymd(startDate)); pool.sort(() => r() - 0.5); }
 else pool.sort((a, b) => b.works.length - a.works.length || String(a.id).localeCompare(String(b.id)));
+
+if (chosen) pool.sort((a, b) => (String(b.id) === chosen) - (String(a.id) === chosen));
 
 const rows = [];
 let cursor = 0;
@@ -426,7 +430,7 @@ document.getElementById('onlyTodo').onchange = render; render();
 fs.writeFileSync(path.join(CFG.out, 'posts-helper.html'), helperHtml);
 
 if (CFG.history) { fs.mkdirSync(path.dirname(CFG.history), { recursive: true }); fs.writeFileSync(CFG.history, JSON.stringify(history, null, 2)); }
-// 下書きの控え（data/posts.json）。intent は、本文が入った X の投稿画面を開くリンク
+// 下書きの控え（--json）。intent は、本文が入った X の投稿画面を開くリンク
 if (CFG.json) fs.writeFileSync(CFG.json, `${JSON.stringify({ season: raw.season, data_updated_at: raw.updated_at, posts: rows.map((r) => ({ date: r.date, type: r.type, name: r.vaName || '', text: r.text, length: r.len, reply: r.reply || null, intent: `https://x.com/intent/post?text=${encodeURIComponent(r.text)}` })) }, null, 1)}\n`);
 // 毎晩の通知の文面。その日の最新のデータから作るので、週の途中でデータが変わっても、本文とサイトの数字がずれない
 if (CFG.message) {

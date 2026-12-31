@@ -35,7 +35,7 @@ python3 discover_vod_candidates.py --auto            # 公式サイトから配�
 python3 past_works.py --max-minutes 60               # 声優の主な過去作（AniList。data/past-works.json）
 python3 scripts/indexnow.py --dry-run                 # IndexNow（Bing など）に送る URL の確認（実際の送信は GitHub Actions から）
 python3 scripts/og_images.py                         # 声優ごとの X 用画像（og/va/<ID>.jpg。日本語フォント Noto Sans CJK が必要）
-npm run posts -- --start YYYY-MM-DD --days 14 --json data/posts.json   # X 投稿の下書き（1日1件）
+npm run posts -- --start YYYY-MM-DD --days 1 --message today.md        # X 投稿の下書き（その日の1件）
 ```
 
 生成物（va/ work/ next/ ranking/ vod/ past/ og/ season/ sitemap.xml featured.json）とアーカイブ（data/archive/）はコミットする。
@@ -65,7 +65,7 @@ npm run posts -- --start YYYY-MM-DD --days 14 --json data/posts.json   # X 投�
   - `data/work_style.json`：作品ごとのジャンル（タイトルプレートの色・柄・書体を決める）。指定がない作品は紺の標準カード。タグ（tags）は今は出していない。
   - トップの注目作品（featured.json）：配信先がある作品（`data/ended.json` の作品は除く）から20作品。運営者が今見ている作品（`data/featured_pick.json` の順）を先頭に、次に運営者のひとことがある作品、次に提携サービスで見られる作品、次にキャストの多い作品。カードには「運営者のひとことあり」のラベルだけ出す（ひとことの文は 2026-12-11 から出していない。featured.json の quote は未使用）。
   - `data/ended.json`：放送が終わった作品（最終回の日付と確かめた日つき）。トップの注目作品から外す。今期のデータには前のクールから続く作品も入るので、終わったら足す。
-  - `data/posts.json`：X 投稿の下書き（今日から14日分、1日1件）。毎週の自動更新で `scripts/generate-posts.mjs` が作り、毎晩21時前の定期タスク（Claude、2026-12-31〜）が、その日の1件を最新のデータから作り直して（`--message`）オーナーに通知する。予約投稿は使わない。投稿はオーナーが自分でする（X はサイトの自動操作を禁じている）。
+  - X 投稿の下書き（1日1件）：毎日 12:17 に `.github/workflows/daily-post.yml` がその日の声優を選んで `x-posts` ブランチの `post-history.json` に記録し、毎晩21時前の定期タスク（Claude、2026-12-31〜）が最新のデータから文面を作って（`scripts/generate-posts.mjs --message`）オーナーに通知する。先の日の分は作り置きしない。予約投稿は使わない。投稿はオーナーが自分でする（X はサイトの自動操作を禁じている）。
     - 型は困りごと解決型だけ。放送前は「出演予定」、始まったら「出演中」と書き分ける。リプ欄の URL は毎回付ける（1投稿に1つ。文は日替わり。2026-12-31 オーナー判断。それまでは日曜の週の投稿だけ）。
     - 作品数には配信のない作品も入れる（声優ページの「今期の出演作品」と同じ数。静的な HTML 側の一覧は配信のある作品だけ）。`start_date` は先行配信も含めた「いちばん早く見られる日」なので、投稿では「放送日」と書かず「開始日」と書く。
     - タグは、声優名・作品の公式タグ（Annict の登録。推測で作らない）・#アニメ好きと繋がりたい。
