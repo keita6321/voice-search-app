@@ -12,7 +12,7 @@
 //   --season-tag <tag>   季節ハッシュタグ（既定: データのシーズンから決める。例: 冬アニメ）
 //   --base <url>         サイトURL（既定: https://animecastnow.com）
 //   --link-style <utm|ref> リンクの計測パラメータ形式（既定: utm＝GA4向け）
-//   --campaign <name>    utm_campaign の値（既定: データのシーズンから決める。例: 2027winter）
+//   --campaign <name>    utm_campaign の値（既定: reply＝自分のポストのリプ欄。/tools/x/ と同じ目印）
 //   --utm-source <name>  utm_source の値（既定: x）
 //   --ref <value>        （--link-style ref のとき）?ref= の値（既定: x）
 //   --out <dir>          出力先（既定: ./posts-out）
@@ -47,7 +47,7 @@ const CFG = {
   base: String(opt.base || 'https://animecastnow.com').replace(/\/$/, ''),
   ref: String(opt.ref || 'x'),
   linkStyle: opt['link-style'] === 'ref' ? 'ref' : 'utm',
-  campaign: opt.campaign ? String(opt.campaign) : '', // 空ならデータのシーズンから決める（例: 2027winter）
+  campaign: opt.campaign ? String(opt.campaign) : 'reply', // アクセスのまとめの「X の投稿から」で見分ける
   utmSource: String(opt['utm-source'] || 'x'),
   out: opt.out || 'posts-out',
   history: opt['no-history'] ? null : (opt.history || 'scripts/.post-history.json'),
@@ -100,7 +100,7 @@ const toWork = (w) => {
   }
   // 放送開始日（「出演予定」と「出演中」の書き分けに使う）
   const ref = WORK_REF.map((k) => w[k]).find((x) => x != null && WORKS_BY_ID.has(String(x)));
-  return { title, role: asText(pick(w, MAP.role)), start: WORKS_BY_ID.get(String(ref))?.start_date || '', hashtag: WORKS_BY_ID.get(String(ref))?.hashtag || '' };
+  return { title, role: asText(pick(w, MAP.role)), start: WORKS_BY_ID.get(String(ref))?.start_date || '', hashtag: WORKS_BY_ID.get(String(ref))?.hashtag || '', hasVod: !!WORKS_BY_ID.get(String(ref))?.vod_links?.length };
 };
 // 配列でも、{"作品ID": {...}} のオブジェクトでも、作品リストとして受け取る
 const toList = (x) => Array.isArray(x) ? x
@@ -173,11 +173,22 @@ const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 // ───────── 文面テンプレート ─────────
-// 計測パラメータ付きURL。utm_content で投稿の種類（声優ID／ranking／stats）を見分ける
-const link = (p, content) => CFG.linkStyle === 'ref'
+// 計測パラメータ付きURL。utm_content（声優ID・ranking・stats と投稿日）で、どの投稿から来たかを見分ける
+const link = (p, content, date) => CFG.linkStyle === 'ref'
   ? `${CFG.base}${p}?ref=${CFG.ref}`
-  : `${CFG.base}${p}?utm_source=${encodeURIComponent(CFG.utmSource)}&utm_medium=social&utm_campaign=${encodeURIComponent(CFG.campaign)}&utm_content=${encodeURIComponent(content)}`;
-const urlOf = (v) => link(`/va/${idToPath(v.id)}/`, `va${idToPath(v.id)}`);
+  : `${CFG.base}${p}?utm_source=${encodeURIComponent(CFG.utmSource)}&utm_medium=social&utm_campaign=${encodeURIComponent(CFG.campaign)}&utm_content=${encodeURIComponent(`${content}_${date.replace(/-/g, '')}`)}`;
+const urlOf = (v, date) => link(`/va/${idToPath(v.id)}/`, `va${idToPath(v.id)}`, date);
+// リプ欄に貼る文（URL は1つだけ）。同じ文が続かないように、日付の順で入れ替える。
+// 声優ページの一覧に出るのは配信先がわかっている作品だけなので、「全作品」とは書かない
+const VA_REPLIES = [
+  (n) => `${n}さんの出演作のうち、配信先がわかっている作品はこちらにまとめています。`,
+  (n) => `どの配信サービスで見られるかは、${n}さんのページで確認できます（配信先がわかっている作品のみ）。`,
+  (n) => `配信先がわかっている${n}さんの出演作を、1ページにまとめています。`,
+  (n) => `${n}さんの出演作を配信で見るときは、こちらから配信先を確認できます（わかっている作品のみ）。`,
+];
+const VA_REPLY_NO_VOD = (n) => `${n}さんのページはこちらです。配信先は、わかりしだい追加します。`;
+const dayNo = (date) => Math.floor(Date.parse(`${date}T00:00:00Z`) / 864e5);
+const vaReply = (v, date) => `${(v.works.some((w) => w.hasVod) ? VA_REPLIES[dayNo(date) % VA_REPLIES.length] : VA_REPLY_NO_VOD)(v.name)}\n${urlOf(v, date)}`;
 // 書き出し（困りごと解決型）。問いかけ型・体験を見せる型は使わない。本文だけで完結させる（URL の案内はしない）
 const OPENERS = [
   '声優さんの出演作を1作品ずつ調べるのは面倒なので、まとめました。',
@@ -251,9 +262,8 @@ catch (e) { console.error(`data.json を読めませんでした: ${CFG.data}\n$
   const w = raw && raw.works;
   if (w && typeof w === 'object') for (const [k, v] of Object.entries(w)) { const o = Array.isArray(w) ? v : v; const id = Array.isArray(w) ? (v && v.id) : k; if (id != null) WORKS_BY_ID.set(String(id), o); }
 }
-const [seasonYear, seasonName] = String(raw.season || '').split('-');
+const [, seasonName] = String(raw.season || '').split('-');
 if (!CFG.seasonTag) CFG.seasonTag = `${{ winter: '冬', spring: '春', summer: '夏', autumn: '秋', fall: '秋' }[seasonName] || '今期の'}アニメ`;
-if (!CFG.campaign) CFG.campaign = seasonName ? `${seasonYear}${seasonName}` : 'x_posts';
 const norm = normalize(raw);
 if (!norm) {
   console.error('data.json の構造を判別できませんでした。トップレベルの構造:');
@@ -293,18 +303,18 @@ let cursor = 0;
 for (let d = 0; d < CFG.days; d++) {
   const day = new Date(startDate); day.setDate(day.getDate() + d);
   const date = ymd(day), time = CFG.time;
-  // 1日1件。日曜だけは週の投稿（ランキング → データ小ネタ → ランキング6番目から、を順に）にして、リプ欄に URL を貼る
+  // 1日1件。日曜だけは週の投稿（ランキング → データ小ネタ → ランキング6番目から、を順に）にする。リプ欄に貼る URL は毎回付ける
   if (CFG.weeklyDay >= 0 && day.getDay() === CFG.weeklyDay) {
     const k = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 864e5 / 7) % 3;
     const slot = [
-      () => ({ type: 'ランキング', text: buildRanking(vas, 0, date), url: link('/ranking/', 'ranking') }),
-      () => ({ type: 'データ小ネタ', text: buildStats(vas), url: link('/', 'stats') }),
-      () => ({ type: 'ランキング（6番目から）', text: buildRanking(vas, 5, date), url: link('/ranking/', 'ranking') }),
+      () => ({ type: 'ランキング', text: buildRanking(vas, 0, date), reply: `ランキングの続きはこちらです。\n${link('/ranking/', 'ranking', date)}` }),
+      () => ({ type: 'データ小ネタ', text: buildStats(vas), reply: `声優さんの名前で引ける一覧はこちらです。\n${link('/', 'stats', date)}` }),
+      () => ({ type: 'ランキング（6番目から）', text: buildRanking(vas, 5, date), reply: `ランキングの続きはこちらです。\n${link('/ranking/', 'ranking', date)}` }),
     ][k]();
     if (slot.text) { rows.push({ date, time, va: '', ...slot }); continue; }
   }
   const v = pool[cursor++]; if (!v) break;
-  rows.push({ date, time, type: '声優紹介', va: `${v.name}(${v.id})`, vaName: v.name, vaId: String(v.id), text: buildIntro(v, rndOf(date), date) });
+  rows.push({ date, time, type: '声優紹介', va: `${v.name}(${v.id})`, vaName: v.name, vaId: String(v.id), text: buildIntro(v, rndOf(date), date), reply: vaReply(v, date) });
   history.posts.push({ date, id: String(v.id) });
 }
 if (CFG.verifyPages) {
@@ -323,8 +333,7 @@ if (CFG.verifyPages) {
   }
 }
 rows.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-// 本文に URL は入れない。週の投稿だけ、リプ欄に貼る文を別に出す
-for (const r of rows) if (r.url) r.reply = `一覧はこちら👇\n${r.url}`;
+// 本文に URL は入れない。リプ欄に貼る文を、毎回別に出す（2026-12-31〜）
 rows.forEach((r) => { r.len = weightedLength(r.text); });
 
 fs.mkdirSync(CFG.out, { recursive: true });

@@ -248,7 +248,7 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 クール中は4週間ごとに`data.json`を更新した後、次の手順で下書きを作成します。
 
 1. `npm run build:pages`
-2. `npm run posts -- --start <開始日> --verify-pages --campaign <クール名>`（例：`2026autumn`）
+2. `npm run posts -- --start <開始日> --verify-pages`
 3. `posts-out/posts-helper.html`を開き、投稿内容と個別ページの確認結果を確認します。
 4. PCブラウザーのX公式予約画面に本文を貼り付けて予約し、補助ページで「予約済みにする」を押します。
 
@@ -262,13 +262,13 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 | `--weekly-day <0-6>` | 週の投稿にする曜日（0＝日曜、既定：0、`-1`で無効）。ランキング→データ小ネタ→ランキング6番目からの順で、その日の声優紹介と入れ替わります |
 | `--json <path>` | 毎晩の通知が読む JSON の出力先（自動更新では `data/posts.json`） |
 | `--season-tag <tag>` | 季節ハッシュタグ（既定：データのシーズンから決める。例：`冬アニメ`） |
-| `--campaign <name>` | UTMキャンペーン名（既定：データのシーズンから決める。例：`2027winter`） |
+| `--campaign <name>` | UTMキャンペーン名（既定：`reply`＝自分のポストのリプ欄） |
 | `--link-style <utm\|ref>` | リンク計測形式（既定：UTM。`ref`では`?ref=x`形式） |
 | `--no-history` | 紹介済み声優の記録を読み書きしない |
 | `--inspect` | 実データの読み取り結果だけを表示して終了 |
 | `--verify-pages` | 各声優ページの存在を確認し、欠落を警告してCSVと補助ページに表示 |
 
-週1回の投稿枠は3週で一巡します。毎週月曜の自動更新が14日分を `data/posts.json` に作り、毎晩21時ごろに Claude の定期タスクがその日の1件を通知します。本文に URL は入れず、リプ欄用の文は日曜の週の投稿だけに付けます。作品のタグは Annict に登録された公式タグだけを使います。声優紹介は、投稿日の時点で「出演予定」「開始済み／これから」「出演中」を書き分けます。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`になります。
+週1回の投稿枠は3週で一巡します。毎週月曜の自動更新が14日分を `data/posts.json` に作り、毎晩21時ごろに Claude の定期タスクがその日の1件を通知します。本文に URL は入れず、リプ欄用の文（URL は1つ）を毎回付けます。作品のタグは Annict に登録された公式タグだけを使います。声優紹介は、投稿日の時点で「出演予定」「開始済み／これから」「出演中」を書き分けます。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats>_<投稿日>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`になります。
 
 X APIは利用しません。URL付き投稿のAPI利用費用を避け、無課金の運用として公式予約画面に手動で貼り付けます。補助ページの「予約済み」状態はブラウザーのローカルストレージに保存されます。投稿本文が変わった行は別の行として扱われ、予約済み状態がリセットされます。`posts-out/`は生成物のためGit管理対象外です。一方、紹介済み記録の`scripts/.post-history.json`はコミットして共有します。
 
