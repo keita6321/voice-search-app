@@ -8,7 +8,8 @@
 //   --time <HH:MM>       投稿時刻の目安（既定: 21:30）
 //   --mode <popular|random> 声優の選び方（既定: popular＝出演本数が多い順）
 //   --weekly-day <0-6>   週の投稿（ランキング／データ小ネタ）にする曜日（0＝日曜、既定: 0、-1で無し）
-//   --json <path>        毎晩の通知が読む JSON の出力先（例: data/posts.json）
+//   --json <path>        下書きの控えの出力先（例: data/posts.json）
+//   --message <path>     最初の日の1件を、毎晩の通知の文面（X を開くリンクとリプ欄の文）にして書き出す
 //   --season-tag <tag>   季節ハッシュタグ（既定: データのシーズンから決める。例: 冬アニメ）
 //   --base <url>         サイトURL（既定: https://animecastnow.com）
 //   --link-style <utm|ref> リンクの計測パラメータ形式（既定: utm＝GA4向け）
@@ -43,6 +44,7 @@ const CFG = {
   mode: opt.mode === 'random' ? 'random' : 'popular',
   weeklyDay: opt['weekly-day'] === undefined ? 0 : Number(opt['weekly-day']),
   json: opt.json || null,
+  message: opt.message || null,
   seasonTag: opt['season-tag'] ? String(opt['season-tag']).replace(/^#/, '') : '', // 空ならデータのシーズンから決める
   base: String(opt.base || 'https://animecastnow.com').replace(/\/$/, ''),
   ref: String(opt.ref || 'x'),
@@ -98,9 +100,9 @@ const toWork = (w) => {
   if (!title || WORKS_BY_ID.has(title)) {                                       // 作品IDで参照している形式
     for (const k of WORK_REF) { const t = w[k] != null ? refTitle(w[k]) : ''; if (t) { title = t; break; } }
   }
-  // 放送開始日（「出演予定」と「出演中」の書き分けに使う）
+  // 開始日（「出演予定」と「出演中」の書き分けに使う）
   const ref = WORK_REF.map((k) => w[k]).find((x) => x != null && WORKS_BY_ID.has(String(x)));
-  return { title, role: asText(pick(w, MAP.role)), start: WORKS_BY_ID.get(String(ref))?.start_date || '', hashtag: WORKS_BY_ID.get(String(ref))?.hashtag || '', hasVod: !!WORKS_BY_ID.get(String(ref))?.vod_links?.length };
+  return { title, role: asText(pick(w, MAP.role)), start: WORKS_BY_ID.get(String(ref))?.start_date || '', hashtag: WORKS_BY_ID.get(String(ref))?.hashtag || '' };
 };
 // 配列でも、{"作品ID": {...}} のオブジェクトでも、作品リストとして受け取る
 const toList = (x) => Array.isArray(x) ? x
@@ -179,21 +181,20 @@ const link = (p, content, date) => CFG.linkStyle === 'ref'
   : `${CFG.base}${p}?utm_source=${encodeURIComponent(CFG.utmSource)}&utm_medium=social&utm_campaign=${encodeURIComponent(CFG.campaign)}&utm_content=${encodeURIComponent(`${content}_${date.replace(/-/g, '')}`)}`;
 const urlOf = (v, date) => link(`/va/${idToPath(v.id)}/`, `va${idToPath(v.id)}`, date);
 // リプ欄に貼る文（URL は1つだけ）。同じ文が続かないように、日付の順で入れ替える。
-// 声優ページの一覧に出るのは配信先がわかっている作品だけなので、「全作品」とは書かない
+// 声優ページには、配信のない作品も含めた今期の出演作がすべて出る（index.html の allRoles）ので、本文の作品数と同じ数を書ける
 const VA_REPLIES = [
-  (n) => `${n}さんの出演作のうち、配信先がわかっている作品はこちらにまとめています。`,
-  (n) => `どの配信サービスで見られるかは、${n}さんのページで確認できます（配信先がわかっている作品のみ）。`,
-  (n) => `配信先がわかっている${n}さんの出演作を、1ページにまとめています。`,
-  (n) => `${n}さんの出演作を配信で見るときは、こちらから配信先を確認できます（わかっている作品のみ）。`,
+  (n, a) => `${n}さんの${a}作品の役名と配信先は、こちらにまとめています。`,
+  (n, a) => `${n}さんの出演作${a}作品をどこで見られるかは、こちらで確認できます。`,
+  (n, a) => `${n}さんの${a}作品の開始日と配信先を、1ページにまとめています。`,
 ];
-const VA_REPLY_NO_VOD = (n) => `${n}さんのページはこちらです。配信先は、わかりしだい追加します。`;
 const dayNo = (date) => Math.floor(Date.parse(`${date}T00:00:00Z`) / 864e5);
-const vaReply = (v, date) => `${(v.works.some((w) => w.hasVod) ? VA_REPLIES[dayNo(date) % VA_REPLIES.length] : VA_REPLY_NO_VOD)(v.name)}\n${urlOf(v, date)}`;
+const vaReply = (v, date) => `${VA_REPLIES[dayNo(date) % VA_REPLIES.length](v.name, v.works.length)}\n${urlOf(v, date)}`;
+// データの start_date は「先行配信も含めて、いちばん早く見られる日」（テレビの初回とは限らない）。文面では「放送日」と書かず「開始日」と書く
 // 書き出し（困りごと解決型）。問いかけ型・体験を見せる型は使わない。本文だけで完結させる（URL の案内はしない）
 const OPENERS = [
   '声優さんの出演作を1作品ずつ調べるのは面倒なので、まとめました。',
   '作品ごとに出演者を調べるのは手間がかかるので、声優さんごとにまとめました。',
-  '出演作と放送日を別々に調べなくて済むように、まとめておきます。',
+  '出演作と開始日を別々に調べなくて済むように、まとめておきます。',
   '「あの声優さん、ほかに何に出ているか」を探さなくて済むように、まとめました。',
 ];
 const FRIEND_TAG = '#アニメ好きと繋がりたい';
@@ -425,8 +426,30 @@ document.getElementById('onlyTodo').onchange = render; render();
 fs.writeFileSync(path.join(CFG.out, 'posts-helper.html'), helperHtml);
 
 if (CFG.history) { fs.mkdirSync(path.dirname(CFG.history), { recursive: true }); fs.writeFileSync(CFG.history, JSON.stringify(history, null, 2)); }
-// 毎晩の通知が読むファイル（data/posts.json）。intent は、本文が入った X の投稿画面を開くリンク
+// 下書きの控え（data/posts.json）。intent は、本文が入った X の投稿画面を開くリンク
 if (CFG.json) fs.writeFileSync(CFG.json, `${JSON.stringify({ season: raw.season, data_updated_at: raw.updated_at, posts: rows.map((r) => ({ date: r.date, type: r.type, name: r.vaName || '', text: r.text, length: r.len, reply: r.reply || null, intent: `https://x.com/intent/post?text=${encodeURIComponent(r.text)}` })) }, null, 1)}\n`);
+// 毎晩の通知の文面。その日の最新のデータから作るので、週の途中でデータが変わっても、本文とサイトの数字がずれない
+if (CFG.message) {
+  const t = rows[0];
+  fs.writeFileSync(CFG.message, `今日のX投稿です${t.vaName ? `（${t.vaName}さん）` : `（${t.type}）`}。
+
+**1. 押して投稿**
+
+[Xの投稿画面を開く（本文入り）](https://x.com/intent/post?text=${encodeURIComponent(t.text)})
+
+**2. 投稿したら、自分の投稿への返信にこれを貼る**
+
+\`\`\`
+${t.reply}
+\`\`\`
+
+本文の控え（リンクで本文が入らないとき用）
+
+\`\`\`
+${t.text}
+\`\`\`
+`);
+}
 const over = rows.filter((r) => r.len > 280);
 console.log(`${rows.length}件を出力: ${path.join(CFG.out, 'posts-helper.html')}（貼り付け補助）/ posts.csv / posts.md${recycled ? '（未紹介の声優が足りないため、履歴をリセットしました）' : ''}`);
 if (over.length) console.warn(`⚠ 文字数オーバー ${over.length}件（手で調整してください）`);
