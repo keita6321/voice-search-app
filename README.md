@@ -75,17 +75,18 @@ python3 past_works.py --max-minutes 60                                          
 
   書き換えたら「0.」の手順で反映します。
 
-### 6. X の予約投稿を作る
+### 6. X の投稿（毎晩1件）
+
+毎晩21時前に、Claude の定期タスクがその日の1件をスマホに通知します。
+
+1. 通知を開き、リンクを押すと、本文が入った X の投稿画面が開きます。内容を見て投稿します。
+2. 投稿したら、自分の投稿への返信に、通知に書かれたリプ欄の文を貼ります。
+
+予約投稿は使いません。Claude なしで同じものを作るときは、次を実行して `today.md` を開きます。
 
 ```bash
-npm run build:pages
-npm run posts -- --start 2027-01-12 --days 7 --campaign 2027winter --season-tag 冬アニメ --verify-pages
+npm run posts -- --days 1 --start <今日の日付> --message today.md
 ```
-
-`posts-out/posts-helper.html` をブラウザーで開き、本文を X の予約画面に貼り付けます。
-
-- 季節が変わったら `--campaign` と `--season-tag` を変えます。
-- 紹介済みの記録 `scripts/.post-history.json` はコミットします。
 
 詳しいオプションは「X投稿の下書き生成」を見てください。
 
@@ -245,12 +246,7 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 
 ## X投稿の下書き生成
 
-クール中は4週間ごとに`data.json`を更新した後、次の手順で下書きを作成します。
-
-1. `npm run build:pages`
-2. `npm run posts -- --start <開始日> --verify-pages`
-3. `posts-out/posts-helper.html`を開き、投稿内容と個別ページの確認結果を確認します。
-4. PCブラウザーのX公式予約画面に本文を貼り付けて予約し、補助ページで「予約済みにする」を押します。
+毎週月曜の自動更新が14日分の下書き（`data/posts.json`）を作り、紹介する声優の順番を `scripts/.post-history.json` に記録します。毎晩の定期タスクは、その順番のまま、その日の1件を最新のデータから作り直して通知します（`--message`）。週の途中でデータを直しても、本文とサイトの数字がずれないようにするためです。
 
 主なオプションは次のとおりです。
 
@@ -260,7 +256,8 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 | `--start <YYYY-MM-DD>` | 開始日（既定：明日） |
 | `--mode <popular\|random>` | 声優の選び方（既定：出演本数順） |
 | `--weekly-day <0-6>` | 週の投稿にする曜日（0＝日曜、既定：0、`-1`で無効）。ランキング→データ小ネタ→ランキング6番目からの順で、その日の声優紹介と入れ替わります |
-| `--json <path>` | 毎晩の通知が読む JSON の出力先（自動更新では `data/posts.json`） |
+| `--json <path>` | 下書きの控えの出力先（自動更新では `data/posts.json`） |
+| `--message <path>` | 最初の日の1件を、毎晩の通知の文面にして書き出す |
 | `--season-tag <tag>` | 季節ハッシュタグ（既定：データのシーズンから決める。例：`冬アニメ`） |
 | `--campaign <name>` | UTMキャンペーン名（既定：`reply`＝自分のポストのリプ欄） |
 | `--link-style <utm\|ref>` | リンク計測形式（既定：UTM。`ref`では`?ref=x`形式） |
@@ -268,9 +265,9 @@ The shared 1200×630 OGP image is `assets/ogp-default.png` and is used by every 
 | `--inspect` | 実データの読み取り結果だけを表示して終了 |
 | `--verify-pages` | 各声優ページの存在を確認し、欠落を警告してCSVと補助ページに表示 |
 
-週1回の投稿枠は3週で一巡します。毎週月曜の自動更新が14日分を `data/posts.json` に作り、毎晩21時ごろに Claude の定期タスクがその日の1件を通知します。本文に URL は入れず、リプ欄用の文（URL は1つ）を毎回付けます。作品のタグは Annict に登録された公式タグだけを使います。声優紹介は、投稿日の時点で「出演予定」「開始済み／これから」「出演中」を書き分けます。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats>_<投稿日>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`になります。
+週1回の投稿枠は3週で一巡します。本文に URL は入れず、リプ欄用の文（URL は1つ）を毎回付けます。作品のタグは Annict に登録された公式タグだけを使います。声優紹介は、投稿日の時点で「出演予定」「開始済み／これから」「出演中」を書き分けます。投稿URLのUTMは`utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<声優ID/ranking/stats>_<投稿日>`形式です。`utm_content`は声優紹介では声優ID、ランキングでは`ranking`、データ小ネタでは`stats`になります。
 
-X APIは利用しません。URL付き投稿のAPI利用費用を避け、無課金の運用として公式予約画面に手動で貼り付けます。補助ページの「予約済み」状態はブラウザーのローカルストレージに保存されます。投稿本文が変わった行は別の行として扱われ、予約済み状態がリセットされます。`posts-out/`は生成物のためGit管理対象外です。一方、紹介済み記録の`scripts/.post-history.json`はコミットして共有します。
+X APIは利用しません。URL付き投稿のAPI利用費用を避け、投稿はオーナーが自分で行います。まとめて予約したいときは、`posts-out/posts-helper.html`（補助ページ）から X の予約画面に貼り付けることもできます。補助ページの「予約済み」状態はブラウザーのローカルストレージに保存されます。投稿本文が変わった行は別の行として扱われ、予約済み状態がリセットされます。`posts-out/`は生成物のためGit管理対象外です。一方、紹介済み記録の`scripts/.post-history.json`はコミットして共有します。
 
 ## GA4 analytics
 
