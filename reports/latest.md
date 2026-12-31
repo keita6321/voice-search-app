@@ -1,14 +1,13 @@
-# アクセスのまとめ（2026-12-23〜2026-12-29）
+# アクセスのまとめ（2026-12-24〜2026-12-30）
 
-作成：2026-12-30T11:47+09:00（GA4 は昨日まで、Search Console は 2026-11-30〜2026-12-27）
+作成：2026-12-31T11:50+09:00（GA4 は昨日まで、Search Console は 2026-12-01〜2026-12-28）
 
 ## 日本からのアクセス（直近7日。海外のデータセンターからの自動アクセスを除いた、実際の利用者に近い数字）
-- セッション 8（前週比 +60%）／エンゲージ 8
+- セッション 6（前週比 +0%）／エンゲージ 6
 
 | 流入元 | セッション | エンゲージ | 滞在合計(秒) |
 |---|---|---|---|
 | Organic Search | 6 | 6 | 706 |
-| Direct | 2 | 2 | 10 |
 
 最初に開いたページ：
 | ページ | セッション | エンゲージ | 滞在合計(秒) |
@@ -17,8 +16,6 @@
 | /next | 1 | 1 | 230 |
 | /va/0062 | 1 | 1 | 152 |
 | /va/0077 | 1 | 1 | 11 |
-| /work | 1 | 1 | 10 |
-| /work/w0f7d3bf6 | 1 | 1 | 0 |
 | /work/w4aef8908 | 1 | 1 | 41 |
 
 イベント：
@@ -33,50 +30,50 @@
 | special_click | 1 |
 
 ## 全体（直近7日。海外からの自動アクセスも含む）
-- セッション 123（前週比 +173%）
-- ユーザー 123（前週比 +173%）／うち新規 120
-- ページの表示 194（前週比 +137%）
-- エンゲージのあったセッション 42（前週比 +35%）
+- セッション 126（前週比 +157%）
+- ユーザー 126（前週比 +157%）／うち新規 123
+- ページの表示 196（前週比 +125%）
+- エンゲージのあったセッション 41（前週比 +14%）
 - 1セッションあたりの滞在 6秒
 
 ## 流入元（直近7日）
 | 参照元/メディア | セッション | エンゲージ |
 |---|---|---|
-| (direct) / (none) | 116 | 36 |
+| (direct) / (none) | 119 | 35 |
 | bing / organic | 6 | 6 |
 | (not set) | 1 | 0 |
 
 ## 最初に開いたページ（直近7日）
 | ページ | セッション | エンゲージ率 | 平均滞在(秒) |
 |---|---|---|---|
-| / | 6 | 16.7% | 0 |
-| /about | 3 | 66.7% | 0 |
-| /privacy | 3 | 100.0% | 1 |
+| / | 7 | 28.6% | 0 |
+| /about | 2 | 50.0% | 0 |
+| /privacy | 2 | 100.0% | 0 |
 | /ranking | 2 | 100.0% | 136 |
 | /va/0357 | 2 | 0.0% | 0 |
 | /va/0618 | 2 | 50.0% | 2 |
 | /next | 1 | 100.0% | 230 |
-| /next/ranking | 1 | 100.0% | 0 |
 | /va/0008 | 1 | 0.0% | 0 |
 | /va/0011 | 1 | 0.0% | 0 |
 | /va/0017 | 1 | 0.0% | 0 |
 | /va/0022 | 1 | 0.0% | 0 |
 | /va/0049 | 1 | 0.0% | 0 |
+| /va/0057 | 1 | 100.0% | 0 |
 | /va/0058 | 1 | 0.0% | 0 |
 | /va/0062 | 1 | 100.0% | 152 |
 
 ## イベント（直近7日／前の7日）
 | イベント | 回数 | 前の7日 | 人数 |
 |---|---|---|---|
-| page_view | 194 | 82 | 122 |
-| session_start | 122 | 44 | 121 |
-| first_visit | 120 | 44 | 120 |
-| scroll | 95 | 28 | 94 |
-| user_engagement | 24 | 14 | 11 |
-| ranking_click | 12 | 1 | 2 |
-| click | 3 | 2 | 2 |
+| page_view | 196 | 87 | 125 |
+| session_start | 125 | 48 | 124 |
+| first_visit | 123 | 48 | 123 |
+| scroll | 102 | 27 | 101 |
+| user_engagement | 24 | 15 | 11 |
+| ranking_click | 12 | 0 | 2 |
+| click | 3 | 1 | 2 |
 | cast_click | 2 | 0 | 1 |
-| share_x_click | 2 | 2 | 1 |
+| share_x_click | 2 | 1 | 1 |
 | official_site_click | 1 | 0 | 1 |
 | special_click | 1 | 0 | 1 |
 
@@ -87,7 +84,6 @@
 | w0c6a4395_va0098_now_20261209 | /va/0098 | 2 | 2 |
 | (not set) | /va/0062 | 1 | 1 |
 | w0c6a4395_va0226_next_20261204 | /va/0226 | 1 | 1 |
-| w9d976cd6_va0177_now_20261201 | /va/0177 | 1 | 1 |
 | wa99c7a75_va0054_now_20261209 | /va/0054 | 1 | 1 |
 | wa99c7a75_va0275_now_20261206 | /va/0275 | 1 | 1 |
 
@@ -98,7 +94,6 @@
 | quote | w0c6a4395_va0098_now_20261209 | /va/0098 | 2 | 2 |
 | quote | (not set) | /va/0062 | 1 | 1 |
 | quote | w0c6a4395_va0226_next_20261204 | /va/0226 | 1 | 1 |
-| quote | w9d976cd6_va0177_now_20261201 | /va/0177 | 1 | 1 |
 | quote | wa99c7a75_va0054_now_20261209 | /va/0054 | 1 | 1 |
 | quote | wa99c7a75_va0275_now_20261206 | /va/0275 | 1 | 1 |
 
@@ -106,12 +101,6 @@
 | 日 | 端末 | ブラウザ | 地域 | 着地 | セッション | 滞在合計(秒) |
 |---|---|---|---|---|---|---|
 | 20261228 | mobile | Chrome | Shanghai | / | 2 | 0 |
-| 20261223 | desktop | Chrome | (not set) | /about | 1 | 0 |
-| 20261223 | desktop | Chrome | (not set) | /next/ranking | 1 | 0 |
-| 20261223 | desktop | Chrome | (not set) | /privacy | 1 | 2 |
-| 20261223 | desktop | Chrome | Beijing | /work/wd23b2710 | 1 | 0 |
-| 20261223 | mobile | Safari | (not set) | /work | 1 | 10 |
-| 20261223 | mobile | Safari | (not set) | /work/w0f7d3bf6 | 1 | 0 |
 | 20261224 | desktop | Chrome | Beijing | /va/0163 | 1 | 0 |
 | 20261224 | desktop | Chrome | Beijing | /work/w33e2ace5 | 1 | 0 |
 | 20261225 | desktop | Chrome | (not set) | / | 1 | 0 |
@@ -145,19 +134,24 @@
 | 20261225 | desktop | Chrome | Beijing | /va/0684 | 1 | 0 |
 | 20261225 | desktop | Chrome | Beijing | /va/0722 | 1 | 0 |
 | 20261225 | desktop | Chrome | Beijing | /va/0744 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0781 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0808 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0813 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0833 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0842 | 1 | 0 |
+| 20261225 | desktop | Chrome | Beijing | /va/0846 | 1 | 0 |
 
 ## 流入元×端末（直近7日）
 | 流入元 | 端末 | OS | セッション | 滞在合計(秒) |
 |---|---|---|---|---|
-| Direct | desktop | Windows | 104 | 49 |
+| Direct | desktop | Windows | 108 | 53 |
 | Direct | mobile | Android | 9 | 0 |
 | Organic Search | desktop | Windows | 6 | 706 |
-| Direct | mobile | iOS | 2 | 10 |
-| Direct | desktop | Linux | 1 | 0 |
+| Direct | desktop | Linux | 2 | 1 |
 | Unassigned | desktop | Windows | 1 | 6 |
 
-## Google 検索（2026-11-30〜2026-12-27）
-- クリック 1／表示 59
+## Google 検索（2026-12-01〜2026-12-28）
+- クリック 1／表示 60
 
 ### 検索された言葉
 | 言葉 | クリック | 表示 | 平均順位 |
@@ -178,7 +172,7 @@
 | ページ | クリック | 表示 | 平均順位 |
 |---|---|---|---|
 | https://animecastnow.com/va/0044/ | 1 | 2 | 3.5 |
-| https://animecastnow.com/ | 0 | 46 | 31.4 |
+| https://animecastnow.com/ | 0 | 47 | 30.8 |
 | https://animecastnow.com/va/0106/ | 0 | 2 | 7 |
 | https://animecastnow.com/va/0190/ | 0 | 2 | 87 |
 | https://animecastnow.com/va/0548/ | 0 | 2 | 2 |
