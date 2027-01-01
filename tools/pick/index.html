@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>冬アニメ 1話チェック表｜ANIME CAST NOW</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<style>
+:root{--navy:#1d2a44;--ac:#62517f;--bg:#f6f3ec;--ln:#e3ddd0;--sub:#6b6860}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.5 system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif}
+main{max-width:1080px;margin:0 auto;padding:16px 16px 110px}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:28px 0 10px}p{margin:0 0 10px;color:var(--sub);font-size:14px}
+#q{width:100%;min-height:46px;font:inherit;border:1.5px solid #cfc8b8;border-radius:10px;padding:0 12px;background:#fff;color:inherit}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.c{background:#fff;border:2px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.c.on{border-color:var(--ac);background:#efeaf6}
+.v{aspect-ratio:16/9;background:var(--navy)}.v iframe{width:100%;height:100%;border:0;display:block}
+.v.no{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;min-height:64px;background:#ebe6da}.v a{color:#4b3d6b;font-weight:700;font-size:14px;padding:12px}
+label{display:flex;gap:12px;align-items:center;padding:12px;min-height:60px;cursor:pointer;font-weight:700;flex:1}label span{overflow-wrap:anywhere}
+small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--ac);flex:none;margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center}
+.bar b{font-size:20px;color:var(--ac)}button{min-height:46px;padding:0 16px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}button.ghost{background:#efeaf6;color:#4b3d6b}button.ghost[aria-pressed=true]{background:var(--navy);color:#fff}
+#out{width:100%;min-height:120px;font:inherit;margin-top:12px}:focus-visible{outline:3px solid var(--navy);outline-offset:2px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>とりあえず1話、見る？</h1>
+<p>冬アニメ92作品。PV はその場で再生できます。選び終わったら、下の「結果をコピー」を押してください。</p>
+<input id="q" type="search" placeholder="作品名で絞り込み" aria-label="作品名で絞り込み">
+<textarea id="out" readonly hidden aria-label="選んだ作品"></textarea>
+<div id="list"></div>
+<p id="none" hidden>当てはまる作品がありません。</p>
+<p style="margin-top:24px">動画は YouTube の公式チャンネルのものを埋め込んでいます。開始日は、先行配信を含めて一番早く見られる日です（2026-12-30 のデータ）。</p>
+</main>
+<div class="bar"><span><b id="n">0</b>作品</span><button class="ghost" id="only" type="button" aria-pressed="false">選んだものだけ</button><button id="copy" type="button">結果をコピー</button></div>
+<script>
+{
+const D=[["wdb4cb884", "ディズニー ツイステッドワンダーランド エピソード オブ サバナクロー", "2026-12-23", 0, ""], ["w4e45f777", "スピリットサークル", "2026-12-27", 0, "gpmQFJ8Rvh8"], ["w79734f5b", "すだちの魔王城", "2026-12-31", 0, "zhjpTiaaC8U"], ["wd927ac6b", "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる", "2026-12-31", 0, "zRvOQb5Vic8"], ["w598621be", "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています", "2027-01-01", 0, "FTug94f5v68"], ["w3ef5685a", "ゾンビのあふれた世界で俺だけが襲われない", "2027-01-02", 0, "ky1EjKvGMrA"], ["w08a70425", "新 美味しんぼ", "2027-01-02", 0, "K7DZiGev_8I"], ["wfa927772", "猫と竜 第2期", "2027-01-02", 0, ""], ["w29ac6490", "姫騎士様のヒモ", "2027-01-03", 0, "H3o1pIdPU74"], ["wb9b8d1d3", "悠久の愚者アズリーの、賢者のすゝめ", "2027-01-03", 0, "Kgi2eMlP4LU"], ["wc72a2c78", "赤ずきん、旅の途中で死体と出会う。", "2027-01-03", 0, ""], ["wae24d502", "はぐれアイドル地獄変", "2027-01-04", 0, ""], ["wefe2e801", "アラフォー賢者の異世界生活日記", "2027-01-04", 0, "FKMTWu5Lzok"], ["wb79f1270", "カラダにイイ男", "2027-01-04", 0, "yk2DuNPSTWY"], ["w9653231e", "ハルとゲン ～70歳、はじめての子育て～", "2027-01-04", 0, "q-LKeN4TruM"], ["we11e37b4", "同居している剣聖の女師匠が可愛すぎて毎日幸せです", "2027-01-04", 0, "d5Xox91max8"], ["w9ea05b5d", "雑用付与術師が自分の最強に気付くまで", "2027-01-04", 0, "hELUzP0tcAg"], ["wb4d26898", "青春のやり直しは異世界で", "2027-01-04", 0, "BRQiwtu2QMo"], ["wd519773d", "魔入りました！入間くん if Episode of 魔フィア", "2027-01-04", 0, "RLMGjNFwfnI"], ["w3f554b40", "ペンと手錠と事実婚", "2027-01-05", 1, "pLuS4_5FziQ"], ["w761d0b95", "マリッジトキシン 第2期", "2027-01-05", 1, "ZomfvjCytlY"], ["wa3d66d4d", "メラ×デス 死神と僕の異常な恋", "2027-01-05", 1, "viFbNCcP2hM"], ["w16365a0f", "冒険者ライセンスを剥奪されたおっさんだけど、 愛娘ができたのでのんびり人生を謳歌する", "2027-01-05", 1, "5xzdGQ6bbxU"], ["w4556b7d7", "茉莉花官吏伝", "2027-01-05", 1, "KM5nCIwvmbQ"], ["we707ecca", "SEKIRO: NO DEFEAT（TV版）", "2027-01-06", 1, "oKWrL9A-F4E"], ["w2ea3ad00", "わんぱく！刀剣乱舞", "2027-01-06", 1, ""], ["w0444ab20", "異世界転生騒動記", "2027-01-06", 1, "G7ddo_2gKXE"], ["wdd1fa12a", "結界師の一輪華", "2027-01-06", 1, "9M6Cojmg67g"], ["w0d9ed98e", "鍋に弾丸を受けながら", "2027-01-06", 1, "r3LJQQ7y_w0"], ["w260f1ea5", "黒岩メダカに私の可愛いが通じない Season2", "2027-01-06", 1, "dQx6SfmOiN0"], ["wd721f1e8", "カリスマ", "2027-01-07", 1, "RXbEqZ3CzIQ"], ["w01c86e51", "ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ", "2027-01-07", 1, "5mxvOqtVwzs"], ["wb129c47a", "モブ顔令嬢～乙女ゲー世界の悪役令嬢に転生したのにどうしてこうなった～", "2027-01-07", 1, ""], ["w2a263319", "一式さんは恋を知りたい。", "2027-01-07", 1, "A86REZ-veV8"], ["w86a9704a", "俺が100日で王になる", "2027-01-07", 1, "nXRkFi8NsCY"], ["w4724fa90", "死して生きるSSS級ハンター", "2027-01-07", 1, "AcUK2UCwxrk"], ["w292f069b", "虎鶫　－ＴＳＵＧＵＭＩ　ＰＲＯＪＥＣＴ－", "2027-01-07", 1, "4q9Li59FBcY"], ["w22083217", "BanG Dream! MyGO!!!!! // Ave Mujica", "2027-01-08", 1, "95Xa2W6uq8E"], ["wa9cab2ef", "アオハル・ワンスモア", "2027-01-08", 1, "zydSyuyy0q8"], ["w7af539b7", "ブレス", "2027-01-08", 1, ""], ["w0c6a4395", "地雷なんですか？地原さん", "2027-01-08", 1, "7E3wnk_UAy0"], ["w6276c40d", "気になってる人が男じゃなかった", "2027-01-08", 1, "ImHierNNwFQ"], ["wa17a0b69", "異世界マンチキン ―HP1のままで最強最速ダンジョン攻略―", "2027-01-08", 1, "xQ6qdEHfIaQ"], ["wf96a171b", "異世界道楽に飽きたら", "2027-01-08", 1, ""], ["wfed89f17", "MURCIÉLAGO-ムルシエラゴ-", "2027-01-09", 2, "CJSnuR0ZxyU"], ["wfd9b6f35", "あかね噺 第2期", "2027-01-09", 2, ""], ["wf4ba2a98", "ひらやすみ", "2027-01-09", 2, ""], ["we35f7f52", "カードファイト!! ヴァンガード ベールリフト", "2027-01-09", 2, ""], ["wecee7e5e", "ヒストリエ", "2027-01-09", 2, "MSYV142dqsg"], ["w3d7ea0cc", "ワンパンマン 第3期第2クール", "2027-01-09", 2, "QHV4icHXpwo"], ["wbadd6fbc", "傷口と包帯", "2027-01-09", 2, "DyimnIi9nJk"], ["w7c918f6a", "描くなるうえは", "2027-01-09", 2, "95LE9JQNpRI"], ["wd23b2710", "真･侍伝 YAIBA 第2期 かぐや編", "2027-01-09", 2, "tvlnX7dBve0"], ["w2fcb8a67", "電撃デイジー", "2027-01-09", 2, "F-Koz2-ciZI"], ["wa894ff24", "こまどり モフモフパレード", "2027-01-10", 2, "RghB387JEVQ"], ["w3890faba", "じょせまる", "2027-01-10", 2, ""], ["wa0567fdf", "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第2クール", "2027-01-10", 2, "XSNbpXDBms0"], ["wde34b447", "アルカナディア", "2027-01-10", 2, "x5BeCkbyLWs"], ["w73e4a075", "ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～", "2027-01-10", 2, "LLWWHSvOb1k"], ["w916ce540", "ザ・ファブル 第2期", "2027-01-10", 2, "GKd8h4aYaEA"], ["wd73d686a", "シャングリラ・フロンティア〜クソゲーハンター、神ゲーに挑まんとす〜 3rd season", "2027-01-10", 2, "r9DnqHnNDh4"], ["wca48fb2e", "ペロペロ★スパ〜クルズ", "2027-01-10", 2, ""], ["w9d976cd6", "マッシュル-MASHLE- 三魔対争神覚者最終試験編", "2027-01-10", 2, ""], ["w558aadd2", "ラブライブ！蓮ノ空女学院スクールアイドルクラブ", "2027-01-10", 2, ""], ["wdbc7005d", "ラーメン赤猫 其の二", "2027-01-10", 2, "AgruQ6MGB4Y"], ["wd3cda10c", "俺と悠兄！", "2027-01-10", 2, "gVausulga54"], ["w25fd469c", "欠けた月のメルセデス", "2027-01-10", 2, "TttLnY4rZ1E"], ["w3cd83d23", "真の聖女である私は追放されました。だからこの国はもう終わりです", "2027-01-10", 2, "ohwH_V7nhqE"], ["wfa9923e5", "闇芝居 十八期", "2027-01-10", 2, ""], ["w03d929d6", "風を継ぐもの", "2027-01-10", 2, ""], ["w7bdc2f0b", "ジャイアントお嬢様", "2027-01-12", 2, "YxPhhpgovlk"], ["wac11c9a9", "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season", "2027-01-12", 2, "Ym-Wgdx_hvk"], ["w80100e53", "世界最高の暗殺者、異世界貴族に転生する Season2", "2027-01-13", 2, "DAXn92SSHIo"], ["w33e2ace5", "えぶりでいホスト Season2", "2027-01-14", 2, "FBkn7FcUqV4"], ["w636ddaee", "狼と香辛料 MERCHANT MEETS THE WISE WOLF 第2期", "2027-01-14", 2, "f57L5B90WSM"], ["w89aa92e3", "機動戦士ガンダムSEED FREEDOM ZERO", "2027-01-15", 3, "hW_NDIKdpr4"], ["w4e278659", "ねこねこ三国志", "2027-01-18", 3, ""], ["w9882956e", "SAKAMOTO DAYS 第2期", "2027-01-19", 3, "mBHmbRKY7LE"], ["w941b7206", "アイカツスターズ！ ～星々のProgress～", "2027-01-22", 3, "8g68u8qd87c"], ["w6eaf3f2f", "ポールプリンセス!! -Croix du Nord-", "2027-01-29", 3, ""], ["w000eaa2a", "THE ONE PIECE", "2027-02-04", 3, "hafbo5FetlY"], ["w1fef0ab5", "映画 ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章", "2027-02-05", 3, "WQ-oxD6IuGM"], ["wc8bbfd99", "ghost／夜の果て", "2027-02-11", 3, "U-M6dQImHrI"], ["w5314b33d", "劇場版 メダリスト", "2027-02-19", 3, "vZ4RVDnM6OI"], ["w922579c4", "機動警察パトレイバー EZY File 3", "2027-03-12", 3, ""], ["w48a3a351", "デート・ア・ライブF Last Date", "2027-03-26", 3, "zphlj3rzJoM"], ["w7de0f8b9", "SPY×FAMILY 劇場版第2弾", "", 3, ""], ["w0fd99f3d", "コードギアス 星追いのアスパル Ⅰ", "", 3, "G9pJfW749sQ"], ["wda3fdb3e", "新世紀GPXサイバーフォーミュラASURADA", "", 3, ""], ["w86bac646", "新世紀GPXサイバーフォーミュラEARLYDAYS RENEWAL MOVIE EDITION", "", 3, ""], ["w76cc1623", "映画ドラえもん のび太の蒸気時間車", "", 3, "FHJ7jHP89Fg"], ["w6671a441", "退魔録", "", 3, "aE7RPfPdIMY"]],G=['1月4日まで','1月5日〜8日','1月9日〜14日','1月15日以降・日付未定（劇場版を含む）'];
+const $=(i)=>document.getElementById(i),KEY='pick-2027-winter',card={};
+let on;try{on=new Set(JSON.parse(localStorage.getItem(KEY)))}catch{on=new Set()}
+try{if(localStorage.getItem(KEY)===null)on.add('w7af539b7')}catch{}
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+// 画面の近くにあるものだけ動画を読み込む（92本を一度に開くとスマホで重いため）
+const io=new IntersectionObserver((es)=>es.forEach((e)=>{const v=e.target;
+  if(e.isIntersecting){if(!v.firstChild)v.append(el('iframe',{src:'https://www.youtube-nocookie.com/embed/'+v.dataset.y+'?playsinline=1&rel=0',title:v.dataset.t+' の PV',allow:'encrypted-media; picture-in-picture; fullscreen',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin'}))}
+  else v.replaceChildren()}),{rootMargin:'700px 0px'});
+G.forEach((g,n)=>{const s=el('section'),w=el('div',{className:'g'});s.append(el('h2',{textContent:g}),w);
+  D.filter((d)=>d[3]===n).forEach(([id,t,dt,,y])=>{
+    const c=el('div',{className:'c'}),v=el('div',{className:y?'v':'v no'}),l=el('label'),b=el('input',{type:'checkbox',id,checked:on.has(id)}),x=el('span',{textContent:t});
+    if(y){v.dataset.y=y;v.dataset.t=t;io.observe(v)}else v.append(el('a',{href:'https://www.youtube.com/results?search_query='+encodeURIComponent(t+' アニメ PV'),target:'_blank',rel:'noopener',textContent:'PV を YouTube で探す'}));
+    x.append(el('small',{textContent:dt?(dt<'2027'?'2026年':'')+ +dt.slice(5,7)+'月'+ +dt.slice(8)+'日 開始':'開始日未定'}));
+    b.onchange=()=>{b.checked?on.add(id):on.delete(id);try{localStorage.setItem(KEY,JSON.stringify([...on]))}catch{}paint()};
+    l.append(b,x);c.append(v,l);w.append(c);card[id]={c,t}});
+  $('list').append(s)});
+const picks=()=>D.filter((d)=>on.has(d[0])).map((d)=>'・'+d[1]).join('\n');
+function paint(){const q=$('q').value.trim().toLowerCase(),o=$('only').getAttribute('aria-pressed')==='true';let k=0;
+  for(const id in card){const {c,t}=card[id];c.classList.toggle('on',on.has(id));const ok=(!q||t.toLowerCase().includes(q))&&(!o||on.has(id));c.hidden=!ok;k+=ok}
+  document.querySelectorAll('section').forEach((s)=>s.hidden=!s.querySelector('.c:not([hidden])'));$('none').hidden=!!k;$('n').textContent=on.size}
+$('q').oninput=paint;
+$('only').onclick=()=>{const b=$('only');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');paint();scrollTo(0,0)};
+$('copy').onclick=async()=>{const t='チェックした\n'+picks();try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch{$('out').hidden=false;$('out').value=t;$('out').select();scrollTo(0,0);$('copy').textContent='上の文をコピー'}setTimeout(()=>$('copy').textContent='結果をコピー',2500)};
+paint();
+}
+</script>
+</body>
+</html>
