@@ -153,7 +153,7 @@ function followBox(path) {
   return `<aside class="follow-x"><p><b>新しいキャスト情報は X でも発信しています</b><span>@animecastnow</span></p><a href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="${esc(pageType)}" aria-label="X（@animecastnow）をフォロー">＋ フォロー</a></aside>`;
 }
 
-function page({ origin, ogImage, aboutHtml, path, title, description, body, slim = false, noindex = false, extraScript = '', jsonLd = null, data = null, seasonLabel = '' }) {
+function page({ origin, ogImage, aboutHtml, path, title, description, body, slim = false, hero = '', mainClass = '', noindex = false, extraScript = '', jsonLd = null, data = null, seasonLabel = '' }) {
   const { style, scripts } = shellParts(aboutHtml);
   const url = `${origin}${path}`;
   return `<!DOCTYPE html>
@@ -178,10 +178,10 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="descript
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n` : ''}<style>${style}${EXTRA_STYLE}</style>
 </head>
 <body>
-<main${slim ? ' class="slim"' : ''}>
-<header class="site-head"><a class="site-logo" href="/"><img src="/assets/logo.svg" alt="ANIME CAST NOW トップへ" width="780" height="100"></a><a class="head-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="${esc((path.split('/')[1] || 'home') + '_head')}" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></header>
+<main${slim || mainClass ? ` class="${[slim && 'slim', mainClass].filter(Boolean).join(' ')}"` : ''}>
+${hero ? '<section class="page-hero">\n' : ''}<header class="site-head"><a class="site-logo" href="/"><img src="/assets/${hero ? 'logo-on-dark' : 'logo'}.svg" alt="ANIME CAST NOW トップへ" width="780" height="100"></a><a class="head-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="${esc((path.split('/')[1] || 'home') + '_head')}" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></header>
 <p class="note">当ページのリンクには広告が含まれています。</p>
-${body}
+${hero ? `${hero}\n</section>\n` : ''}${body}
 ${followBox(path)}
 <div class="related">
 <p><strong>関連ページ</strong></p>
@@ -1053,6 +1053,66 @@ ${current.map(x => card(x, n++)).join('\n')}
 <h2>このページについて</h2>
 <p class="note">前のシーズンが、各サービスの作品ページで追加料金なしで見られる（第1話だけ・数話だけのお試しではない）ことを確かめた作品だけを載せています。確かめた日付は各作品に書いています。配信状況は変わることがあるので、最新の情報は各サービスで確認してください。</p>`;
   return page({ ...ctx, path: '/sequel/', title, description, body, slim: true, extraScript: COUNTDOWN_SCRIPT });
+}
+
+// ---- 運営者の期待度TOP5（/top5/）----
+// 順位とひとことは data/top5.json（運営者本人の言葉）。上位5作品だけ順位を付け、残りは順位なしで畳む
+const TOP5_STYLE = `<style>
+body{background:#fff}main.t5{padding-top:0}
+.page-hero{margin:0 -24px;padding:16px 24px 20px;background:#62517f;color:#fff}.page-hero .note{margin:0;color:#fff;font-size:12px}
+.t5 .page-hero h1{margin:8px 0 0;font-size:28px;font-weight:900;line-height:1.3}.t5 .page-hero h1 b{display:block;color:#F5C542;font-size:54px;line-height:1.1}
+.t5 .page-hero p:last-child{margin:6px 0 0;font-size:14px;line-height:1.7}
+.t5-list{list-style:none;margin:0;padding:0}.t5-list>li{padding:18px 0 14px;border-bottom:2px solid #d9d2e6}
+.t5-h{display:flex;align-items:baseline;gap:10px}.t5-no{flex:none;color:#62517f;font-size:40px;font-weight:900;line-height:1}.t5-no small{font-size:16px}
+.t5 .t5-h h2{flex:1;min-width:0;margin:0;font-size:23px;font-weight:900;line-height:1.35}.t5-h h2 a{color:#1d2a44;text-decoration:none}
+.t5-va{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.t5-va a{padding:7px 12px;border-radius:12px;background:#ece6f5;color:#1d2a44;line-height:1.4;text-decoration:none}.t5-va small{display:block;color:#55496d;font-size:12px}.t5-va b{font-size:15px}
+.t5-say{margin:0 0 9px;font-size:15px;line-height:1.7}.t5-say b,.t5-more li p b{color:#62517f}
+.t5-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;color:#55524a;font-size:13px}.t5-go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#1d2a44;color:#fff;font-weight:900;text-decoration:none}
+.t5-more{margin:22px 0 16px}.t5-more>summary{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 18px;border-radius:14px;background:#62517f;color:#fff;font-size:16px;font-weight:900;list-style:none}.t5-more>summary::-webkit-details-marker{display:none}.t5-more>summary::after{content:'＋';font-size:20px}.t5-more[open]>summary::after{content:'−'}
+.t5-more ul{list-style:none;margin:0;padding:0}.t5-more li{padding:6px 0 14px;border-bottom:1px solid #d9d2e6}.t5-more li a{display:block;padding:10px 0 4px;color:#1d2a44;font-size:15px;font-weight:800;line-height:1.5;text-decoration:none}.t5-more li p{margin:0;font-size:14px;line-height:1.7}
+.t5 a:focus-visible,.t5 summary:focus-visible{outline:3px solid #F5C542;outline-offset:2px}
+</style>`;
+export function top5Page(ctx, top5) {
+  const { data, partnerLinks, partnerServices } = ctx;
+  const byWork = castOf(data);
+  const idOf = new Map(Object.entries(data.works).map(([id, w]) => [w.title, id]));
+  const find = item => {
+    const id = idOf.get(item.title);
+    if (!id) throw new Error(`data/top5.json の作品名が data.json にありません: ${item.title}`);
+    return { ...item, id, name: item.name ?? item.title, work: data.works[id] };
+  };
+  const short = date => { const [, m, d] = date.split('-').map(Number); return `${m}月${d}日から`; };
+  const say = text => `<b>ゆすら</b>「${esc(text)}」`;
+  const ranking = top5.ranking.map(find);
+  const others = top5.others.map(find);
+  const card = (x, i) => {
+    const cast = (byWork.get(x.id) ?? []);
+    // 役名は、完全一致を先に、なければ「サンラク／陽務楽郎」のような別名つきを探す（「黒木」で「黒木の妹」を拾わないように）
+    const pickRole = role => cast.flatMap(c => c.roles.map(r => ({ actor: c.actor, role: String(r) }))).find(c => c.role === role || c.role.split('／')[0] === role);
+    const shown = x.cast.map(pickRole).filter(Boolean);
+    const provider = partnerServices.find(p => partnerLinks[p] && x.work.vod_links.some(v => v.provider === p));
+    const vod = provider && x.work.vod_links.find(v => v.provider === provider);
+    // 配信が放送より遅く始まるサービスは、ボタンに開始日を書く
+    const late = vod?.start_date && vod.start_date !== x.work.start_date ? `（${short(vod.start_date)}）` : '';
+    return `<li><div class="t5-h"><span class="t5-no">${i + 1}<small>位</small></span><h2><a href="/work/${esc(x.id)}/" data-ga-event="feature_click" data-ga-work-id="${esc(x.id)}" data-ga-work-title="${esc(x.title)}" data-ga-position="${i + 1}" data-ga-page-type="top5">${esc(x.name)} ›</a></h2></div>
+<div class="t5-va">${shown.map(({ actor, role }) => `<a href="/va/${toPageId(actor.actor_id)}/" data-ga-event="cast_click" data-ga-work-id="${esc(x.id)}" data-ga-actor-id="${esc(actor.actor_id)}" data-ga-page-type="top5"><small>${esc(String(role).split('／')[0])}</small><b>${esc(actor.name)} ›</b></a>`).join('')}</div>
+<p class="t5-say">${say(x.comment)}</p>
+<div class="t5-go">${vod ? `<a href="${esc(partnerLinks[provider])}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(provider)}" data-ga-work-id="${esc(x.id)}" data-ga-work-title="${esc(x.title)}" data-ga-page-type="top5" data-ga-position="${i + 1}">${esc(label(provider))}で見る${late}</a>` : ''}${x.work.start_date ? `<span>${short(x.work.start_date)}</span>` : ''}</div></li>`;
+  };
+  const title = `勝手に${top5.label}期待度TOP5（${ctx.seasonLabel}）`;
+  const description = `運営者ゆすらが選んだ、${ctx.seasonLabel}の期待度TOP5。1位は「${ranking[0].name}」。まずは1話を見てみたい${ranking.length + others.length}作品を、ひとことと声優つきで紹介します。`;
+  const hero = `<h1>勝手に${esc(top5.label)}期待度<b>TOP5</b></h1>
+<p>運営者ゆすらの個人的な順位です。推しの声優から、ほかの出演作も探せます。</p>`;
+  const body = `${TOP5_STYLE}<ol class="t5-list">
+${ranking.map(card).join('\n')}
+</ol>
+<details class="t5-more"><summary>ほかの${others.length}作品も見る</summary>
+<h2>その他、気になる作品</h2>
+<ul>
+${others.map((x, i) => `<li><a href="/work/${esc(x.id)}/" data-ga-event="feature_click" data-ga-work-id="${esc(x.id)}" data-ga-work-title="${esc(x.title)}" data-ga-position="${ranking.length + i + 1}" data-ga-page-type="top5">${esc(x.name)} ›</a><p>${say(x.comment)}</p></li>`).join('\n')}
+</ul></details>
+<p class="note">順位とひとことは、${esc(top5.date)}時点の運営者の感想です。日付は、先行配信も含めていちばん早く見られる日です。</p>`;
+  return page({ ...ctx, path: '/top5/', title, description, hero, body, slim: true, mainClass: 't5' });
 }
 
 // ---- シーズンのまとめ（/season/<シーズン>/）----
