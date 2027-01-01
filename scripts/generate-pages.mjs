@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { xToolsPage } from './x-tools.mjs';
 import { plateClientData, plateFontHref, plateOf, splitTitle } from './plate.mjs';
-import { castOf, ownerNoteOf, costarPairsPage, nextIndexPage, seasonPage, sequelGuidePage, nextWorkPages, rankingPage, startLabel, vodPage, workPages, workIndexPage } from './articles.mjs';
+import { castOf, ownerNoteOf, costarPairsPage, nextIndexPage, seasonPage, sequelGuidePage, top5Page, nextWorkPages, rankingPage, startLabel, vodPage, workPages, workIndexPage } from './articles.mjs';
 
 if (Number(process.versions.node.split('.')[0]) < 18) {
   throw new Error('Node.js 18 or later is required.');
@@ -542,6 +542,18 @@ for (const [dir, html] of [['ranking', rankingPage(articleContext)], ['vod', vod
   await mkdir(path.join(root, dir), { recursive: true });
   await writeFile(path.join(root, dir, 'index.html'), html);
 }
+// 運営者の期待度TOP5（data/top5.json）。シーズンが変わったあとは作り直さず、前のページをそのまま残す（サイトマップからは外す）
+const top5 = JSON.parse(await readFile(path.join(root, 'data', 'top5.json'), 'utf8').catch(() => 'null'));
+const top5Live = top5?.season === data.season;
+if (top5Live) {
+  await mkdir(path.join(root, 'top5'), { recursive: true });
+  // 作品名が変わって見つからないときは、順位がずれないように作り直さず前のページを残す（週1の自動更新は止めない）
+  try {
+    await writeFile(path.join(root, 'top5', 'index.html'), top5Page(articleContext, top5));
+  } catch (error) {
+    console.warn(`TOP5 を作り直せませんでした: ${error.message}`);
+  }
+}
 // 作品ページ（/work/<作品ID>/）。今期のデータにない作品のディレクトリは消さずに残す
 const works = [...workPages(articleContext), ...(next ? nextWorkPages(articleContext, next, new Set(Object.keys(data.works))) : [])];
 
@@ -570,7 +582,7 @@ for (const { id, html } of works) {
 const indexedWorkUrls = works.filter(w => w.indexed).map(w => `${origin}/work/${w.id}/`);
 
 const sitemapDate = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-const sitemapUrls = [`${origin}/`, `${origin}/ranking/`, `${origin}/vod/`, `${origin}/work/`, ...(next ? [`${origin}/next/`, `${origin}/next/ranking/`] : []), `${origin}/costar/`, `${origin}/sequel/`, ...seasonUrls, ...indexedWorkUrls, `${origin}/about/`, `${origin}/privacy/`, ...[...actors, ...nextOnlyActors].filter(({ thin }) => !thin).map(({ pageId }) => `${origin}/va/${pageId}/`)];
+const sitemapUrls = [`${origin}/`, `${origin}/ranking/`, `${origin}/vod/`, `${origin}/work/`, ...(next ? [`${origin}/next/`, `${origin}/next/ranking/`] : []), `${origin}/costar/`, `${origin}/sequel/`, ...(top5Live ? [`${origin}/top5/`] : []), ...seasonUrls, ...indexedWorkUrls, `${origin}/about/`, `${origin}/privacy/`, ...[...actors, ...nextOnlyActors].filter(({ thin }) => !thin).map(({ pageId }) => `${origin}/va/${pageId}/`)];
 // lastmod は、中身が変わったページだけ進める（毎回すべて今日にすると、Google が lastmod を当てにしなくなる）。
 // ページごとの中身のハッシュと更新日を data/sitemap-state.json に残す。日付や「あと○日」など毎回変わる部分は除いて比べる。
 const statePath = path.join(root, 'data', 'sitemap-state.json');
