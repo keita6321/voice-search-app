@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { iconSvg, plateOf, plateStyle, splitTitle } from './plate.mjs';
 // データ（data.json）から、クールごとに作り直す記事ページを生成する。
@@ -153,9 +154,23 @@ function followBox(path) {
   return `<aside class="follow-x"><p><b>新しいキャスト情報は X でも発信しています</b><span>@animecastnow</span></p><a href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="${esc(pageType)}" aria-label="X（@animecastnow）をフォロー">＋ フォロー</a></aside>`;
 }
 
-function page({ origin, ogImage, aboutHtml, path, title, description, body, slim = false, hero = '', mainClass = '', noindex = false, extraScript = '', jsonLd = null, data = null, seasonLabel = '' }) {
+// 特集ページごとの X 用画像（og/feature/、scripts/og_features.py が作る）。ないページは共通の画像のまま。
+// 中身が変わったら X などが取り直せるように、URL に中身のハッシュを付ける
+function featureOg(path) {
+  const name = path.startsWith('/season/') ? 'season' : path.replace(/^\/|\/$/g, '').replace('/', '-');
+  try {
+    const hash = createHash('sha1').update(readFileSync(new URL(`../og/feature/${name}.jpg`, import.meta.url))).digest('hex').slice(0, 8);
+    return `/og/feature/${name}.jpg?v=${hash}`;
+  } catch {
+    return null;
+  }
+}
+
+function page({ origin, ogImage, archived = false, aboutHtml, path, title, description, body, slim = false, hero = '', mainClass = '', noindex = false, extraScript = '', jsonLd = null, data = null, seasonLabel = '' }) {
   const { style, scripts } = shellParts(aboutHtml);
   const url = `${origin}${path}`;
+  const feature = archived ? null : featureOg(path);
+  const shareImage = feature ? `${origin}${feature}` : ogImage;
   return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -170,7 +185,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="descript
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="ANIME CAST NOW">
-<meta property="og:image" content="${ogImage}">
+<meta property="og:image" content="${shareImage}">${feature ? '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' : ''}
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">

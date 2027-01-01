@@ -107,7 +107,9 @@ jobs:
         run: python3 -m unittest discover -s tests -t .
 
       - name: 声優ごとの X 用画像を作る
-        run: python3 scripts/og_images.py
+        run: |
+          python3 scripts/og_images.py
+          python3 scripts/og_features.py
 
       - name: ページを作り直す
         run: npm run build:pages
