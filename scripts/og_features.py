@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from og_images import H, NAVY, PURPLE, ROOT, W, WHITE, YELLOW, find_font, fit, jp_font, season_label  # noqa: E402
 
 OUT = ROOT / "og" / "feature"
+HIDDEN = "？？？"
 
 
 def load(name: str) -> dict | None:
@@ -61,6 +62,10 @@ def card(font: str, bg, ink, accent, kicker: str, lines: list[str], rows: list[t
             nf = f(64)
             d.text((x, mid), no, font=nf, fill=PURPLE, anchor="lm")
             x += 62
+        if name == HIDDEN:
+            d.rounded_rectangle([x, mid - 36, x1 - 30, mid + 36], radius=16, fill=PURPLE)
+            d.text(((x + x1 - 30) / 2, mid), name, font=f(46), fill=YELLOW, anchor="mm")
+            continue
         tf = f(34)
         tail_w = d.textlength(tail, font=tf) + 18 if tail else 0
         size = 46
@@ -90,8 +95,9 @@ def build(font: str) -> dict[str, Image.Image]:
     out: dict[str, Image.Image] = {}
     top5 = load("data/top5.json")
     if top5 and top5["season"] == data["season"]:
-        rows = [(str(i + 1), x.get("short") or x.get("name") or x["title"], "") for i, x in enumerate(top5["ranking"])]
-        out["top5"] = card(font, PURPLE, WHITE, YELLOW, label, [f"勝手に{top5['label']}", "期待度"], rows, "TOP5")
+        # 1〜3位は隠して、ページで見てもらう（2027-01-02 オーナー判断）
+        rows = [(str(i + 1), HIDDEN if i < 3 else x.get("short") or x.get("name") or x["title"], "") for i, x in enumerate(top5["ranking"])]
+        out["top5"] = card(font, PURPLE, WHITE, YELLOW, label, [f"勝手に{top5['label']}", "期待度ランキング"], rows, "TOP5")
     out["ranking"] = card(font, YELLOW, NAVY, (91, 63, 0), label, ["声優の", "出演本数", "ランキング"], ranking_rows(data))
     # 共演の多い2人
     cast = defaultdict(dict)
