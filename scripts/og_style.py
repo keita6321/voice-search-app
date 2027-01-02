@@ -1,4 +1,4 @@
-"""X 用画像の共通の見た目（ステッカー風：黄色の背景、太い黒枠、ずれた影）。サイトの assets/pop.css と揃える。
+"""X 用画像の共通の見た目（ステッカー風：クリーム色の背景、黒枠。影は、いちばん見せたいものだけに付ける）。サイトの assets/pop.css と揃える。
 
 見出しは Dela Gothic One、本文は M PLUS Rounded 1c（scripts/fonts/、どちらも SIL OFL）。
 その書体にない漢字が入る文字列は、まるごと Noto Sans CJK で書く。
@@ -15,6 +15,7 @@ FONTS = Path(__file__).resolve().parent / "fonts"
 INK = (20, 20, 20)
 WHITE = (255, 255, 255)
 YELLOW = (255, 217, 59)
+CREAM = (255, 246, 217)
 PINK = (255, 143, 192)
 BLUE = (127, 208, 255)
 MINT = (134, 229, 173)
@@ -84,3 +85,10 @@ def sticker(image: Image.Image, x: int, y: int, text: str, font, fill, angle: fl
     big = big.resize((w + m * 2, h + m * 2), Image.LANCZOS)
     image.paste(big, (x - m, y - m), big)
     return x + w
+
+
+def logo(image: Image.Image, x: int, y: int, width: int) -> None:
+    """サイトのロゴ（assets/logo.svg を画像にしたもの）を貼る。"""
+    art = Image.open(Path(__file__).resolve().parent / "og_logo.png").convert("RGBA")
+    art = art.resize((width, round(art.height * width / art.width)), Image.LANCZOS)
+    image.paste(art, (x, y), art)

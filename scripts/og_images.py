@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from og_style import BLUE, INK, PINK, WHITE, YELLOW, Type, box, clip, sticker  # noqa: E402
+from og_style import CREAM, INK, PINK, WHITE, Type, box, clip, logo, sticker  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "og" / "va"
@@ -78,13 +78,13 @@ def roles_by_work(actor: dict, works: dict, need_vod: bool) -> list[tuple[str, s
 
 
 def render(name: str, kicker: str, count_label: str, items: list[tuple[str, str]], rest: int, t: Type) -> Image.Image:
-    image = Image.new("RGB", (W, H), YELLOW)
+    image = Image.new("RGB", (W, H), CREAM)
     draw = ImageDraw.Draw(image)
     # サイト名とシーズン
-    right = sticker(image, 56, 36, "ANIME CAST NOW", t.get("head", 30, "A"), WHITE, 1.2)
-    sticker(image, right + 26, 38, kicker, t.get("body", 28, kicker), BLUE, -1.5)
+    logo(image, 56, 46, 400)
+    draw.text((W - 60, 72), kicker, font=t.get("body", 32, kicker), fill=INK, anchor="rm")
     # 名前
-    sticker(image, 56, 122, name, t.shrink("head", name, 84, 44, W - 180), PINK, 1, pad=(30, 8), radius=22, border=6, shadow=8)
+    sticker(image, 56, 122, name, t.shrink("head", name, 92, 44, W - 180), PINK, 1.5, pad=(30, 6), radius=22, border=5, shadow=0)
     # 出演作品数
     draw.text((60, 302), count_label, font=t.get("head", 44, count_label), fill=INK, anchor="lm")
     # 出演作（最大3件）
@@ -92,7 +92,7 @@ def render(name: str, kicker: str, count_label: str, items: list[tuple[str, str]
     for title, chars in items:
         line = f"{title}（{chars}）" if chars else title
         font = t.get("body", 30, line)
-        box(image, [56, y, W - 64, y + 56], WHITE, radius=14, border=4, shadow=5)
+        box(image, [56, y, W - 60, y + 58], WHITE, radius=14, border=3, shadow=0)
         draw.text((80, y + 28), clip(line, font, W - 176), font=font, fill=INK, anchor="lm")
         y += 70
     if rest > 0:
