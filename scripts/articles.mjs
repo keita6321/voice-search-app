@@ -184,7 +184,7 @@ function page({ origin, ogImage, archived = false, aboutHtml, path, title, descr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffd93b">
+<meta name="theme-color" content="#ffe98a">
 <title>${esc(title)}｜ANIME CAST NOW</title>
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">

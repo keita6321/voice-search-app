@@ -335,7 +335,7 @@ const dateHtml = {
   search: `<p class="upd-date upd-search">毎週月曜更新・最終更新 ${updated}</p>`,
 }[UPDATE_DATE_STYLE];
 const newsLink = latestNews ? `<${latestNews.url ? `a href="${escHtml(latestNews.url)}" data-ga-event="news_click" data-ga-page-type="home"` : 'span'} class="news-item"><time datetime="${escHtml(latestNews.date)}">${md(latestNews.date)}</time>${escHtml(latestNews.text)}</${latestNews.url ? 'a' : 'span'}>` : '';
-const newsHtml = `<!--news-->${UPDATE_DATE_STYLE === 'search' ? dateHtml : ''}<div class="newsbar">${latestNews ? `<b class="news-label">お知らせ</b><div class="news-track"><div class="news-run">${newsLink}</div></div>` : '<span class="news-track"></span>'}<a class="x-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="home" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></div><!--/news-->`;
+const newsHtml = `<!--news-->${UPDATE_DATE_STYLE === 'search' ? dateHtml : ''}<div class="newsbar">${latestNews ? `<b class="news-label">お知らせ</b><div class="news-track"><div class="news-run">${newsLink}</div></div>` : '<span class="news-track"></span>'}</div><!--/news-->`;
 // タイトルプレート（作品のジャンルごとの見た目）を index.html のスクリプトに渡す。トップの注目作品の作品名だけ Web フォントを読み込む
 let workNotesForPlate = {};
 try { workNotesForPlate = JSON.parse(await readFile(path.join(root, 'data', 'work_notes.json'), 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
