@@ -223,6 +223,7 @@ function makePage(template, actor, roles, works, pageId, label, upcoming = null)
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replace(metadataMarker, metadata)
+    .replace('<meta name="theme-color" content="#ffd93b">', '<meta name="theme-color" content="#f8f7f2">')
     .replace(bodyMarker, `<body>\n${makeStaticContent(actor, roles, works, upcoming)}<div class="wrap">`)
     .replace(scriptMarker, `${initialVa}${scriptMarker}`);
 }
@@ -344,7 +345,9 @@ const plateTitles = [...Object.values(data.works), ...Object.values(nextForPlate
 const plateJson = JSON.stringify(plateClientData(plateTitles)).replace(/</g, '\\u003c');
 // 注目作品の候補（配信先がある作品）の作品名だけ、Web フォントの文字に含める
 const featuredTitles = Object.values(data.works).filter(w => w.vod_links?.length).map(w => splitTitle(w.title).main);
-const fontHref = plateFontHref(featuredTitles);
+// トップの見出し（Dela Gothic One）で使う文字。index.html の見出しや特集の文言を変えたら、ここにも足す
+const TOP_HEADING_TEXT = '推しの声優、今期なにに出てる？来期の注目作品あと0123456789日1位は誰見る前に予習名コンビ→・';
+const fontHref = plateFontHref([...featuredTitles, TOP_HEADING_TEXT]);
 const plateFontHtml = `<!--plate-font-->${fontHref ? `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${escHtml(fontHref)}">` : ''}<!--/plate-font-->`;
 // トップの「続編19作品」タイル用：/sequel/ に載る作品数（今期・来期の作品で、提携サービスで見られると確かめたもの）
 const partnerSet = new Set(['Amazon Prime Video', 'DMM TV', 'Hulu']);
