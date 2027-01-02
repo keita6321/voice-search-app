@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffe98a">
+<meta name="theme-color" content="#fff6d9">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -240,7 +240,7 @@ body.modal-open{overflow:hidden}
 @media(max-width:400px){.top{padding-top:calc(env(safe-area-inset-top) + 24px)}.tagline{margin-bottom:22px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---- ステッカー風（2027-01〜）。トップ（#s1）と声優の詳細（#s2）。ほかのページは assets/pop.css ---- */
-:root{--pop-bg:#ffe98a;--pop-y:#ffd93b;--pop-ink:#141414;--pop-pink:#ff8fc0;--pop-blue:#7fd0ff;--pop-mint:#86e5ad;--pop-round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Zen Kaku Gothic New",sans-serif;--pop-head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
+:root{--pop-bg:#fff6d9;--pop-y:#ffd93b;--pop-ink:#141414;--pop-pink:#ff8fc0;--pop-blue:#7fd0ff;--pop-mint:#86e5ad;--pop-round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Zen Kaku Gothic New",sans-serif;--pop-head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
 body{background:var(--pop-bg);overflow-x:clip}
 #s1{--bg:var(--pop-bg);--tx:var(--pop-ink);--sub:#4d4630;--ac:var(--pop-ink);--ln:var(--pop-ink);color:var(--pop-ink);font-family:var(--pop-round)}
 #s1 :focus-visible{outline:3px solid #1746d1;outline-offset:3px}
@@ -327,7 +327,31 @@ body{background:var(--pop-bg);overflow-x:clip}
 #s2 .past-list li{border-top:1.5px solid var(--pop-ink)}#s2 .past-role{color:#4d4630}
 #s2 .cta-bar{border-top:3px solid var(--pop-ink);background:#fff;box-shadow:none}#s2 .cta-bar-btn{border:2.5px solid var(--pop-ink);border-radius:11px;background:var(--pop-pink);color:var(--pop-ink)}
 @media(max-width:540px){#s2 .dialog{border:0;box-shadow:none}#s2 .modal-scroll{padding-right:16px}}
-.pr{color:#4d4630;font-family:var(--pop-round);font-size:12px;line-height:1.8}.pr a{display:flex;align-items:center;justify-content:center;min-height:46px;margin:10px 4px 0 0;padding:0 12px;border:2.5px solid var(--pop-ink);border-radius:12px;background:#fff;color:var(--pop-ink);font-size:13.5px;font-weight:800;text-decoration:none}
+.pr{color:#4d4630;font-family:var(--pop-round);font-size:12px;line-height:1.8}.pr a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;color:inherit;font-size:12.5px;font-weight:500;text-underline-offset:3px}
+/* 強弱（2027-01-03）：いちばん強いのは検索窓（太い枠＋影）。次に見出しと作品カード。ほかは細い枠・影なし・淡い色に下げる */
+#s1 .brand{padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}#s1 .brand img{width:min(50vw,250px)}
+#s1 .x-follow{min-height:44px;padding:0 4px;border:0;border-radius:6px;background:none;box-shadow:none;font-size:13px;transform:none;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+#s1 h1.hero-h{margin:16px 0 12px}#s1 .hero-h em{margin-right:0;padding-right:.18em;border-width:2.5px;box-shadow:none}
+#s1 .hero-sub{font-weight:500}#s1 .hero-sub b{padding:0;border:0;background:none;transform:none;font-size:13px;font-weight:800}
+#s1 .sbox{min-height:64px;border-width:3.5px!important;box-shadow:6px 6px 0 var(--pop-ink)!important}#s1 #q{font-size:16px}#s1 .sbox svg{width:25px;height:25px}
+#s1 .newsbar{padding:2px 4px;border:0;border-radius:0;background:none;box-shadow:none}#s1 .news-label{border:0;border-radius:6px;transform:none}#s1 .news-item{min-height:44px;font-weight:500}
+#s1 .season-switch{gap:0;margin-top:8px;padding:4px;border:2px solid var(--pop-ink);border-radius:14px;background:#fff}
+#s1 .season-switch button{min-height:48px;border:0;border-radius:10px;background:none;box-shadow:none}#s1 .season-switch button small{font-weight:500}#s1 .season-switch button[aria-selected="true"]{background:var(--pop-ink);transform:none}
+#s1 .hero-chips{gap:8px}#s1 .hero-chips button,#s1 .hero-chips button:nth-of-type(n){border-width:2px;background:#fff;box-shadow:none}#s1 .hero-chips em{font-weight:500}
+#s1 .specials{gap:10px}#s1 .sp,#s1 .sp:nth-child(n){min-height:84px;border:2px solid var(--pop-ink);border-radius:14px;box-shadow:none;transform:none}
+#s1 .sp.c2{background:#e3f4ff}#s1 .sp.c3{background:#e2f8ea}#s1 .sp.c4{background:#ffe8f2}
+#s1 .sp small,#s1 .sp span{font-weight:500}#s1 .sp-deco{width:24px;height:24px}
+#s1 .more-sp{margin-top:10px;border:0}#s1 .more-sp summary{padding:12px 2px;font-weight:500}
+#s1 .feature-h{margin-top:18px}#s1 .feature-h a{padding:0 2px;border:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+#s1 .feature-card{border-width:2.5px;box-shadow:4px 4px 0 var(--pop-ink)}
+#s1 .plate{min-height:112px;border-bottom-width:2px}#s1 .plate-ic{width:84px;height:84px;right:2px;bottom:-6px}
+#s1 .plate-chip{margin:0;border:0;background:#fff}
+#s1 .feature-body{display:block;padding:12px 14px}
+#s1 .fc-cast{display:grid;grid-template-columns:1fr 1fr;gap:10px}#s1 .fc-cast>span{min-width:0}#s1 .fc-cast b,#s1 .fc-cast small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#s1 .fc-cast b{font-size:16px;line-height:1.4}#s1 .fc-cast small{color:#4d4630;font-size:13px;font-weight:500}
+#s1 .fc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;min-height:26px;margin-top:8px}#s1 .feature-chip{color:#4d4630;font-size:13px;font-weight:500}#s1 .feature-owner{border:0;background:#d5f4e0;font-size:12px}
+#s1 .list-open{min-height:54px;border-width:2px;box-shadow:none}#s1 .list-open small{font-weight:500}
+#s1 .row{border-width:2px;box-shadow:none}#s1 .filter-toggle{border-width:2px;box-shadow:none}#s1 .vod-filters{border-width:2px}
+#s2 .wtag.p{background:#ffe8f2}#s2 :is(.best-vod,.end-cta){background:#e2f8ea}#s2 :is(.wlist,.past-list,.work,.best-vod,.end-cta){border-width:2px;box-shadow:none}#s2 .wrow{border-top-width:1.5px}#s2 .share-native{border-width:2px;box-shadow:none}
 /* 押すと、影のぶんだけ沈む */
 #s1 :is(.hero-chips button,.sp,.feature-card,.list-open,.row,.filter-toggle,.season-switch button){transition:transform .1s,box-shadow .1s}
 #s1 :is(.hero-chips button,.sp,.feature-card,.list-open,.row,.filter-toggle,.season-switch button):active{transform:translate(3px,3px);box-shadow:0 0 0 var(--pop-ink)}
@@ -356,7 +380,7 @@ body{background:var(--pop-bg);overflow-x:clip}
 </main>
 <div class="wrap">
  <section id="s1">
-  <div class="top"><div class="top-bar"><div class="brand"><img src="/assets/logo.svg" alt="ANIME CAST NOW" width="780" height="100"></div><a class="x-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="home" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></div><h1 class="hero-h"><em>推しの声優</em>、<br>今期なにに出てる？</h1><!--h1date--><!--/h1date--><p class="hero-sub"><b id="sub">2027年 冬アニメ</b><span id="hero-count"></span><!--updates--><span class="upd-date upd-sub">12/30更新・毎週月曜</span><!--/updates--></p></div>
+  <div class="top"><div class="top-bar"><div class="brand"><img src="/assets/logo.svg" alt="ANIME CAST NOW" width="780" height="100"></div><a class="x-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="home" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></div><h1 class="hero-h"><em>推しの声優、</em><br>今期なにに出てる？</h1><!--h1date--><!--/h1date--><p class="hero-sub"><b id="sub">2027年 冬アニメ</b><span id="hero-count"></span><!--updates--><span class="upd-date upd-sub">12/30更新・毎週月曜</span><!--/updates--></p></div>
   <div class="sbar"><label class="sbox">
    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
    <input id="q" type="search" placeholder="今期の声優を名前・ひらがなで検索" autocomplete="off" enterkeyhint="search" aria-label="声優を検索">
@@ -406,7 +430,7 @@ const PLATE=/*PLATE*/{"g":{"fantasy":{"l":"異世界・ファンタジー","c":"
 const plateOf=t=>{const P=PLATE||{g:{},w:{}};const e=P.w[t];const k=Array.isArray(e)?e[0]:(e||'none');const g=P.g[k]||P.g.none||{c:'#a9dcff',b:'none',s:'auto',f:'sans-serif',i:'',l:''};return{...g,k,l:Array.isArray(e)?e[1]:g.l}};
 const plateIcon=(d,c)=>d?`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`:'';
 const plateHtml=w=>{const p=plateOf(w.title);const t=w.t1||w.title;const size=t.length>22?' l3':t.length>9?' l2':'';
-  return `<span class="plate" style="background-color:${p.c};background-image:${p.b};background-size:${p.s}">${plateIcon(p.i,'plate-ic')}<span class="plate-top">${p.l?`<span class="plate-gen">${plateIcon(p.i,'plate-gi')}${esc(p.l)}</span>`:''}${w.t2?`<span class="plate-chip">${esc(w.t2)}</span>`:''}</span><span class="plate-bottom"><span class="plate-title${size}" style="font-family:${p.f}">${esc(t)}</span>${(w.cast||[]).length?`<span class="plate-cast">${w.cast.map(x=>`<span>${x.c?`<em>${esc(x.c)}</em>`:''}${esc(x.n)}</span>`).join('')}</span>`:''}</span></span>`};
+  return `<span class="plate" style="background-color:${p.c};background-image:${p.b};background-size:${p.s}">${plateIcon(p.i,'plate-ic')}<span class="plate-top">${w.t2?`<span class="plate-chip">${esc(w.t2)}</span>`:''}</span><span class="plate-bottom"><span class="plate-title${size}" style="font-family:${p.f}">${esc(t)}</span></span></span>`};
 // 作品数が同じなら、この順で優先する（無料体験があるサービスを先に）
 const partnerRank=p=>{const i=[...PARTNER_SERVICES].indexOf(p);return i<0?99:i};
 // 提携サービスの無料体験など（各社公式で条件を確認してから書く。確認日も入れる）。scripts/articles.mjs の PARTNER_NOTES と同じ内容にする
@@ -511,7 +535,7 @@ function applyView(){
   document.querySelectorAll('#season-switch button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===(next?'next':'current'))));
   $('#filter-toggle').hidden=next;if(next)$('#vod-filters').hidden=true;
   // 見出しと件数も、選んだシーズンに合わせる
-  document.querySelector('.hero-h').innerHTML=`<em>推しの声優</em>、<br>${next?'来期なにに出る？':'今期なにに出てる？'}`;
+  document.querySelector('.hero-h').innerHTML=`<em>推しの声優、</em><br>${next?'来期なにに出る？':'今期なにに出てる？'}`;
   if(D){$('#sub').textContent=next?NEXT_LABEL:seasonText(D.season);
     $('#hero-count').textContent=next?`${A.filter(a=>a.next?.length).length}名・${new Set(A.flatMap(a=>(a.next||[]).map(x=>x.work_id))).size}作品の出演予定と放送日`:`${CURRENT_COUNT}名・${WORK_COUNT}作品の出演作と配信先`}
   renderHeroChips();list();
@@ -570,7 +594,7 @@ function renderFeature(f){
   if(tiles.length){h+=`<nav class="specials" aria-label="特集">`+tiles.map(([k,href,sm,b,sp,c],i)=>{const go=`<span>${esc(sp)}<i aria-hidden="true">→</i></span>`;const big=k==='next'?`<b>${b}</b>`:`<b>${esc(b)}</b>`;return `<a class="sp ${c}" href="${href}" data-ga-event="special_click" data-ga-target="${k}" data-ga-position="${i+1}" data-ga-page-type="home">${SP_DECO[k]||''}<small>${esc(sm)}</small>${k==='next'?`<span class="sp-row">${big}${go}</span>`:big+go}</a>`}).join('')+`</nav>`;
     h+=`<details class="more-sp"><summary>ほかの特集を見る</summary><div>${N?`<a href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="home">${esc(NEXT_LABEL)}の出演本数ランキング</a>`:''}<a href="/vod/" data-ga-event="special_click" data-ga-target="vod" data-ga-page-type="home">配信サービス別の作品数</a><a href="/work/" data-ga-event="special_click" data-ga-target="work" data-ga-page-type="home">作品一覧（配信はどこ？）</a></div></details>`;}
   if(f?.works?.length){
-    h+=`<div class="feature-h">今期の注目作品<a href="/work/">作品一覧 →</a></div><div class="feature-wrap"><button type="button" class="feature-nav prev" data-dir="-1" aria-label="前の作品">‹</button><button type="button" class="feature-nav next" data-dir="1" aria-label="次の作品">›</button><div class="feature-car" id="feature-car">`+f.works.map((w,i)=>`<a class="feature-card" href="/work/${esc(w.id)}/" title="${esc(w.title)}" data-ga-event="feature_click" data-ga-work-id="${esc(w.id)}" data-ga-work-title="${esc(w.title)}" data-ga-position="${i+1}" data-ga-page-type="home_feature">${plateHtml(w)}<span class="feature-body">${w.partner?`<span class="feature-chip">${esc(serviceLabel(w.partner))}で配信${notStarted(w.start)?'予定':'中'}</span>`:''}${w.owner?`<span class="feature-owner">ひとことあり</span>`:''}</span></a>`).join('')+`</div></div>`;
+    h+=`<div class="feature-h">今期の注目作品<a href="/work/">作品一覧 →</a></div><div class="feature-wrap"><button type="button" class="feature-nav prev" data-dir="-1" aria-label="前の作品">‹</button><button type="button" class="feature-nav next" data-dir="1" aria-label="次の作品">›</button><div class="feature-car" id="feature-car">`+f.works.map((w,i)=>`<a class="feature-card" href="/work/${esc(w.id)}/" title="${esc(w.title)}" data-ga-event="feature_click" data-ga-work-id="${esc(w.id)}" data-ga-work-title="${esc(w.title)}" data-ga-position="${i+1}" data-ga-page-type="home_feature">${plateHtml(w)}<span class="feature-body">${(w.cast||[]).length?`<span class="fc-cast">${w.cast.slice(0,2).map(x=>`<span><b>${esc(x.n)}</b>${x.c?`<small>${esc(x.c.split('／')[0])}</small>`:''}</span>`).join('')}</span>`:''}<span class="fc-foot">${w.partner?`<span class="feature-chip">${esc(serviceLabel(w.partner))}で配信${notStarted(w.start)?'予定':'中'}</span>`:''}${w.owner?`<span class="feature-owner">ひとことあり</span>`:''}</span></span></a>`).join('')+`</div></div>`;
   }
   el.innerHTML=h;
   const car=$('#feature-car');
