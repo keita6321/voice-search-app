@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { xToolsPage } from './x-tools.mjs';
 import { plateClientData, plateFontHref, plateOf, splitTitle } from './plate.mjs';
-import { castOf, ownerNoteOf, costarPairsPage, nextIndexPage, seasonPage, sequelGuidePage, top5Page, nextWorkPages, rankingPage, startLabel, vodPage, workPages, workIndexPage } from './articles.mjs';
+import { popHead, castOf, ownerNoteOf, costarPairsPage, nextIndexPage, seasonPage, sequelGuidePage, top5Page, nextWorkPages, rankingPage, startLabel, vodPage, workPages, workIndexPage } from './articles.mjs';
 
 if (Number(process.versions.node.split('.')[0]) < 18) {
   throw new Error('Node.js 18 or later is required.');
@@ -14,7 +14,7 @@ if (Number(process.versions.node.split('.')[0]) < 18) {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://animecastnow.com';
 const sitemapUrl = `${origin}/sitemap.xml`;
-const ogImage = `${origin}/assets/ogp-default.png`;
+const ogImage = `${origin}/assets/ogp-sticker.png`;
 const seasonNames = {
   winter: '冬',
   spring: '春',
@@ -223,7 +223,6 @@ function makePage(template, actor, roles, works, pageId, label, upcoming = null)
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replace(metadataMarker, metadata)
-    .replace('<meta name="theme-color" content="#ffd93b">', '<meta name="theme-color" content="#f8f7f2">')
     .replace(bodyMarker, `<body>\n${makeStaticContent(actor, roles, works, upcoming)}<div class="wrap">`)
     .replace(scriptMarker, `${initialVa}${scriptMarker}`);
 }
@@ -471,6 +470,13 @@ for (const work of Object.values(data.works)) {
   for (const link of work.vod_links ?? []) {
     if (partnerServices.includes(link.provider)) partnerLinks[link.provider] ??= link.url;
   }
+}
+// 手で書いているページ（運営者情報・プライバシーポリシー）にも、共通のデザインと書体を差し込む
+for (const dir of ['about', 'privacy']) {
+  const file = path.join(root, dir, 'index.html');
+  const before = await readFile(file, 'utf8');
+  const after = before.replace(/<!--pop-->[\s\S]*?<!--\/pop-->/, () => popHead(before));
+  if (after !== before) await writeFile(file, after);
 }
 const aboutHtml = await readFile(path.join(root, 'about', 'index.html'), 'utf8');
 let castLog = null;

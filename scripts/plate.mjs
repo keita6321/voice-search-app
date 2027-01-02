@@ -102,3 +102,9 @@ export function plateFontHref(texts) {
   if (!chars) return '';
   return `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&family=Shippori+Mincho:wght@700&display=swap&text=${encodeURIComponent(chars)}`;
 }
+
+// ページの見出しの書体（Dela Gothic One）。見出しに出てくる文字だけを読み込む
+export function headingFontHref(text) {
+  const chars = [...new Set([...text])].filter(c => c.trim()).sort().join('');
+  return `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=${encodeURIComponent(chars)}`;
+}

@@ -1,0 +1,90 @@
+/* ステッカー風デザイン（2027-01〜）：トップ以外のページ共通。トップと声優の詳細は index.html にある。
+   黄色の背景、太い黒枠、ずれた影。見出しは Dela Gothic One（ページごとに使う文字だけ読み込む） */
+:root{--y:#ffd93b;--ink:#141414;--pink:#ff8fc0;--blue:#7fd0ff;--mint:#86e5ad;--pale:#fff3b0;--sub:#4d4630;
+ --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;--head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
+body{background:var(--y);color:var(--ink);font-family:var(--round);font-weight:500;overflow-x:clip}
+b,strong,summary,th{font-weight:800}
+a{color:var(--ink);font-weight:800}
+body :focus-visible{outline:3px solid #1746d1;outline-offset:3px}
+body .note,body .updated,body .slim .lead,body .slim .h1-sub{color:var(--sub)}
+main{padding-top:22px}
+
+/* ヘッダー */
+body .site-head{margin:0 0 14px}
+body .site-logo,body .logo-sticker{display:block;padding:8px 11px;border:3px solid var(--ink);border-radius:13px;background:#fff;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}
+body .site-logo img{height:auto;width:min(44vw,210px)}
+body .head-follow{padding:10px 12px;border-radius:10px;background:var(--ink);box-shadow:none;font-weight:800}
+
+/* 見出し */
+main h1{margin:16px 0 10px;color:var(--ink);font:400 clamp(21px,6.1vw,34px)/1.45 var(--head);overflow-wrap:anywhere}
+main h2{margin-top:32px;color:var(--ink);font:400 clamp(17px,4.9vw,23px)/1.5 var(--head)}
+main h3{font-weight:800}
+body .lead{font-size:15.5px}
+
+/* カード */
+body :is(.go-card,.rk>li,.sched>li,.pair>li,.seq>li,.cast-list a,.costar-list a,.wk,.rk-rest,.end-cta,.prev,.owner-note){border:2.5px solid var(--ink);border-radius:15px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+body :is(.cast-list,.costar-list,.rk,.sched,.pair,.seq){gap:13px;padding-right:4px}
+body .slim .rk.top{gap:14px}
+body .rk-rest>.rk{padding:4px 12px 14px 8px}
+body :is(.cast-list a,.costar-list a,.go-card){transition:transform .1s,box-shadow .1s}
+body :is(.cast-list a,.costar-list a,.go-card):active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+body .go-card{margin-top:14px}body .go-card.yellow{border-color:var(--ink);background:var(--blue)}body .go-card small{font-size:12px}
+body :is(.end-cta,.owner-note){background:var(--mint)}body .prev{background:var(--blue)}
+body .owner-note{padding:16px;transform:rotate(-.6deg)}body .owner-note h2{font-size:18px}body .owner-meta{color:var(--ink)}
+body .owner-rec{border:2px solid var(--ink);background:#fff}
+
+/* 順位 */
+body .rk>.r1{border-color:var(--ink);background:var(--pink)}body .rk>.r2{border-color:var(--ink);background:var(--blue)}body .rk>.r3{border-color:var(--ink);background:var(--mint)}body .rk.top .rk-n{color:var(--ink)}
+body .rk .rk-no,body .rk :is(.r1,.r2,.r3) .rk-no{color:var(--ink);font-family:var(--head);font-weight:400}
+body .rk.top>li{transform:rotate(-.5deg)}body .rk.top>li:nth-child(even){transform:rotate(.5deg)}
+body .rk :is(.r1,.r2,.r3) :is(.rk-works,.rk-more){color:var(--ink)}
+body .pair.top>li:first-child{border:2.5px solid var(--ink);background:var(--pink)}
+body .pair.top>li:first-child .pair-works span{color:var(--ink)}
+
+/* ラベル・チップ・ボタン */
+body :is(.rk-n,.pair-n,.costar-n,.cast-n,.sched-day,.upd-d,.mv,.sched-chip){border:2px solid var(--ink);border-radius:9px;background:var(--y);color:var(--ink)}
+body .cast-n{padding:3px 8px}
+body .rk :is(.r1,.r2,.r3) .rk-n,body .pair.top>li:first-child .pair-n{background:#fff}
+body .mv.up{background:var(--pink);color:var(--ink)}
+body .sched-day{background:var(--mint)}body .sched-day .countdown{color:var(--ink)}
+body .countdown{background:none;color:var(--ink);font-weight:800}
+body .slim .seq-when .countdown{border:2px solid var(--ink);border-radius:8px;background:var(--pink);color:var(--ink)}
+body .genre-chip{border-width:2px;border-radius:8px}
+body .mini-plate{border:2.5px solid var(--ink)}body .slim .seq-head .mini-plate{width:76px;aspect-ratio:1}
+body .chips-va{gap:10px;padding-block:6px}
+body .chips-va a{padding:7px 12px;border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.3deg)}
+body .chips-va a:nth-child(3n+2){background:var(--blue);transform:rotate(1.1deg)}body .chips-va a:nth-child(3n){background:var(--pink);transform:rotate(-.7deg)}
+body .chips-va a em{font-size:12px}
+body .cta{padding:9px 16px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+body .top-cta{display:flex;flex-direction:column;gap:12px;margin:14px 4px 14px 0}body .top-cta .cta{display:block;margin:0;padding:12px 16px;text-align:center}
+body .top-cta .cta:first-child{background:var(--pink);font-size:16px}
+body .cta.wide{background:var(--pink);color:var(--ink);border-color:var(--ink);margin:4px 4px 8px 0}
+body .slim .seq .seq-cta{margin:8px 0 4px;padding:9px 14px;border:2.5px solid var(--ink);background:#fff;color:var(--ink)}
+body .slim .seq-prev{border-top:2.5px solid var(--ink);background:var(--mint)}body .slim .seq-prev :is(b,small){color:var(--ink)}body .slim .seq-prev{color:var(--ink)}
+body .find{height:52px;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}body .find:focus-within{outline:3px solid #1746d1;outline-offset:2px}body .find input:focus-visible{outline:none}body .find input{font-size:16px}
+body .month-jump{gap:8px;padding:2px 0 6px}body .month-jump button{min-height:40px;border:2.5px solid var(--ink);border-radius:11px;color:var(--ink);font-size:13px}body .month-jump button[aria-pressed=true]{background:var(--ink);color:#fff}
+body .month{color:var(--ink);font:400 18px/1.5 var(--head)}
+body summary{color:var(--ink)}
+body main details:not(.rk-rest):not(.t5-more)>summary{padding:6px 0}
+
+/* 新キャストの黒い枠・X のフォロー */
+body .newcast{border:3px solid var(--ink);border-radius:16px;background:var(--ink);box-shadow:4px 4px 0 #fff}body .newcast h2,body .newcast summary{color:var(--y)}body .newcast a{font-weight:800}
+body .follow-x{border-radius:16px;background:var(--ink)}body .follow-x span{opacity:1}body .follow-x a{border-radius:10px;background:var(--y);color:var(--ink);font-weight:800;transform:rotate(-2deg)}
+
+/* 表：白い台紙にのせる */
+body table{border:2.5px solid var(--ink);border-collapse:separate;border-spacing:0;border-radius:15px;background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden;width:calc(100% - 4px)}
+body :is(th,td){padding:9px 8px;border-bottom:1.5px solid var(--ink)}body tr:last-child td{border-bottom:0}body th{background:var(--ink);color:#fff}
+body table.compare tr.partner td{background:var(--pale)}
+body .bar{height:10px;border:1.5px solid var(--ink);background:#fff}body .bar i{border-radius:0;background:var(--pink)}
+body .related{border-top:3px dashed var(--ink)}body .related li{margin:6px 0}
+
+/* /top5/ */
+body main.t5{padding-top:0}
+body .page-hero{margin-bottom:22px;border-bottom:3px solid var(--ink);background:var(--pink);color:var(--ink)}body .page-hero .note{margin-top:4px;color:var(--ink)}
+body .t5 .page-hero h1{font:400 clamp(20px,6vw,30px)/1.4 var(--head)}body .t5 .page-hero h1 b{width:fit-content;margin:8px 0 10px;padding:0 .25em;border:3px solid var(--ink);border-radius:16px;background:var(--y);color:var(--ink);font:400 clamp(50px,16vw,72px)/1.25 var(--head);box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
+body .t5-list{display:grid;gap:18px;padding-right:5px}body .t5-list>li{padding:15px 15px 13px;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:5px 5px 0 var(--ink);transform:rotate(-.6deg)}body .t5-list>li:nth-child(even){transform:rotate(.6deg)}
+body .t5-no{color:var(--ink);font-family:var(--head);font-weight:400}body .t5 .t5-h h2{font-size:clamp(18px,5.4vw,23px)}body .t5-h h2 a{font-weight:400}
+body .t5-va a{border:2px solid var(--ink);background:var(--blue)}body .t5-va a:nth-child(even){background:var(--mint)}body .t5-va small{color:var(--ink)}
+body .t5-go a{border:2.5px solid var(--ink);border-radius:12px;background:var(--pink);color:var(--ink);font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+body .t5-more>summary{border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);margin-right:4px}body .t5-more li{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

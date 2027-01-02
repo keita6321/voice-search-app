@@ -16,7 +16,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from og_images import H, NAVY, PURPLE, ROOT, W, WHITE, YELLOW, find_font, fit, jp_font, season_label  # noqa: E402
+from og_images import H, ROOT, W, find_font, jp_font, season_label  # noqa: E402
+from og_style import BLUE, INK, MINT, PINK, WHITE, YELLOW, Type, box, clip, sticker  # noqa: E402
 
 OUT = ROOT / "og" / "feature"
 
@@ -26,55 +27,47 @@ def load(name: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def card(font: str, bg, ink, accent, kicker: str, lines: list[str], rows: list[tuple[str, str, str]], big: str = "", band: str = "") -> Image.Image:
+def card(t: Type, bg, accent, kicker: str, lines: list[str], rows: list[tuple[str, str, str]], big: str = "", band: str = "") -> Image.Image:
     """左に見出し、右に中身（最大5行：順位・名前・数）。"""
     image = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(image)
-    f = lambda size: jp_font(font, size)  # noqa: E731
-    d.text((56, 40), "ANIME CAST NOW", font=f(32), fill=ink)
+    sticker(image, 48, 36, "ANIME CAST NOW", t.get("head", 28, "A"), WHITE, 1.2)
+    sticker(image, 48, 122, kicker, t.get("body", 30, kicker), accent, -1.5)
     left = 500
-    y = 128
-    d.text((56, y), fit(d, kicker, f(34), left), font=f(34), fill=accent)
-    y += 62
+    y = 212
     for line in lines:
-        size = 76
-        while d.textlength(line, font=f(size)) > left and size > 40:
-            size -= 2
-        d.text((56, y), line, font=f(size), fill=ink)
-        y += int(size * 1.28)
+        font = t.shrink("head", line, 74, 34, left)
+        d.text((50, y), line, font=font, fill=INK)
+        y += int(font.size * 1.3)
     if big:
-        size = 190
-        while d.textlength(big, font=f(size)) > left and size > 80:
-            size -= 4
-        d.text((52, y - 26), big, font=f(size), fill=accent)
+        sticker(image, 50, y + 14, big, t.shrink("head", big, 150, 80, left - 70), accent, 2, pad=(28, 2), radius=26, border=7, shadow=9)
     # 右の白いパネル
-    x0, x1 = 596, W - 40
-    d.rounded_rectangle([x0, 40, x1, H - 40], radius=30, fill=WHITE)
-    bottom = 84 if band else 0
+    x0, x1, y0, y1 = 590, W - 46, 36, H - 46
+    box(image, [x0, y0, x1, y1], WHITE, radius=30, border=7, shadow=10)
+    bottom = 78 if band else 0
     if band:
-        d.rounded_rectangle([x0, H - 40 - bottom - 30, x1, H - 40], radius=30, fill=YELLOW)
-        d.rectangle([x0, H - 40 - bottom - 30, x1, H - 40 - bottom], fill=WHITE)
-        d.text(((x0 + x1) / 2, H - 40 - bottom / 2), band, font=f(34), fill=NAVY, anchor="mm")
-    step = (H - 80 - 24 - bottom) / len(rows)
+        d.rounded_rectangle([x0, y1 - bottom, x1, y1], radius=30, fill=INK, corners=(False, False, True, True))
+        d.text(((x0 + x1) / 2, y1 - bottom / 2), band, font=t.shrink("body", band, 32, 22, x1 - x0 - 50), fill=YELLOW, anchor="mm")
+    step = (y1 - y0 - 16 - bottom) / len(rows)
     for i, (no, name, tail) in enumerate(rows):
-        top = 52 + step * i
+        top = y0 + 8 + step * i
         mid = top + step / 2
         if i:
-            d.line([x0 + 28, top, x1 - 28, top], fill=(222, 217, 230), width=2)
-        x = x0 + 32
+            d.line([x0 + 7, top, x1 - 7, top], fill=INK, width=4)
+        x = x0 + 30
         if no:
-            nf = f(64)
-            d.text((x, mid), no, font=nf, fill=PURPLE, anchor="lm")
-            x += 62
-        tf = f(34)
-        tail_w = d.textlength(tail, font=tf) + 18 if tail else 0
-        size = 46
-        room = x1 - 30 - tail_w - x
-        while d.textlength(name, font=f(size)) > room and size > 34:
-            size -= 2
-        d.text((x, mid), fit(d, name, f(size), room), font=f(size), fill=NAVY, anchor="lm")
+            d.text((x, mid), no, font=t.get("head", 54, no), fill=INK, anchor="lm")
+            x += 66
+        tail_w = 0
         if tail:
-            d.text((x1 - 30, mid), tail, font=tf, fill=PURPLE, anchor="rm")
+            tf = t.get("body", 28, tail)
+            tw = int(tf.getlength(tail)) + 28
+            box(image, [x1 - 24 - tw, mid - 24, x1 - 24, mid + 24], accent, radius=12, border=4, shadow=0)
+            d.text((x1 - 24 - tw / 2, mid), tail, font=tf, fill=INK, anchor="mm")
+            tail_w = tw + 14
+        room = x1 - 26 - tail_w - x
+        font = t.shrink("body", name, 42, 30, room)
+        d.text((x, mid), clip(name, font, room), font=font, fill=INK, anchor="lm")
     return image
 
 
@@ -89,7 +82,7 @@ def ranking_rows(data: dict, n: int = 5) -> list[tuple[str, str, str]]:
     return rows
 
 
-def build(font: str) -> dict[str, Image.Image]:
+def build(font: Type) -> dict[str, Image.Image]:
     data, nxt = load("data.json"), load("data-next.json")
     label = season_label(data["season"])
     out: dict[str, Image.Image] = {}
@@ -97,8 +90,8 @@ def build(font: str) -> dict[str, Image.Image]:
     if top5 and top5["season"] == data["season"]:
         # 順位は隠さず全部見せ、下の帯でページにある続きを伝える（2027-01-02 オーナー判断）
         rows = [(str(i + 1), x.get("short") or x.get("name") or x["title"], "") for i, x in enumerate(top5["ranking"])]
-        out["top5"] = card(font, PURPLE, WHITE, YELLOW, label, [f"勝手に{top5['label']}", "期待度ランキング"], rows, "TOP5", f"選んだ理由と、ほか{len(top5['others'])}作品も")
-    out["ranking"] = card(font, YELLOW, NAVY, (91, 63, 0), label, ["声優の", "出演本数", "ランキング"], ranking_rows(data))
+        out["top5"] = card(font, PINK, YELLOW, label, [f"勝手に{top5['label']}", "期待度ランキング"], rows, "TOP5", f"選んだ理由と、ほか{len(top5['others'])}作品も")
+    out["ranking"] = card(font, YELLOW, PINK, label, ["声優の", "出演本数", "ランキング"], ranking_rows(data))
     # 共演の多い2人
     cast = defaultdict(dict)
     for a in data["voice_actors"]:
@@ -109,15 +102,15 @@ def build(font: str) -> dict[str, Image.Image]:
     for ids in cast.values():
         pairs.update(itertools.combinations(sorted(ids), 2))
     best = sorted(pairs.items(), key=lambda x: (-x[1], people[x[0][0]]["reading"], people[x[0][1]]["reading"]))[:4]
-    out["costar"] = card(font, (163, 68, 109), WHITE, (255, 214, 102), label, ["よく共演", "している", "声優コンビ"], [("", f"{people[a]['name']}×{people[b]['name']}", f"{n}作") for (a, b), n in best])
+    out["costar"] = card(font, BLUE, PINK, label, ["よく共演", "している", "声優コンビ"], [("", f"{people[a]['name']}×{people[b]['name']}", f"{n}作") for (a, b), n in best])
     # 続編
     prev = (load("data/prev-seasons.json") or {}).get("works", {})
     titles = {w["title"] for w in data["works"].values()} | {w["title"] for w in (nxt or {}).get("works", {}).values()}
     seq = [(t, e) for t, e in prev.items() if t in titles]
     if seq:
         seq.sort(key=lambda x: len(x[1]["series"]))
-        out["sequel"] = card(font, (46, 107, 79), WHITE, YELLOW, f"{len(seq)}作品を予習", ["続編の前に", "見ておきたい", "アニメ"], [("", e["series"], e["label"] if len(e["label"]) <= 4 else "") for _, e in seq[:5]])
-    out["season"] = card(font, NAVY, WHITE, YELLOW, f"全{len(data['works'])}作品", [label, "放送日と", "声優一覧"], dated(data))
+        out["sequel"] = card(font, MINT, YELLOW, f"{len(seq)}作品を予習", ["続編の前に", "見ておきたい", "アニメ"], [("", e["series"], e["label"] if len(e["label"]) <= 4 else "") for _, e in seq[:5]])
+    out["season"] = card(font, YELLOW, BLUE, f"全{len(data['works'])}作品", [label, "放送日と", "声優一覧"], dated(data))
     return out
 
 
@@ -134,7 +127,7 @@ def main() -> int:
         print("日本語フォントが見つからないため、特集の X 用画像は作りませんでした。", file=sys.stderr)
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
-    images = build(font)
+    images = build(Type(lambda size: jp_font(font, size)))
     # 作らなくなった画像は消す（ページは共通の画像に戻る）
     for old in OUT.glob("*.jpg"):
         if old.stem not in images:
