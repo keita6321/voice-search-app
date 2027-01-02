@@ -3,22 +3,21 @@
 import { readFileSync } from 'node:fs';
 
 const PATTERNS = {
-  dots: ['radial-gradient(rgba(255,255,255,.15) 1.5px,transparent 1.6px)', '14px 14px'],
-  dotsSmall: ['radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px)', '10px 10px'],
-  stripes: ['repeating-linear-gradient(115deg,rgba(255,255,255,.12) 0 3px,transparent 3px 34px)', 'auto'],
-  fine: ['repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 9px)', 'auto'],
-  asanoha: ['repeating-linear-gradient(60deg,rgba(255,255,255,.08) 0 1px,transparent 1px 18px),repeating-linear-gradient(-60deg,rgba(255,255,255,.08) 0 1px,transparent 1px 18px),repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 15.6px)', 'auto'],
-  grid: ['linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px)', '18px 18px'],
+  dots: ['radial-gradient(rgba(20,20,20,.15) 1.5px,transparent 1.6px)', '14px 14px'],
+  dotsSmall: ['radial-gradient(rgba(20,20,20,.16) 1.2px,transparent 1.3px)', '10px 10px'],
+  stripes: ['repeating-linear-gradient(115deg,rgba(255,255,255,.38) 0 12px,transparent 12px 34px)', 'auto'],
+  fine: ['repeating-linear-gradient(45deg,rgba(20,20,20,.07) 0 1px,transparent 1px 9px)', 'auto'],
+  asanoha: ['repeating-linear-gradient(60deg,rgba(20,20,20,.08) 0 1px,transparent 1px 18px),repeating-linear-gradient(-60deg,rgba(20,20,20,.08) 0 1px,transparent 1px 18px),repeating-linear-gradient(0deg,rgba(20,20,20,.08) 0 1px,transparent 1px 15.6px)', 'auto'],
+  grid: ['linear-gradient(rgba(20,20,20,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.09) 1px,transparent 1px)', '18px 18px'],
 };
 
 // 書体はスマホに入っている書体を優先し、トップの注目作品だけ Web フォント（作品名の文字だけ）を読み込む
 export const FONTS = {
-  mincho: "'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif",
   round: "'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Kosugi Maru',sans-serif",
   heavy: "'Dela Gothic One','Hiragino Sans','Noto Sans JP',sans-serif",
 };
 
-// 線画アイコン（24×24、白の線）
+// 線画アイコン（24×24、黒の線）
 const ICONS = {
   sword: 'M14.5 3.5H20.5V9.5L11.5 18.5L8.5 15.5Z M5 16L8 19 M3 21L6.5 17.5',
   flame: 'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6.5 1 1 2 2 2 3.5 0-3 1-5 1-7z',
@@ -35,22 +34,22 @@ const ICONS = {
   tv: 'M4 7.5h16v11H4z M9 3.5l3 4 3-4',
 };
 
-// ジャンル：表示名・地の色・柄・書体・アイコン
+// ジャンル：表示名・地の色・柄・書体・アイコン。地の色の上には黒い文字（#141414）をのせるので、明るい色だけを使う
 export const GENRES = {
-  fantasy: { short: '異世界', label: '異世界・ファンタジー', color: '#1f5a52', pattern: 'dots', font: 'heavy', icon: 'sword' },
-  battle: { short: 'バトル', label: 'バトル・アクション', color: '#8b2c35', pattern: 'stripes', font: 'heavy', icon: 'flame' },
-  romance: { short: '恋愛', label: '恋愛・ラブコメ', color: '#a3446d', pattern: 'dotsSmall', font: 'round', icon: 'heart' },
-  youth: { short: '青春', label: '青春', color: '#2f6fa8', pattern: 'stripes', font: 'round', icon: 'ball' },
-  sports: { short: 'スポーツ', label: 'スポーツ', color: '#b9561f', pattern: 'stripes', font: 'heavy', icon: 'ball' },
-  mystery: { short: 'ミステリー', label: 'ミステリー・サスペンス', color: '#4a3d6b', pattern: 'fine', font: 'mincho', icon: 'search' },
-  wa: { short: '和風・歴史', label: '和風・歴史', color: '#6e4b2a', pattern: 'asanoha', font: 'mincho', icon: 'fan' },
-  sf: { short: 'SF', label: 'SF・ロボット', color: '#2b4566', pattern: 'grid', font: 'heavy', icon: 'rocket' },
-  daily: { short: '日常', label: '日常・グルメ', color: '#5f6b2a', pattern: 'dots', font: 'round', icon: 'mug' },
-  comedy: { short: 'コメディ', label: 'コメディ', color: '#8f6b0f', pattern: 'dotsSmall', font: 'round', icon: 'smile' },
-  music: { short: '音楽', label: '音楽・アイドル', color: '#7e3a8c', pattern: 'stripes', font: 'round', icon: 'note' },
-  horror: { short: 'ホラー', label: 'ホラー', color: '#2d2d33', pattern: 'fine', font: 'mincho', icon: 'ghost' },
-  kids: { short: 'キッズ', label: 'キッズ・ショート', color: '#2f7a4c', pattern: 'dots', font: 'round', icon: 'star' },
-  none: { short: '', label: '', color: '#1d2a44', pattern: 'fine', font: 'heavy', icon: 'tv' },
+  fantasy: { short: '異世界', label: '異世界・ファンタジー', color: '#86e5ad', pattern: 'dots', font: 'heavy', icon: 'sword' },
+  battle: { short: 'バトル', label: 'バトル・アクション', color: '#ff8a70', pattern: 'stripes', font: 'heavy', icon: 'flame' },
+  romance: { short: '恋愛', label: '恋愛・ラブコメ', color: '#ff8fc0', pattern: 'dotsSmall', font: 'round', icon: 'heart' },
+  youth: { short: '青春', label: '青春', color: '#7fd0ff', pattern: 'stripes', font: 'round', icon: 'ball' },
+  sports: { short: 'スポーツ', label: 'スポーツ', color: '#ffab4a', pattern: 'stripes', font: 'heavy', icon: 'ball' },
+  mystery: { short: 'ミステリー', label: 'ミステリー・サスペンス', color: '#bba4ff', pattern: 'fine', font: 'heavy', icon: 'search' },
+  wa: { short: '和風・歴史', label: '和風・歴史', color: '#ffc48a', pattern: 'asanoha', font: 'heavy', icon: 'fan' },
+  sf: { short: 'SF', label: 'SF・ロボット', color: '#8fb4ff', pattern: 'grid', font: 'heavy', icon: 'rocket' },
+  daily: { short: '日常', label: '日常・グルメ', color: '#c3e66a', pattern: 'dots', font: 'round', icon: 'mug' },
+  comedy: { short: 'コメディ', label: 'コメディ', color: '#ffe45c', pattern: 'dotsSmall', font: 'round', icon: 'smile' },
+  music: { short: '音楽', label: '音楽・アイドル', color: '#e19bf5', pattern: 'stripes', font: 'round', icon: 'note' },
+  horror: { short: 'ホラー', label: 'ホラー', color: '#b9bccb', pattern: 'fine', font: 'heavy', icon: 'ghost' },
+  kids: { short: 'キッズ', label: 'キッズ・ショート', color: '#7be3d2', pattern: 'dots', font: 'round', icon: 'star' },
+  none: { short: '', label: '', color: '#a9dcff', pattern: 'fine', font: 'heavy', icon: 'tv' },
 };
 
 let cache = null;
@@ -100,7 +99,7 @@ export function splitTitle(title) {
 export function plateFontHref(texts) {
   const chars = [...new Set([...texts.join('')])].join('');
   if (!chars) return '';
-  return `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&family=Shippori+Mincho:wght@700&display=swap&text=${encodeURIComponent(chars)}`;
+  return `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@800&display=swap&text=${encodeURIComponent(chars)}`;
 }
 
 // ページの見出しの書体（Dela Gothic One）。見出しに出てくる文字だけを読み込む

@@ -472,7 +472,7 @@ function miniPlate(title, href, text = splitTitle(title).main) {
 function genreChip(title, cls = '') {
   const p = plateOf(title);
   if (p.key === 'none') return '';
-  return `<span class="genre-chip${cls}" style="color:${p.color}">${iconSvg(p.icon, '')}${esc(p.short)}</span>`;
+  return `<span class="genre-chip${cls}" style="background:${p.color}">${iconSvg(p.icon, '')}${esc(p.short)}</span>`;
 }
 
 // 運営者（ゆすら）のひとこと。本人の回答をもとにしたもの（data/owner_notes.json）。AI の下書きの作品紹介とは分けて置く

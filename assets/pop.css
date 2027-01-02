@@ -49,8 +49,8 @@ body .mv.up{background:var(--pink);color:var(--ink)}
 body .sched-day{background:var(--mint)}body .sched-day .countdown{color:var(--ink)}
 body .countdown{background:none;color:var(--ink);font-weight:800}
 body .slim .seq-when .countdown{border:2px solid var(--ink);border-radius:8px;background:var(--pink);color:var(--ink)}
-body .genre-chip{border-width:2px;border-radius:8px}
-body .mini-plate{border:2.5px solid var(--ink)}body .slim .seq-head .mini-plate{width:76px;aspect-ratio:1}
+body .genre-chip{border:2px solid var(--ink);border-radius:8px;color:var(--ink)}
+body .mini-plate{border:2.5px solid var(--ink);color:var(--ink)}body .slim .seq-head .mini-plate{width:76px;aspect-ratio:1}
 body .chips-va{gap:10px;padding-block:6px}
 body .chips-va a{padding:7px 12px;border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.3deg)}
 body .chips-va a:nth-child(3n+2){background:var(--blue);transform:rotate(1.1deg)}body .chips-va a:nth-child(3n){background:var(--pink);transform:rotate(-.7deg)}
