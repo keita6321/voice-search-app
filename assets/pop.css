@@ -1,6 +1,6 @@
 /* ステッカー風デザイン（2027-01〜）：トップ以外のページ共通。トップと声優の詳細は index.html にある。
    黄色の背景、太い黒枠、ずれた影。見出しは Dela Gothic One（ページごとに使う文字だけ読み込む） */
-:root{--bg:#ffe98a;--y:#ffd93b;--ink:#141414;--pink:#ff8fc0;--blue:#7fd0ff;--mint:#86e5ad;--pale:#fff3b0;--sub:#4d4630;
+:root{--bg:#fff6d9;--y:#ffd93b;--ink:#141414;--pink:#ff8fc0;--blue:#7fd0ff;--mint:#86e5ad;--pale:#fff3b0;--sub:#4d4630;
  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;--head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
 body{background:var(--bg);color:var(--ink);font-family:var(--round);font-weight:500;overflow-x:clip}
 b,strong,summary,th{font-weight:800}
@@ -88,3 +88,21 @@ body .t5-va a{border:2px solid var(--ink);background:var(--blue)}body .t5-va a:n
 body .t5-go a{border:2.5px solid var(--ink);border-radius:12px;background:var(--pink);color:var(--ink);font-weight:800;box-shadow:3px 3px 0 var(--ink)}
 body .t5-more>summary{border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);margin-right:4px}body .t5-more li{border-color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 強弱（2027-01-03）：いちばん強いのは、そのページの主なボタンと見出し。カードは細い枠・影なし・淡い色に下げる */
+body .site-logo{padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}body .site-logo img{width:min(50vw,250px)}
+body .head-follow,body .page-hero .head-follow{padding:0 4px;border:0;border-radius:6px;background:none;box-shadow:none;font-size:13px;transform:none;text-decoration:underline;text-underline-offset:4px}
+body :is(.go-card,.rk>li,.sched>li,.pair>li,.seq>li,.cast-list a,.costar-list a,.wk,.rk-rest,.end-cta,.prev,.owner-note,table){border-width:2px;box-shadow:none}
+body .rk.top>li,body .rk.top>li:nth-child(even),body .owner-note{transform:none}
+body .rk>.r1{border-width:2px;background:#ffd3e6}body .rk>.r2{background:#e3f4ff}body .rk>.r3{background:#e2f8ea}
+body .pair.top>li:first-child{border-width:2px;background:#ffe8f2}
+body :is(.end-cta,.owner-note,.slim .seq-prev){background:#e2f8ea}body .prev,body .go-card.yellow{background:#e3f4ff}
+body .slim .seq-prev{border-top-width:2px}
+body :is(.rk-n,.pair-n,.costar-n,.cast-n,.upd-d,.mv){border:0;background:var(--pale)}body .rk :is(.r1,.r2,.r3) .rk-n{background:#fff}
+body .sched-day{border:0;background:#d5f4e0}body .slim .seq-when .countdown{border:0;background:#ffd3e6}body .genre-chip{border:0}
+body .chips-va a,body .chips-va a:nth-child(n){border-width:2px;background:#fff;box-shadow:none}
+body .cta{border-width:2px;box-shadow:none}body .top-cta .cta:first-child,body .cta.wide{border-width:2.5px;box-shadow:4px 4px 0 var(--ink)}
+body .find{border-width:3px}body .mini-plate{border-width:2px}
+body .rk-works a,body .sched-cast a,body .cast-rep,body .cast-role,body .related li a{font-weight:500}
+body .t5-list>li,body .t5-list>li:nth-child(even){border-width:2.5px;box-shadow:3px 3px 0 var(--ink);transform:none}body .t5-va a,body .t5-va a:nth-child(even){border:0;background:var(--pale)}body .t5-go a{border-width:2px;box-shadow:none}body .t5-more>summary{border-width:2px;box-shadow:none}
+body .page-hero{background:#ffd3e6}body .related li a{border-bottom:1px solid rgba(20,20,20,.25)}body .related{border-top:2px solid var(--ink)}body .newcast{box-shadow:none}
