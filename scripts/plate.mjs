@@ -90,8 +90,11 @@ export const plateStyle = p => `background-color:${p.color};background-image:${p
 export function splitTitle(title) {
   let main = String(title).split(/\s*[～〜]/)[0].trim() || String(title);
   let sub = '';
-  const m = /\s*(第[0-9０-９一二三四五六七八九十]+期(第[0-9０-９]+クール)?|第[0-9０-９]+クール|Season\s?[0-9]+|[0-9]+(st|nd|rd|th) season|Ⅱ|\([0-9]{4}\))$/i.exec(main);
+  const SEASON = /\s*(第[0-9０-９一二三四五六七八九十]+期(第[0-9０-９]+クール)?|第[0-9０-９]+クール|Season\s?[0-9]+|[0-9]+(st|nd|rd|th) season|Ⅱ|\([0-9]{4}\))$/i;
+  const m = SEASON.exec(main);
   if (m && m.index > 0) { sub = m[1].replace(/^\(|\)$/g, ''); main = main.slice(0, m.index).trim(); }
+  // サブタイトルの後ろに「3rd season」「第2クール」が付く作品は、そこからも拾う
+  else sub = (SEASON.exec(String(title))?.[1] ?? '').replace(/^\(|\)$/g, '');
   return { main, sub };
 }
 
