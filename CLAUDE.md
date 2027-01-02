@@ -44,7 +44,8 @@ npm run posts -- --start YYYY-MM-DD --days 1 --message today.md        # X 投�
 ## 構成
 
 - `index.html`：トップ兼 SPA。声優ページ（/va/0001/）のテンプレートでもある。
-  - トップ（`#s1`）だけステッカー風のデザイン（2027-01〜）。声優の詳細（`#s2`）には効かせない。見出しや特集の文言を変えたら、`scripts/generate-pages.mjs` の `TOP_HEADING_TEXT` に文字を足す（見出しの書体は使う文字だけ読み込むため）。
+  - デザインは全ページ共通のステッカー風（2027-01〜。黄色の背景、太い黒枠、ずれた影）。トップ（`#s1`）と声優の詳細（`#s2`）は index.html、ほかのページは `assets/pop.css`（`scripts/articles.mjs` の `popHead` が読み込む）。X 用画像は `scripts/og_style.py`（書体は `scripts/fonts/`）。色を変えるときは3か所を揃える。
+  - トップの見出しや特集の文言を変えたら、`scripts/generate-pages.mjs` の `TOP_HEADING_TEXT` に文字を足す（見出しの書体は使う文字だけ読み込むため）。ほかのページの見出しは自動で拾う。
   - `PARTNER_SERVICES` が提携サービス、`PARTNER_OFFERS` が無料体験の文言。
 - `scripts/generate-pages.mjs`：静的ページの生成。トップの「〇年〇アニメ」の表記も data.json のシーズンに合わせて書き換える。
 - `scripts/articles.mjs`：作品ページ、ランキング、/vod/ 比較表（`VOD_PLANS`）、/next/、シーズンのまとめ（/season/<シーズン>/、放送中も終了後も同じ URL）。

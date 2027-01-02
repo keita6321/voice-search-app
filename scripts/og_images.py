@@ -16,14 +16,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from og_style import BLUE, INK, PINK, WHITE, YELLOW, Type, box, clip, sticker  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "og" / "va"
 W, H = 1200, 630
-NAVY = (29, 42, 68)
-PURPLE = (98, 81, 127)
-YELLOW = (245, 197, 66)
-WHITE = (255, 255, 255)
-SUB = (200, 205, 220)
 SEASON_JA = {"winter": "冬", "spring": "春", "summer": "夏", "autumn": "秋"}
 FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc",
@@ -49,15 +47,6 @@ def season_label(season: str) -> str:
 
 def page_id(actor_id: str) -> str:
     return actor_id[2:] if actor_id.startswith("va") else actor_id
-
-
-def fit(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, width: int) -> str:
-    """幅に収まらないときは末尾を「…」にする。"""
-    if draw.textlength(text, font=font) <= width:
-        return text
-    while text and draw.textlength(text + "…", font=font) > width:
-        text = text[:-1]
-    return text + "…"
 
 
 def jp_font(path: str, size: int) -> ImageFont.FreeTypeFont:
@@ -88,32 +77,30 @@ def roles_by_work(actor: dict, works: dict, need_vod: bool) -> list[tuple[str, s
     return [(title, "／".join(chars)) for title, chars in seen.items()]
 
 
-def render(name: str, kicker: str, count_label: str, items: list[tuple[str, str]], rest: int, fonts: dict) -> Image.Image:
-    image = Image.new("RGB", (W, H), NAVY)
+def render(name: str, kicker: str, count_label: str, items: list[tuple[str, str]], rest: int, t: Type) -> Image.Image:
+    image = Image.new("RGB", (W, H), YELLOW)
     draw = ImageDraw.Draw(image)
-    # 左の色帯
-    draw.rectangle([0, 0, 14, H], fill=YELLOW)
-    # サイト名
-    draw.text((64, 44), "ANIME CAST NOW", font=fonts["brand"], fill=WHITE)
-    tw = draw.textlength("ANIME CAST NOW", font=fonts["brand"])
-    draw.rounded_rectangle([64 + tw + 16, 46, 64 + tw + 16 + draw.textlength(kicker, font=fonts["kicker"]) + 28, 86], radius=20, fill=PURPLE)
-    draw.text((64 + tw + 30, 50), kicker, font=fonts["kicker"], fill=WHITE)
+    # サイト名とシーズン
+    right = sticker(image, 56, 36, "ANIME CAST NOW", t.get("head", 30, "A"), WHITE, 1.2)
+    sticker(image, right + 26, 38, kicker, t.get("body", 28, kicker), BLUE, -1.5)
     # 名前
-    draw.text((64, 104), fit(draw, name, fonts["name"], W - 128), font=fonts["name"], fill=WHITE)
+    sticker(image, 56, 122, name, t.shrink("head", name, 84, 44, W - 180), PINK, 1, pad=(30, 8), radius=22, border=6, shadow=8)
     # 出演作品数
-    draw.text((64, 222), count_label, font=fonts["count"], fill=YELLOW)
-    # 出演作（最大4件）
-    y = 300
+    draw.text((60, 302), count_label, font=t.get("head", 44, count_label), fill=INK, anchor="lm")
+    # 出演作（最大3件）
+    y = 340
     for title, chars in items:
         line = f"{title}（{chars}）" if chars else title
-        draw.rounded_rectangle([64, y, W - 64, y + 56], radius=14, fill=(41, 56, 88))
-        draw.text((88, y + 9), fit(draw, line, fonts["item"], W - 176), font=fonts["item"], fill=WHITE)
-        y += 66
+        font = t.get("body", 30, line)
+        box(image, [56, y, W - 64, y + 56], WHITE, radius=14, border=4, shadow=5)
+        draw.text((80, y + 28), clip(line, font, W - 176), font=font, fill=INK, anchor="lm")
+        y += 70
     if rest > 0:
-        draw.text((64, H - 56), f"ほか{rest}作品", font=fonts["foot"], fill=YELLOW)
+        text = f"ほか{rest}作品"
+        draw.text((60, H - 42), text, font=t.get("body", 28, text), fill=INK, anchor="lm")
     # 下の案内
     foot = "出演作と配信先は animecastnow.com"
-    draw.text((W - 64 - draw.textlength(foot, font=fonts["foot"]), H - 56), foot, font=fonts["foot"], fill=SUB)
+    draw.text((W - 60, H - 42), foot, font=t.get("body", 26, foot), fill=INK, anchor="rm")
     return image
 
 
@@ -122,14 +109,7 @@ def main() -> int:
     if not font_path:
         print("日本語フォントが見つからないため、声優ごとの X 用画像は作りませんでした。", file=sys.stderr)
         return 0
-    fonts = {
-        "brand": jp_font(font_path, 34),
-        "kicker": jp_font(font_path, 24),
-        "name": jp_font(font_path, 92),
-        "count": jp_font(font_path, 48),
-        "item": jp_font(font_path, 30),
-        "foot": jp_font(font_path, 26),
-    }
+    fonts = Type(lambda size: jp_font(font_path, size))
     current = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     next_path = ROOT / "data-next.json"
     upcoming = json.loads(next_path.read_text(encoding="utf-8")) if next_path.exists() else None

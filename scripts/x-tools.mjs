@@ -97,30 +97,30 @@ export function xToolsPage(ctx) {
 <title>X 運用ツール｜ANIME CAST NOW</title>
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <style>
-:root{--navy:#1d2a44;--ac:#62517f;--bg:#f6f3ec;--ln:#e3ddd0;--sub:#6b6860}
+:root{--navy:#141414;--ac:#141414;--bg:#ffd93b;--ln:#141414;--sub:#4d4630}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--navy);font-family:system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;line-height:1.6}
 main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
 h1{font-size:20px;margin:8px 0 2px}h2{font-size:17px;margin:28px 0 6px;padding-top:14px;border-top:2px solid var(--ln)}h3{font-size:15px;margin:18px 0 6px}
 .sub{color:var(--sub);font-size:13px;margin:0 0 8px}
 .box{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0}
-input[type=search],input[type=url],input[type=text],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #cfc8b8;border-radius:10px;padding:10px 12px;background:#fff;color:inherit}
+input[type=search],input[type=url],input[type=text],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #141414;border-radius:10px;padding:10px 12px;background:#fff;color:inherit}
 textarea{min-height:170px;resize:vertical;line-height:1.55}
 label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}
-button.ghost,.btn.ghost{background:#efeaf6;color:#4b3d6b}
+button.ghost,.btn.ghost{background:#ff8fc0;color:#141414}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #d8d0e4;background:#f5f2fa;color:#4b3d6b;font-weight:700;font-size:13px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #141414;background:#fff;color:#141414;font-weight:700;font-size:13px}
 .chip small{margin-left:4px;font-weight:600;color:var(--sub)}
-.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.chip.on small{color:#e9e4f3}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.chip.on small{color:#fff}
 .count{font-size:12px;color:var(--sub)}.count.over{color:#b3261e;font-weight:800}
 .picked{font-weight:800;font-size:16px}
 .hint{font-size:12px;color:var(--sub);margin:4px 0 0}
 canvas{width:100%;height:auto;border-radius:10px;display:block;margin-top:10px;background:var(--navy)}
 .empty{color:var(--sub);font-size:14px}
 ol.steps{padding-left:20px;font-size:14px;margin:6px 0}
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:2px;overflow-x:auto;background:rgba(246,243,236,.97);border-top:1px solid var(--ln);box-shadow:0 -2px 10px rgba(29,42,68,.08);padding-left:8px;padding-right:8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:2px;overflow-x:auto;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -2px 10px rgba(29,42,68,.08);padding-left:8px;padding-right:8px;scrollbar-width:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;min-height:46px;padding:0 10px;border-radius:0;background:none;color:var(--sub);font-size:13px;font-weight:700;border-top:3px solid transparent}
 .tabs button.on{color:var(--navy);border-top-color:var(--ac)}
@@ -572,24 +572,32 @@ function fit(ctx, text, max) {
 function drawCard(canvas, { kicker, title, rows, foot }) {
   const W = 1200, H = 675; canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1d2a44'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#f5c84b'; ctx.fillRect(0, 0, 14, H);
+  const INK = '#141414';
+  // 黒枠と、ずれた影のついた箱（サイトのステッカー風デザインと揃える）
+  const box = (x, y, w, h, r, fill, line, shadow) => {
+    const path = (dx) => { ctx.beginPath(); ctx.roundRect(x + dx, y + dx, w, h, r); };
+    if (shadow) { ctx.fillStyle = INK; path(shadow); ctx.fill(); }
+    ctx.fillStyle = fill; path(0); ctx.fill(); ctx.lineWidth = line; ctx.strokeStyle = INK; ctx.stroke();
+  };
+  ctx.fillStyle = '#ffd93b'; ctx.fillRect(0, 0, W, H);
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#f5c84b'; ctx.font = '800 26px ' + FONT; ctx.fillText(kicker, 64, 72);
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 46px ' + FONT; ctx.fillText(fit(ctx, title, W - 128), 64, 132);
-  const top = 178, rowH = Math.min(46, Math.floor((H - top - 70) / Math.max(rows.length, 1)));
+  ctx.font = '800 26px ' + FONT; const kw = ctx.measureText(kicker).width;
+  box(48, 34, kw + 36, 46, 12, '#ff8fc0', 4, 5); ctx.fillStyle = INK; ctx.fillText(kicker, 66, 66);
+  ctx.font = '900 46px ' + FONT; ctx.fillText(fit(ctx, title, W - 104), 48, 140);
+  const top = 168, rowH = Math.min(46, Math.floor((H - top - 82) / Math.max(rows.length, 1)));
+  box(48, top, W - 104, rowH * Math.max(rows.length, 1) + 12, 20, '#ffffff', 5, 7);
   rows.forEach((r, i) => {
-    const y = top + i * rowH + rowH * 0.72;
-    if (i % 2 === 0) { ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(56, top + i * rowH, W - 112, rowH); }
-    ctx.fillStyle = '#f5c84b'; ctx.font = '900 ' + Math.round(rowH * 0.56) + 'px ' + FONT;
+    const y = top + 6 + i * rowH + rowH * 0.7;
+    if (i) { ctx.fillStyle = INK; ctx.fillRect(50, top + 6 + i * rowH - 1, W - 108, 2); }
+    ctx.fillStyle = INK; ctx.font = '900 ' + Math.round(rowH * 0.56) + 'px ' + FONT;
     ctx.fillText(r.lead, 72, y);
-    ctx.fillStyle = '#ffffff'; ctx.font = '800 ' + Math.round(rowH * 0.56) + 'px ' + FONT;
+    ctx.font = '800 ' + Math.round(rowH * 0.56) + 'px ' + FONT;
     const rightW = r.right ? ctx.measureText(r.right).width : 0;
-    ctx.fillText(fit(ctx, r.main, W - 72 - 150 - rightW - 90), 72 + 150, y);
-    if (r.right) { ctx.fillStyle = '#c9c1dc'; ctx.textAlign = 'right'; ctx.fillText(r.right, W - 76, y); ctx.textAlign = 'left'; }
+    ctx.fillText(fit(ctx, r.main, W - 72 - 150 - rightW - 100), 72 + 150, y);
+    if (r.right) { ctx.textAlign = 'right'; ctx.fillText(r.right, W - 80, y); ctx.textAlign = 'left'; }
   });
-  ctx.fillStyle = '#c9c1dc'; ctx.font = '700 22px ' + FONT; ctx.fillText(foot, 64, H - 34);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = '800 24px ' + FONT; ctx.fillText('ANIME CAST NOW', W - 64, H - 34); ctx.textAlign = 'left';
+  ctx.fillStyle = INK; ctx.font = '700 22px ' + FONT; ctx.fillText(foot, 50, H - 28);
+  ctx.textAlign = 'right'; ctx.font = '900 24px ' + FONT; ctx.fillText('ANIME CAST NOW', W - 56, H - 28); ctx.textAlign = 'left';
 }
 // 本文から「案内の1行＋URL」を抜き出して、リプ欄に貼る文に分ける（URLは本文に入れない）
 function splitUrl(text) {
