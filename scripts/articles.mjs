@@ -1115,7 +1115,7 @@ export function top5Page(ctx, top5) {
 <div class="t5-go">${vod ? `<a href="${esc(partnerLinks[provider])}" target="_blank" rel="sponsored noopener" data-ga-event="vod_click" data-ga-provider="${esc(provider)}" data-ga-work-id="${esc(x.id)}" data-ga-work-title="${esc(x.title)}" data-ga-page-type="top5" data-ga-position="${i + 1}">${esc(label(provider))}で見る${late}</a>` : ''}${x.work.start_date ? `<span>${short(x.work.start_date)}</span>` : ''}</div></li>`;
   };
   const title = `勝手に${top5.label}期待度TOP5（${ctx.seasonLabel}）`;
-  const description = `運営者ゆすらが選んだ、${ctx.seasonLabel}の期待度TOP5。1位は「${ranking[0].name}」。まずは1話を見てみたい${ranking.length + others.length}作品を、ひとことと声優つきで紹介します。`;
+  const description = `運営者ゆすらが選んだ、${ctx.seasonLabel}の期待度TOP5。まずは1話を見てみたい${ranking.length + others.length}作品を、ひとことと声優つきで紹介します。`;
   const hero = `<h1>勝手に${esc(top5.label)}期待度<b>TOP5</b></h1>
 <p>運営者ゆすらの個人的な順位です。推しの声優から、ほかの出演作も探せます。</p>`;
   const body = `${TOP5_STYLE}<ol class="t5-list">

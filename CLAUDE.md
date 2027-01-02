@@ -49,7 +49,7 @@ npm run posts -- --start YYYY-MM-DD --days 1 --message today.md        # X 投�
 - `scripts/articles.mjs`：作品ページ、ランキング、/vod/ 比較表（`VOD_PLANS`）、/next/、シーズンのまとめ（/season/<シーズン>/、放送中も終了後も同じ URL）。
 - `scripts/x-tools.mjs`：X 運用ツール（/tools/x/、noindex・計測なし）。引用ポストの文面と、週のデータポストの文面・画像（canvas）を作る。
 - `scripts/og_images.py`：声優ごとの X 用画像（名前・今期の出演作品数・出演作）。声優ページの og:image / twitter:image に使う。自動更新でも作り直す。
-- `scripts/og_features.py`：特集ページ（/top5/・/ranking/・/costar/・/sequel/・/season/）の X 用画像を og/feature/ に作る。文字と色だけで、中身はページと同じデータから取る。自動更新でも作り直す（`build:pages` より先に動かす）。/vod/・/next/・/next/ranking/（2027-01-02 オーナー判断）と作品ページは共通の画像。
+- `scripts/og_features.py`：特集ページ（/top5/・/ranking/・/costar/・/sequel/・/season/）の X 用画像を og/feature/ に作る。文字と色だけで、中身はページと同じデータから取る。自動更新でも作り直す（`build:pages` より先に動かす）。TOP5 の画像は1〜3位を隠す。/vod/・/next/・/next/ranking/（2027-01-02 オーナー判断）と作品ページは共通の画像。
 - `scripts/build-public.sh`：Cloudflare に出すファイルを dist/ にコピーする。新しいディレクトリやファイルを公開するときはここに追加する。
 - データ
   - `data.json`：今期。
