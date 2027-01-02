@@ -19,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from og_images import H, NAVY, PURPLE, ROOT, W, WHITE, YELLOW, find_font, fit, jp_font, season_label  # noqa: E402
 
 OUT = ROOT / "og" / "feature"
-PROVIDER_LABEL = {"Amazon Prime Video": "Prime Video"}
 
 
 def load(name: str) -> dict | None:
@@ -112,17 +111,7 @@ def build(font: str) -> dict[str, Image.Image]:
     if seq:
         seq.sort(key=lambda x: len(x[1]["series"]))
         out["sequel"] = card(font, (46, 107, 79), WHITE, YELLOW, f"{len(seq)}作品を予習", ["続編の前に", "見ておきたい", "アニメ"], [("", e["series"], e["label"] if len(e["label"]) <= 4 else "") for _, e in seq[:5]])
-    # 配信サービス
-    count: Counter = Counter()
-    for w in data["works"].values():
-        count.update({v["provider"] for v in w.get("vod_links") or []})
-    out["vod"] = card(font, (43, 69, 102), WHITE, YELLOW, label, ["配信サービス", "別の作品数"], [("", PROVIDER_LABEL.get(p, p), f"{n}作品") for p, n in count.most_common(5)])
     out["season"] = card(font, NAVY, WHITE, YELLOW, f"全{len(data['works'])}作品", [label, "放送日と", "声優一覧"], dated(data))
-    if nxt:
-        nl = season_label(nxt["season"])
-        out["next"] = card(font, (31, 90, 82), WHITE, YELLOW, f"全{len(nxt['works'])}作品", [nl, "放送日と", "キャスト"], dated(nxt))
-        if nxt["voice_actors"]:
-            out["next-ranking"] = card(font, YELLOW, NAVY, (91, 63, 0), nl, ["声優の", "出演予定", "ランキング"], ranking_rows(nxt))
     return out
 
 
@@ -140,6 +129,10 @@ def main() -> int:
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     images = build(font)
+    # 作らなくなった画像は消す（ページは共通の画像に戻る）
+    for old in OUT.glob("*.jpg"):
+        if old.stem not in images:
+            old.unlink()
     for name, image in images.items():
         out, tmp = OUT / f"{name}.jpg", OUT / f".{name}.tmp.jpg"
         image.save(tmp, "JPEG", quality=84, optimize=True, progressive=True)
