@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd93b">
+<meta name="theme-color" content="#ffe98a">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -47,9 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .upd-sub{margin-left:8px;white-space:nowrap}.upd-h1{margin:6px 0 2px}.upd-search{margin:-4px 4px 6px;text-align:right}
 .newsbar{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:7px 8px 7px 10px;border-radius:12px;background:#fff;border:1px solid #e8e2f0;font-size:11px;min-width:0}
 .news-label{flex:none;padding:1px 5px;border-radius:4px;background:#ece6f5;color:var(--ac);font-size:9.5px}
-.news-track{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 14px),transparent)}
-.news-run{display:inline-flex;gap:40px;padding-left:4px}.news-run.on{animation:news-tick var(--dur,14s) linear infinite}.news-track:hover .news-run,.news-track:active .news-run{animation-play-state:paused}
-@keyframes news-tick{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 20px))}}
+.news-track{flex:1;min-width:0}
 .news-item{color:#1d2a44;font-weight:600;text-decoration:none}.news-item time{margin-right:6px;color:var(--sub)}
 .follow-x{display:flex;align-items:center;gap:12px;margin:22px 0 8px;padding:14px 16px;border-radius:14px;background:#111;color:#fff}.follow-x p{flex:1;margin:0;min-width:0;line-height:1.4}.follow-x b{display:block;font-size:14px}.follow-x span{font-size:11px;opacity:.7}.follow-x a{flex:none;padding:8px 14px;border-radius:999px;background:#fff;color:#111;font-size:13px;font-weight:900;text-decoration:none}
 .best-abema{margin:4px 0 0;font-size:12px;color:var(--sub);line-height:1.6}.best-abema a{color:var(--ac);font-weight:700}.best-abema img{display:inline;width:1px;height:1px}.pr-tag{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid #d6cde6;border-radius:4px;font-size:10px;color:var(--sub);vertical-align:1px}
@@ -57,7 +55,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .x-follow{flex:none;padding:7px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 0 0 3px rgba(17,17,17,.12);animation:x-pulse 2.2s ease-in-out 1.5s 4}
 @keyframes x-pulse{50%{box-shadow:0 0 0 7px rgba(17,17,17,.05)}}
 @media(prefers-reduced-motion:reduce){.x-follow{animation:none}}
-@media(prefers-reduced-motion:reduce){.news-track{overflow-x:auto}.news-run.on{animation:none}}
 .hero-sub{margin:0;font-size:12px;color:var(--sub);font-weight:700}.hero-sub b{display:inline-block;margin-right:6px;padding:1px 9px;border-radius:999px;background:#ece6f5;color:var(--ac);font-size:12px}
 .season-switch{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 4px;padding:3px;border:1.5px solid #1d2a44;border-radius:13px;background:#fff;box-shadow:0 3px 10px rgba(29,42,68,.12)}
 .season-switch[hidden]{display:none}
@@ -66,7 +63,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .season-switch button[aria-selected="true"]{background:#1d2a44;color:#fff}
 .season-switch button[aria-selected="true"] small{opacity:.85}
 .season-switch{position:relative}.season-switch button{position:relative}
-.season-switch .sw-badge{position:absolute;top:-12px;right:6px;padding:1px 7px;border-radius:999px;background:#F5C542;color:#1d2a44;font-size:11px;font-weight:800;box-shadow:0 1px 4px rgba(29,42,68,.2)}
 .season-switch button:not([aria-selected="true"]):active{background:#f1eef7}
 .hero-chips{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:10px -16px 2px 2px;padding-right:16px;overflow-x:auto;scrollbar-width:none}.hero-chips::-webkit-scrollbar{display:none}.hero-chips>*{flex:none}.hero-chips>span{font-size:11px;color:var(--sub);font-weight:700;margin-right:2px}
 .hero-chips button{padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #ddd5ea;color:#1d2a44;font-size:12px;font-weight:700;cursor:pointer}.hero-chips em{font-style:normal;margin-left:4px;color:var(--ac);font-size:10px}
@@ -243,33 +239,33 @@ body.modal-open{overflow:hidden}
 @media(max-width:400px){.top{padding-top:calc(env(safe-area-inset-top) + 24px)}.tagline{margin-bottom:22px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---- ステッカー風（2027-01〜）。トップ（#s1）と声優の詳細（#s2）。ほかのページは assets/pop.css ---- */
-:root{--pop-y:#ffd93b;--pop-ink:#141414;--pop-pink:#ff8fc0;--pop-blue:#7fd0ff;--pop-mint:#86e5ad;--pop-round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Zen Kaku Gothic New",sans-serif;--pop-head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
-body{background:var(--pop-y);overflow-x:clip}
-#s1{--bg:var(--pop-y);--tx:var(--pop-ink);--sub:#4d4630;--ac:var(--pop-ink);--ln:var(--pop-ink);color:var(--pop-ink);font-family:var(--pop-round)}
+:root{--pop-bg:#ffe98a;--pop-y:#ffd93b;--pop-ink:#141414;--pop-pink:#ff8fc0;--pop-blue:#7fd0ff;--pop-mint:#86e5ad;--pop-round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Zen Kaku Gothic New",sans-serif;--pop-head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
+body{background:var(--pop-bg);overflow-x:clip}
+#s1{--bg:var(--pop-bg);--tx:var(--pop-ink);--sub:#4d4630;--ac:var(--pop-ink);--ln:var(--pop-ink);color:var(--pop-ink);font-family:var(--pop-round)}
 #s1 :focus-visible{outline:3px solid #1746d1;outline-offset:3px}
 #s1 .top{padding-bottom:12px}
-#s1 .brand{width:fit-content;max-width:100%;margin:0 auto;padding:9px 14px;border:3px solid var(--pop-ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--pop-ink);transform:rotate(-1.5deg)}
-#s1 .brand img{width:min(66vw,264px)}
+#s1 .top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#s1 .brand{width:fit-content;max-width:100%;padding:8px 11px;border:3px solid var(--pop-ink);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--pop-ink);transform:rotate(-1.5deg)}
+#s1 .brand img{width:min(44vw,264px)}
 #s1 h1.hero-h{margin:26px 0 14px;color:var(--pop-ink);font:400 clamp(28px,9.3vw,54px)/1.28 var(--pop-head);letter-spacing:0}
 #s1 .hero-h em{display:inline-block;margin:0 4px 8px 0;padding:0 .28em .04em;border:3px solid var(--pop-ink);border-radius:14px;background:var(--pop-pink);color:var(--pop-ink);box-shadow:4px 4px 0 var(--pop-ink);transform:rotate(-2deg)}
 #s1 .hero-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--pop-ink);font-size:13px}
 #s1 .hero-sub b{margin:0;padding:1px 10px;border:2px solid var(--pop-ink);background:#fff;transform:rotate(-1.5deg)}
 #s1 .hero-sub #sub{color:var(--pop-ink)}
 #s1 .upd-sub{margin:0}#s1 .upd-date{font-size:12px}#s1 .upd-date::before{background:var(--pop-ink)}
-#s1 .sbar{margin:0 -24px;padding:8px 24px 14px;background:linear-gradient(var(--pop-y) 82%,transparent)}
+#s1 .sbar{margin:0 -24px;padding:8px 24px 14px;background:linear-gradient(var(--pop-bg) 82%,transparent)}
 #s1 .sbox{min-height:58px;border:3px solid var(--pop-ink)!important;border-radius:16px;box-shadow:5px 5px 0 var(--pop-ink)!important}
 #s1 .sbox:focus-within{outline:3px solid #1746d1;outline-offset:2px}#s1 #q:focus-visible{outline:none}
 #s1 #q{font-size:16px;font-weight:500}#s1 #q::placeholder{color:#6b6656}
 #s1 #clr{background:var(--pop-y);color:var(--pop-ink);border:2px solid var(--pop-ink);width:36px;height:36px}
 #s1 .newsbar{margin:0;padding:8px;border:3px solid var(--pop-ink);border-radius:14px;box-shadow:3px 3px 0 var(--pop-ink);font-size:13px}
 #s1 .news-label{padding:2px 6px;border:2px solid var(--pop-ink);border-radius:7px;background:var(--pop-mint);font-size:11px;transform:rotate(-3deg)}
-#s1 .news-item{color:var(--pop-ink);font-weight:800}
-#s1 .x-follow{padding:9px 12px;border-radius:10px;background:var(--pop-ink);box-shadow:none;animation:none}
+#s1 .news-item{display:flex;align-items:center;min-height:36px;color:var(--pop-ink);font-weight:800;line-height:1.45;text-wrap:pretty}#s1 .news-item time{display:none}#s1 a.news-item::after{content:"→";margin-left:auto;padding-left:8px}
+#s1 .x-follow{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:3px solid var(--pop-ink);border-radius:12px;background:var(--pop-pink);color:var(--pop-ink);font-size:clamp(11.5px,3.4vw,14px);font-weight:800;white-space:nowrap;box-shadow:4px 4px 0 var(--pop-ink);animation:none;transform:rotate(1.5deg)}
 #s1 .season-switch{gap:8px;margin:20px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 #s1 .season-switch button{min-height:56px;border:3px solid var(--pop-ink);border-radius:14px;background:#fff;color:var(--pop-ink);font-size:15px;font-weight:800;box-shadow:4px 4px 0 var(--pop-ink)}
 #s1 .season-switch button small{font-size:clamp(10px,2.9vw,11.5px);white-space:nowrap;opacity:1}
 #s1 .season-switch button[aria-selected="true"]{background:var(--pop-ink);color:#fff;box-shadow:none;transform:translate(2px,2px)}
-#s1 .season-switch .sw-badge{top:-15px;right:-4px;padding:1px 8px;border:2px solid var(--pop-ink);background:var(--pop-pink);color:var(--pop-ink);box-shadow:none;transform:rotate(4deg)}
 #s1 .hero-chips{gap:10px;margin:12px -24px 0;padding:8px 24px 12px}
 #s1 .hero-chips>span{font-size:12px;font-weight:800;color:var(--pop-ink);margin:0}
 #s1 .hero-chips button{min-height:44px;padding:6px 13px;border:2.5px solid var(--pop-ink);border-radius:12px;color:var(--pop-ink);font-size:14px;font-weight:800;box-shadow:3px 3px 0 var(--pop-ink);transform:rotate(-1.6deg)}
@@ -286,17 +282,18 @@ body{background:var(--pop-y);overflow-x:clip}
 #s1 .sp-deco{right:4px;top:5px;width:28px;height:28px;opacity:1}#s1 .sp small{padding-right:22px}
 #s1 .more-sp{margin:18px 0 0;border:3px dashed var(--pop-ink);border-radius:14px;background:none}#s1 .more-sp summary{padding:11px 12px;font-size:14px}#s1 .more-sp a{display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:800}
 #s1 .feature-h{align-items:center;margin:26px 0 6px;color:var(--pop-ink);font:400 clamp(19px,5.6vw,26px)/1.3 var(--pop-head)}
-#s1 .feature-h a{font:800 13px/1.4 var(--pop-round);padding:10px 0}
+#s1 .feature-h a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2.5px solid var(--pop-ink);border-radius:12px;background:#fff;color:var(--pop-ink);font:800 14px/1.4 var(--pop-round);text-decoration:none;box-shadow:3px 3px 0 var(--pop-ink)}
 #s1 .feature-car{gap:18px;margin:0 -24px;padding:10px 24px 18px;scroll-padding-left:24px}
 #s1 .feature-card{border:3px solid var(--pop-ink);border-radius:18px;box-shadow:5px 5px 0 var(--pop-ink);color:var(--pop-ink);transform:rotate(-1deg)}
 #s1 .feature-card:nth-child(even){transform:rotate(1deg)}
 #s1 .plate{aspect-ratio:auto;min-height:158px;gap:12px;border-bottom:3px solid var(--pop-ink)}#s1 .plate{color:var(--pop-ink)}#s1 .plate-ic{width:104px;height:104px;right:-4px;bottom:34px;opacity:.13}
-#s1 :is(.plate-gen,.plate-chip){border:2px solid var(--pop-ink);border-radius:8px;background:#fff;color:var(--pop-ink);font-weight:800}#s1 .plate-chip{background:var(--pop-y)}
+#s1 .plate-gen{padding:0;border:0;background:none;color:var(--pop-ink);font-size:12px;font-weight:800}#s1 .plate-chip{border:2px solid var(--pop-ink);border-radius:8px;background:var(--pop-y);color:var(--pop-ink);font-weight:800}#s1 .plate-gen+.plate-chip{margin-left:8px}
 #s1 .plate-title{font-weight:800}
 #s1 .plate-cast span{border:2px solid var(--pop-ink);border-radius:9px;background:#fff;color:var(--pop-ink);font-weight:800}#s1 .plate-cast em{opacity:1;color:#4d4630}
-#s1 .feature-body{padding:11px 12px 13px}#s1 .feature-card strong{font-size:15px;font-weight:800;color:var(--pop-ink)}
-#s1 .feature-owner,#s1 .feature-chip{margin:8px 6px 0 0;padding:2px 8px;border:2px solid var(--pop-ink);border-radius:8px;color:var(--pop-ink);font-size:11px}
-#s1 .feature-owner{background:var(--pop-mint)}#s1 .feature-chip{background:var(--pop-y)}
+#s1 .feature-body{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 12px}
+#s1 .feature-owner,#s1 .feature-chip{margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--pop-ink);font-size:13px;font-weight:800;white-space:nowrap}
+@media(max-width:360px){#s1 .feature-body{flex-wrap:wrap;gap:4px 8px}}
+#s1 .feature-owner{padding:2px 8px;border:2px solid var(--pop-ink);border-radius:8px;background:var(--pop-mint);font-size:11px}
 #s1 .feature-nav{border:3px solid var(--pop-ink);background:#fff;color:var(--pop-ink);box-shadow:3px 3px 0 var(--pop-ink)}
 #s1 .list-open{min-height:58px;margin:20px 0 10px;border:3px solid var(--pop-ink);border-radius:16px;background:#fff;color:var(--pop-ink);font-size:clamp(14px,4.1vw,16px);white-space:nowrap;box-shadow:5px 5px 0 var(--pop-ink)}#s1 .list-open small{font-size:12px}
 #s1 .cnt{font-weight:800}
@@ -306,7 +303,7 @@ body{background:var(--pop-y);overflow-x:clip}
 #s1 .row{border:2.5px solid var(--pop-ink);border-radius:14px;box-shadow:3px 3px 0 var(--pop-ink)}#s1 .nm b{font-size:16px;font-weight:800}#s1 .row .ch{opacity:1;border-color:var(--pop-ink)}#s1 .role-count{font-weight:800}
 #s1 .empty b{font-weight:800}
 /* 声優の詳細 */
-#s2{--bg:var(--pop-y);--tx:var(--pop-ink);--ac:var(--pop-ink);--sub:#4d4630;--ln:var(--pop-ink);color:var(--pop-ink);font-family:var(--pop-round);background:rgba(20,20,20,.62)}
+#s2{--bg:var(--pop-bg);--tx:var(--pop-ink);--ac:var(--pop-ink);--sub:#4d4630;--ln:var(--pop-ink);color:var(--pop-ink);font-family:var(--pop-round);background:rgba(20,20,20,.62)}
 #s2 :focus-visible{outline:3px solid #1746d1;outline-offset:2px}#s2 .dialog:focus-visible,#s2:focus-visible{outline:none}
 #s2 .dialog{border:3px solid var(--pop-ink);box-shadow:8px 8px 0 var(--pop-ink)}
 #s2 .detail-head{border-bottom:3px solid var(--pop-ink);background:#fff}
@@ -329,11 +326,11 @@ body{background:var(--pop-y);overflow-x:clip}
 #s2 .past-list li{border-top:1.5px solid var(--pop-ink)}#s2 .past-role{color:#4d4630}
 #s2 .cta-bar{border-top:3px solid var(--pop-ink);background:#fff;box-shadow:none}#s2 .cta-bar-btn{border:2.5px solid var(--pop-ink);border-radius:11px;background:var(--pop-pink);color:var(--pop-ink)}
 @media(max-width:540px){#s2 .dialog{border:0;box-shadow:none}#s2 .modal-scroll{padding-right:16px}}
-.pr{color:#4d4630;font-family:var(--pop-round);font-size:12px;line-height:1.8}
+.pr{color:#4d4630;font-family:var(--pop-round);font-size:12px;line-height:1.8}.pr a{display:flex;align-items:center;justify-content:center;min-height:46px;margin:10px 4px 0 0;padding:0 12px;border:2.5px solid var(--pop-ink);border-radius:12px;background:#fff;color:var(--pop-ink);font-size:13.5px;font-weight:800;text-decoration:none}
 /* 押すと、影のぶんだけ沈む */
 #s1 :is(.hero-chips button,.sp,.feature-card,.list-open,.row,.filter-toggle,.season-switch button){transition:transform .1s,box-shadow .1s}
 #s1 :is(.hero-chips button,.sp,.feature-card,.list-open,.row,.filter-toggle,.season-switch button):active{transform:translate(3px,3px);box-shadow:0 0 0 var(--pop-ink)}
-@media(max-width:540px){#s1 .sbar{margin-inline:-16px;padding-inline:16px}#s1 .x-follow{padding:9px;font-size:11.5px}#s1 .hero-chips{margin-inline:-16px;padding-inline:16px}#s1 .feature-car{margin-inline:-16px;padding-inline:16px;scroll-padding-left:16px}}
+@media(max-width:540px){#s1 .sbar{margin-inline:-16px;padding-inline:16px}#s1 .hero-chips{margin-inline:-16px;padding-inline:16px}#s1 .feature-car{margin-inline:-16px;padding-inline:16px;scroll-padding-left:16px}}
 @media(min-width:761px){#s1 .specials{grid-template-columns:repeat(4,1fr)}#s1 .sp b{font-size:16px}}
 </style>
 </head>
@@ -359,13 +356,13 @@ body{background:var(--pop-y);overflow-x:clip}
 </main>
 <div class="wrap">
  <section id="s1">
-  <div class="top"><div class="brand"><img src="/assets/logo.svg" alt="ANIME CAST NOW" width="780" height="100"></div><h1 class="hero-h"><em>推しの声優</em>、<br>今期なにに出てる？</h1><!--h1date--><!--/h1date--><p class="hero-sub"><b id="sub">2027年 冬アニメ</b><span id="hero-count"></span><!--updates--><span class="upd-date upd-sub">12/30更新・毎週月曜</span><!--/updates--></p></div>
+  <div class="top"><div class="top-bar"><div class="brand"><img src="/assets/logo.svg" alt="ANIME CAST NOW" width="780" height="100"></div><a class="x-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="home" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></div><h1 class="hero-h"><em>推しの声優</em>、<br>今期なにに出てる？</h1><!--h1date--><!--/h1date--><p class="hero-sub"><b id="sub">2027年 冬アニメ</b><span id="hero-count"></span><!--updates--><span class="upd-date upd-sub">12/30更新・毎週月曜</span><!--/updates--></p></div>
   <div class="sbar"><label class="sbox">
    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
    <input id="q" type="search" placeholder="今期の声優を名前・ひらがなで検索" autocomplete="off" enterkeyhint="search" aria-label="声優を検索">
    <button id="clr" type="button" hidden aria-label="入力を消す">✕</button></label></div>
-  <!--news--><div class="newsbar"><b class="news-label">お知らせ</b><div class="news-track"><div class="news-run"><a href="/top5/" data-ga-event="news_click" data-ga-page-type="home" class="news-item"><time datetime="2027-01-02">1/2</time>運営者の「勝手に冬アニメ期待度TOP5」を公開</a></div></div><a class="x-follow" href="https://x.com/animecastnow" target="_blank" rel="noopener" data-ga-event="x_follow_click" data-ga-page-type="home" aria-label="X（@animecastnow）をフォロー">＋ Xでフォロー</a></div><!--/news-->
-  <div class="season-switch" id="season-switch" role="tablist" aria-label="検索するシーズン" hidden><button type="button" role="tab" data-view="current" aria-selected="true"><span>今期の出演作</span><small id="sw-cur"></small></button><button type="button" role="tab" data-view="next" aria-selected="false"><span>来期の出演予定<b class="sw-badge" id="sw-badge" hidden></b></span><small id="sw-next"></small></button></div>
+  <!--news--><div class="newsbar"><b class="news-label">お知らせ</b><div class="news-track"><div class="news-run"><a href="/top5/" data-ga-event="news_click" data-ga-page-type="home" class="news-item"><time datetime="2027-01-02">1/2</time>運営者の「勝手に冬アニメ期待度TOP5」を公開</a></div></div></div><!--/news-->
+  <div class="season-switch" id="season-switch" role="tablist" aria-label="検索するシーズン" hidden><button type="button" role="tab" data-view="current" aria-selected="true"><span>今期の出演作</span><small id="sw-cur"></small></button><button type="button" role="tab" data-view="next" aria-selected="false"><span>来期の出演予定</span><small id="sw-next"></small></button></div>
   <div class="hero-chips" id="hero-chips" hidden></div>
   <section class="feature" id="feature" hidden aria-label="注目"></section>
   <button class="list-open" id="list-open" type="button" hidden>声優の一覧を見る<small id="list-open-n"></small></button>
@@ -374,7 +371,7 @@ body{background:var(--pop-y);overflow-x:clip}
   <div id="list"></div>
  </section>
  <section id="s2" hidden></section>
- <div class="pr">本ページのリンクにはアフィリエイトを含みます。配信状況は各サービスでご確認ください。<a href="/about/">このサイトと運営者（ゆすら）について</a>　<a href="/privacy/">プライバシーポリシー</a></div>
+ <div class="pr">本ページのリンクにはアフィリエイトを含みます。配信状況は各サービスでご確認ください。<a href="/about/">このサイトと運営者（ゆすら）について</a><a href="/privacy/">プライバシーポリシー</a></div>
 </div>
 <script>
 window.__acnAnalyticsQueue = window.__acnAnalyticsQueue || [];
@@ -557,15 +554,6 @@ function autoScroll(el,mode){
   }
   new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.6}).observe(el);
 }
-function startNewsTicker(){
-  const track=document.querySelector('.news-track'),run=track?.querySelector('.news-run');
-  if(!run||run.dataset.tick||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  if(run.scrollWidth<=track.clientWidth+2)return;
-  run.dataset.tick='1';
-  const copy=run.firstElementChild.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.tabIndex=-1;run.appendChild(copy);
-  run.style.setProperty('--dur',Math.max(7,run.scrollWidth/2/50)+'s');run.classList.add('on');
-}
-setTimeout(startNewsTicker,1200);
 function renderFeature(f){
   const el=$('#feature');if(!el)return;
   let h='';const tiles=[];
@@ -582,7 +570,7 @@ function renderFeature(f){
   if(tiles.length){h+=`<nav class="specials" aria-label="特集">`+tiles.map(([k,href,sm,b,sp,c],i)=>{const go=`<span>${esc(sp)}<i aria-hidden="true">→</i></span>`;const big=k==='next'?`<b>${b}</b>`:`<b>${esc(b)}</b>`;return `<a class="sp ${c}" href="${href}" data-ga-event="special_click" data-ga-target="${k}" data-ga-position="${i+1}" data-ga-page-type="home">${SP_DECO[k]||''}<small>${esc(sm)}</small>${k==='next'?`<span class="sp-row">${big}${go}</span>`:big+go}</a>`}).join('')+`</nav>`;
     h+=`<details class="more-sp"><summary>ほかの特集を見る</summary><div>${N?`<a href="/next/ranking/" data-ga-event="special_click" data-ga-target="next_ranking" data-ga-page-type="home">${esc(NEXT_LABEL)}の出演本数ランキング</a>`:''}<a href="/vod/" data-ga-event="special_click" data-ga-target="vod" data-ga-page-type="home">配信サービス別の作品数</a><a href="/work/" data-ga-event="special_click" data-ga-target="work" data-ga-page-type="home">作品一覧（配信はどこ？）</a></div></details>`;}
   if(f?.works?.length){
-    h+=`<div class="feature-h">今期の注目作品<a href="/work/">作品一覧 →</a></div><div class="feature-wrap"><button type="button" class="feature-nav prev" data-dir="-1" aria-label="前の作品">‹</button><button type="button" class="feature-nav next" data-dir="1" aria-label="次の作品">›</button><div class="feature-car" id="feature-car">`+f.works.map((w,i)=>`<a class="feature-card" href="/work/${esc(w.id)}/" data-ga-event="feature_click" data-ga-work-id="${esc(w.id)}" data-ga-work-title="${esc(w.title)}" data-ga-position="${i+1}" data-ga-page-type="home_feature">${plateHtml(w)}<span class="feature-body"><strong>${esc(w.title)}</strong>${w.owner?`<span class="feature-owner">運営者のひとことあり</span>`:''}${w.partner?`<span class="feature-chip">${esc(serviceLabel(w.partner))}で配信${notStarted(w.start)?'予定':'中'}</span>`:''}</span></a>`).join('')+`</div></div>`;
+    h+=`<div class="feature-h">今期の注目作品<a href="/work/">作品一覧 →</a></div><div class="feature-wrap"><button type="button" class="feature-nav prev" data-dir="-1" aria-label="前の作品">‹</button><button type="button" class="feature-nav next" data-dir="1" aria-label="次の作品">›</button><div class="feature-car" id="feature-car">`+f.works.map((w,i)=>`<a class="feature-card" href="/work/${esc(w.id)}/" title="${esc(w.title)}" data-ga-event="feature_click" data-ga-work-id="${esc(w.id)}" data-ga-work-title="${esc(w.title)}" data-ga-position="${i+1}" data-ga-page-type="home_feature">${plateHtml(w)}<span class="feature-body">${w.partner?`<span class="feature-chip">${esc(serviceLabel(w.partner))}で配信${notStarted(w.start)?'予定':'中'}</span>`:''}${w.owner?`<span class="feature-owner">ひとことあり</span>`:''}</span></a>`).join('')+`</div></div>`;
   }
   el.innerHTML=h;
   const car=$('#feature-car');
@@ -630,7 +618,6 @@ Promise.all([fetch('/data.json').then(r=>r.json()),nextData]).then(([d,n])=>{
   if(N){
     const short=x=>{const [yy,ss]=x.split('-');return `${yy}${SEASON_NAMES[ss]||ss}`};
     $('#sw-cur').textContent=short(d.season)+(Object.values(d.works).some(w=>notStarted(w.start_date))?'・順次放送開始':'・放送中');$('#sw-next').textContent=short(N.season)+'・キャスト発表中';$('#season-switch').hidden=false;
-    {const [ny,ns]=N.season.split('-');const days=Math.ceil((Date.parse(`${ny}-${String(SEASON_START_MONTH[ns]+1).padStart(2,'0')}-01T00:00:00+09:00`)-Date.now())/864e5);if(days>0){$('#sw-badge').textContent=`あと${days}日`;$('#sw-badge').hidden=false}}
     if(new URLSearchParams(location.search).get('view')==='next')VIEW='next';
   }
   applyView();

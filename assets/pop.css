@@ -1,8 +1,8 @@
 /* ステッカー風デザイン（2027-01〜）：トップ以外のページ共通。トップと声優の詳細は index.html にある。
    黄色の背景、太い黒枠、ずれた影。見出しは Dela Gothic One（ページごとに使う文字だけ読み込む） */
-:root{--y:#ffd93b;--ink:#141414;--pink:#ff8fc0;--blue:#7fd0ff;--mint:#86e5ad;--pale:#fff3b0;--sub:#4d4630;
+:root{--bg:#ffe98a;--y:#ffd93b;--ink:#141414;--pink:#ff8fc0;--blue:#7fd0ff;--mint:#86e5ad;--pale:#fff3b0;--sub:#4d4630;
  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;--head:"Dela Gothic One","M PLUS Rounded 1c","Hiragino Sans",sans-serif}
-body{background:var(--y);color:var(--ink);font-family:var(--round);font-weight:500;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--round);font-weight:500;overflow-x:clip}
 b,strong,summary,th{font-weight:800}
 a{color:var(--ink);font-weight:800}
 body :focus-visible{outline:3px solid #1746d1;outline-offset:3px}
@@ -13,7 +13,7 @@ main{padding-top:22px}
 body .site-head{margin:0 0 14px}
 body .site-logo,body .logo-sticker{display:block;padding:8px 11px;border:3px solid var(--ink);border-radius:13px;background:#fff;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}
 body .site-logo img{height:auto;width:min(44vw,210px)}
-body .head-follow{padding:10px 12px;border-radius:10px;background:var(--ink);box-shadow:none;font-weight:800}
+body .head-follow{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:var(--pink);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:clamp(11.5px,3.4vw,14px);font-weight:800;transform:rotate(1.5deg)}
 
 /* 見出し */
 main h1{margin:16px 0 10px;color:var(--ink);font:400 clamp(21px,6.1vw,34px)/1.45 var(--head);overflow-wrap:anywhere}
@@ -76,7 +76,7 @@ body table{border:2.5px solid var(--ink);border-collapse:separate;border-spacing
 body :is(th,td){padding:9px 8px;border-bottom:1.5px solid var(--ink)}body tr:last-child td{border-bottom:0}body th{background:var(--ink);color:#fff}
 body table.compare tr.partner td{background:var(--pale)}
 body .bar{height:10px;border:1.5px solid var(--ink);background:#fff}body .bar i{border-radius:0;background:var(--pink)}
-body .related{border-top:3px dashed var(--ink)}body .related li{margin:6px 0}
+body .related{border-top:3px dashed var(--ink)}body .related ul{padding:0;list-style:none}body .related li{margin:0}body .related li a{display:flex;align-items:center;min-height:46px;border-bottom:1.5px solid var(--ink);text-decoration:none}body .related li a::after{content:"→";margin-left:auto;padding-left:10px}
 
 /* /top5/ */
 body main.t5{padding-top:0}
